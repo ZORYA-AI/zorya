@@ -78,7 +78,7 @@ module.exports = async (req, res) => {
     name: clean(body.name, 120), email: clean(body.email, 160).toLowerCase(), phone: normPhone(clean(body.phone, 40)),
     challenge: clean(body.challenge, 1000), tool: clean(body.tool, 120), plan, offer, role: 'member'
   };
-  if (!member.name || !validEmail(member.email) || !validPhone(member.phone)) return res.status(400).json({ error: 'member' });
+  if (!member.name || !validEmail(member.email) || (member.phone && !validPhone(member.phone))) return res.status(400).json({ error: 'member' });
 
   let friend = null;
   if (offer === '1+1') {
