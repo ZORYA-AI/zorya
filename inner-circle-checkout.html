@@ -93,7 +93,10 @@
       <aside class="ic-aside" style="background: #1B3AA0; color: #FBF9F2; border-radius: 20px; padding: 28px; display: flex; flex-direction: column;">
         <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #F4CF6E;">YOUR ORDER</div>
         <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 15px;">
-          <div style="display: flex; justify-content: space-between; gap: 12px;"><span>Inner Circle, {{ planWord }}</span><span>{{ memberPrice }}</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px;"><span>Inner Circle, {{ planWord }}</span><span><sc-if value="{{ isYearly }}" hint-placeholder-val="{{ false }}"><s style="color: #A9B6E3; margin-right: 8px;">€588.00</s></sc-if>{{ memberPrice }}</span></div>
+          <sc-if value="{{ isYearly }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; justify-content: space-between; gap: 12px; margin-top: -6px; font-size: 13px; color: #F4CF6E;"><span>12 months for the price of 10</span><span>You save €98</span></div>
+          </sc-if>
           <sc-if value="{{ isPair }}" hint-placeholder-val="{{ false }}">
             <div style="display: flex; justify-content: space-between; gap: 12px;"><span>Gift: friend's first {{ periodWord }}</span><span>{{ friendPrice }}</span></div>
           </sc-if>
@@ -109,7 +112,7 @@
   </main>
 
   <div class="ic-bar">
-    <div><div style="font-size: 12px; color: #DCE3F7;">Today</div><div style="font-family: 'Newsreader', serif; font-size: 28px; line-height: 1.1;">{{ todayTotal }}</div></div>
+    <div><div style="font-size: 12px; color: #DCE3F7;">Today</div><div style="font-family: 'Newsreader', serif; font-size: 28px; line-height: 1.1;">{{ todayTotal }}</div><sc-if value="{{ isYearly }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; color: #F4CF6E; margin-top: 2px;">12 months for the price of 10 · save €98</div></sc-if></div>
     <button type="button" onClick="{{ onSubmit }}" style="cursor: pointer; height: 52px; padding: 0 24px; display: flex; align-items: center; gap: 8px; border-radius: 999px; border: none; background: #FBF9F2; color: #1B3AA0; font-family: inherit; font-size: 16px; font-weight: 500; opacity: {{ ctaOpacity }};">{{ ctaShort }}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
   </div>
 </div>
@@ -169,7 +172,7 @@ class Component extends DCLogic {
     const s = this.state, pair = s.offer === '1+1', m = s.plan === 'monthly';
     const set = f => e => this.setState({ [f]: e.target.value, showValidation: false });
     const vals = {
-      pairEnabled: this.pairEnabled, isPair: pair,
+      pairEnabled: this.pairEnabled, isPair: pair, isYearly: !m,
       togglePair: () => this.setState({ offer: pair ? 'single' : '1+1', showValidation: false }),
       pickMonthly: () => this.setState({ plan: 'monthly' }), pickYearly: () => this.setState({ plan: 'yearly' }),
       mPressed: String(m), yPressed: String(!m),
