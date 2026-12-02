@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1B3AA0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Join the Inner Circle · Zorya AI</title>
+<meta name="description" content="Zorya AI, the AI community for women founders and leaders.">
+<link rel="canonical" href="https://www.zoryaai.com/inner-circle-checkout">
+<meta name="robots" content="noindex, nofollow">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body { margin: 0; background: #FBF9F2; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; }
+  a { color: #1B3AA0; text-decoration: none; }
+  a:hover { color: #E8552E; }
+  @media (max-width: 720px) {
+    [data-plans], [data-fields] { grid-template-columns: 1fr !important; }
+    [data-wrap] { padding: 28px 20px 60px !important; }
+  }
+</style>
+</helmet>
+
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#1B3AA0"></rect><text x="50" y="62" font-family="Georgia, serif" font-size="34" fill="#FFD500" text-anchor="middle">Z</text></svg></template>
+
+<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #14205C; background: #FBF9F2; min-height: 100vh;">
+
+  <header style="display: flex; align-items: center; justify-content: space-between; padding: 22px clamp(20px, 6vw, 64px); border-bottom: 1px solid rgba(20,32,92,0.08);">
+    <a href="/inner-circle" aria-label="Zorya AI, back to the Inner Circle" style="display: flex; align-items: baseline;">
+      <img src="web/logo.webp" alt="Zorya AI" style="height: 40px; width: auto; display: block;">
+    </a>
+    <div style="display: flex; align-items: center; gap: 8px; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; letter-spacing: 0.08em; color: #4A5580;">
+      <span style="width: 7px; height: 7px; border-radius: 50%; background: #2E9E5B; display: inline-block;"></span>
+      Secure checkout
+    </div>
+  </header>
+
+  <div data-wrap="1" style="max-width: 900px; margin: 0 auto; padding: 56px clamp(20px, 6vw, 64px) 90px;">
+
+    <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E; text-align: center;">The Inner Circle</div>
+    <h1 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 0; text-align: center; text-wrap: balance;">Become a founding member</h1>
+    <p style="font-size: 16px; line-height: 1.6; color: #4A5580; margin: 14px auto 0; max-width: 540px; text-align: center; text-wrap: pretty;">Founding price, locked for life. No minimum term on the monthly plan.</p>
+
+    <sc-if value="{{ pairEnabled }}" hint-placeholder-val="{{ false }}">
+    <h2 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 22px; letter-spacing: -0.01em; margin: 0 0 6px; margin-top: 44px;">Who is joining?</h2>
+    <div data-plans="1" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px;">
+      <button type="button" onClick="{{ pickSingle }}" aria-pressed="{{ pickSinglePressed }}" style="text-align: left; cursor: pointer; padding: 24px 24px; border-radius: 20px; background: {{ singleBg }}; border: 2px solid {{ singleBorder }}; font-family: inherit; color: #14205C;">
+        <div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #E8552E;">Just me</div>
+        <div style="font-family: 'Newsreader', serif; font-size: 30px; letter-spacing: -0.02em; margin-top: 8px;">One seat</div>
+        <p style="font-size: 14px; line-height: 1.55; color: #4A5580; margin: 8px 0 0;">Your founding membership.</p>
+      </button>
+      <button type="button" onClick="{{ pickPair }}" aria-pressed="{{ pickPairPressed }}" style="text-align: left; cursor: pointer; padding: 24px 24px; border-radius: 20px; background: {{ pairBg }}; border: 2px solid {{ pairBorder }}; font-family: inherit; color: #14205C;">
+        <div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #E8552E;">🎄🎁 1+1 holiday offer</div>
+        <div style="font-family: 'Newsreader', serif; font-size: 30px; letter-spacing: -0.02em; margin-top: 8px;">Me + a friend</div>
+        <p style="font-size: 14px; line-height: 1.55; color: #4A5580; margin: 8px 0 0;">Bring a friend and her seat is half price.</p>
+      </button>
+    </div>
+
+        </sc-if>
+
+<h2 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 22px; letter-spacing: -0.01em; margin: 0 0 6px; margin-top: 44px;">How would you like to pay?</h2>
+    <div data-plans="1" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px;">
+      <button type="button" onClick="{{ pickMonthly }}" aria-pressed="{{ pickMonthlyPressed }}" style="text-align: left; cursor: pointer; padding: 24px 24px; border-radius: 20px; background: {{ monthlyBg }}; border: 2px solid {{ monthlyBorder }}; font-family: inherit; color: #14205C;">
+        <div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #E8552E;">Monthly</div>
+        <div style="font-family: 'Newsreader', serif; font-size: 30px; letter-spacing: -0.02em; margin-top: 8px;">{{ monthlyPrice }}<span style="font-size: 15px; color: #4A5580;"> / month</span></div>
+        <p style="font-size: 14px; line-height: 1.55; color: #4A5580; margin: 8px 0 0;">{{ monthlyNote }}</p>
+      </button>
+      <button type="button" onClick="{{ pickYearly }}" aria-pressed="{{ pickYearlyPressed }}" style="text-align: left; cursor: pointer; padding: 24px 24px; border-radius: 20px; background: {{ yearlyBg }}; border: 2px solid {{ yearlyBorder }}; font-family: inherit; color: #14205C;">
+        <div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #E8552E;">Yearly</div>
+        <div style="font-family: 'Newsreader', serif; font-size: 30px; letter-spacing: -0.02em; margin-top: 8px;">{{ yearlyPrice }}<span style="font-size: 15px; color: #4A5580;"> / year</span></div>
+        <p style="font-size: 14px; line-height: 1.55; color: #4A5580; margin: 8px 0 0;">{{ yearlyNote }}</p>
+      </button>
+    </div>
+
+    <div style="margin-top: 40px; padding-top: 32px; border-top: 1px solid rgba(20,32,92,0.08);">
+      <h2 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 22px; letter-spacing: -0.01em; margin: 0 0 6px;">Your details</h2>
+      <p style="font-size: 14px; line-height: 1.6; color: #4A5580; margin: 0 0 20px;">So we know who is joining and how to help from day one.</p>
+      <div data-fields="1" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+        <div><label for="name" style="font-size: 13px; color: #14205C; display: block; margin-bottom: 6px;">Full name</label><input id="name" type="text" value="{{ name }}" onChange="{{ on_name }}" placeholder="Jane Doe" autocomplete="name" style="width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(20,32,92,0.16); background: #fff; color: #14205C; font-size: 15px; font-family: inherit;"></div>
+        <div><label for="email" style="font-size: 13px; color: #14205C; display: block; margin-bottom: 6px;">Email</label><input id="email" type="email" value="{{ email }}" onChange="{{ on_email }}" placeholder="jane@company.com" autocomplete="email" style="width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(20,32,92,0.16); background: #fff; color: #14205C; font-size: 15px; font-family: inherit;"></div>
+        <div><label for="phone" style="font-size: 13px; color: #14205C; display: block; margin-bottom: 6px;">Phone number, with country code</label><input id="phone" type="tel" value="{{ phone }}" onChange="{{ on_phone }}" placeholder="+34 600 000 000" autocomplete="tel" style="width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(20,32,92,0.16); background: #fff; color: #14205C; font-size: 15px; font-family: inherit;"></div>
+        <div><label for="tool" style="font-size: 13px; color: #14205C; display: block; margin-bottom: 6px;">Which AI tool do you use most?<span style="color: #4A5580;"> (optional)</span></label><input id="tool" type="text" value="{{ tool }}" onChange="{{ on_tool }}" placeholder="ChatGPT, Claude, Gemini..." list="ai-tools" style="width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(20,32,92,0.16); background: #fff; color: #14205C; font-size: 15px; font-family: inherit;"></div>
+        <div style="grid-column: 1 / -1;"><label for="challenge" style="font-size: 13px; color: #14205C; display: block; margin-bottom: 6px;">Your biggest AI challenge<span style="color: #4A5580;"> (optional)</span></label><textarea id="challenge" value="{{ challenge }}" onChange="{{ on_challenge }}" placeholder="What is slowing you down right now?" rows="3" style="width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(20,32,92,0.16); background: #fff; color: #14205C; font-size: 15px; font-family: inherit; resize: vertical;"></textarea></div>
+      </div>
+    </div>
+
+    <sc-if value="{{ isPair }}" hint-placeholder-val="{{ false }}">
+    <div style="margin-top: 36px; padding-top: 32px; border-top: 1px solid rgba(20,32,92,0.08);">
+      <h2 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 22px; letter-spacing: -0.01em; margin: 0 0 6px;">Your friend's details</h2>
+      <p style="font-size: 14px; line-height: 1.6; color: #4A5580; margin: 0 0 20px;">We will welcome her into the Inner Circle with you. Fill in what you know about her AI tools and challenges, or leave them empty.</p>
+      <div data-fields="1" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+        <div><label for="f_name" style="font-size: 13px; color: #14205C; display: block; margin-bottom: 6px;">Full name</label><input id="f_name" type="text" value="{{ f_name }}" onChange="{{ on_f_name }}" placeholder="Jane Doe" autocomplete="off" style="width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(20,32,92,0.16); background: #fff; color: #14205C; font-size: 15px; font-family: inherit;"></div>
+        <div><label for="f_email" style="font-size: 13px; color: #14205C; display: block; margin-bottom: 6px;">Email</label><input id="f_email" type="email" value="{{ f_email }}" onChange="{{ on_f_email }}" placeholder="jane@company.com" autocomplete="off" style="width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(20,32,92,0.16); background: #fff; color: #14205C; font-size: 15px; font-family: inherit;"></div>
+        <div><label for="f_phone" style="font-size: 13px; color: #14205C; display: block; margin-bottom: 6px;">Phone number, with country code</label><input id="f_phone" type="tel" value="{{ f_phone }}" onChange="{{ on_f_phone }}" placeholder="+34 600 000 000" autocomplete="off" style="width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(20,32,92,0.16); background: #fff; color: #14205C; font-size: 15px; font-family: inherit;"></div>
+        <div><label for="f_tool" style="font-size: 13px; color: #14205C; display: block; margin-bottom: 6px;">Which AI tool does she use most?<span style="color: #4A5580;"> (optional)</span></label><input id="f_tool" type="text" value="{{ f_tool }}" onChange="{{ on_f_tool }}" placeholder="ChatGPT, Claude, Gemini..." list="ai-tools" style="width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(20,32,92,0.16); background: #fff; color: #14205C; font-size: 15px; font-family: inherit;"></div>
+        <div style="grid-column: 1 / -1;"><label for="f_challenge" style="font-size: 13px; color: #14205C; display: block; margin-bottom: 6px;">Her biggest AI challenge<span style="color: #4A5580;"> (optional)</span></label><textarea id="f_challenge" value="{{ f_challenge }}" onChange="{{ on_f_challenge }}" placeholder="If you know it" rows="3" style="width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(20,32,92,0.16); background: #fff; color: #14205C; font-size: 15px; font-family: inherit; resize: vertical;"></textarea></div>
+      </div>
+    </div>
+    </sc-if>
+
+    <datalist id="ai-tools"><option value="ChatGPT"></option><option value="Claude"></option><option value="Gemini"></option><option value="Microsoft Copilot"></option><option value="Perplexity"></option><option value="None yet"></option></datalist>
+    <input type="text" value="{{ website }}" onChange="{{ on_website }}" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; opacity: 0;">
+
+    <div style="margin-top: 32px; padding: 20px 24px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;">
+      <div style="font-size: 15px; color: #14205C;">{{ summaryLabel }}</div>
+      <div style="font-family: 'Newsreader', serif; font-size: 28px; letter-spacing: -0.02em;">{{ summaryPrice }}</div>
+    </div>
+
+    <button type="button" onClick="{{ onSubmit }}" style="display: flex; align-items: center; justify-content: center; width: 100%; margin-top: 20px; padding: 18px 28px; border-radius: 999px; background: {{ ctaBg }}; color: #FBF9F2; font-size: 15px; font-weight: 500; border: none; cursor: pointer; font-family: inherit;">{{ ctaLabel }}</button>
+    <sc-if value="{{ showValidation }}" hint-placeholder-val="{{ false }}">
+      <p role="alert" style="font-size: 13px; color: #C8401A; margin: 10px 0 0; text-align: center;">{{ validationText }}</p>
+    </sc-if>
+    <sc-if value="{{ pairPending }}" hint-placeholder-val="{{ false }}">
+      <p style="font-size: 13px; color: #4A5580; margin: 10px 0 0; text-align: center;">The 1+1 checkout opens in a few days. You can join on your own now, or <a href="mailto:team@zoryaai.com?subject=Inner%20Circle%201%2B1">write to us</a> and we will let you know.</p>
+    </sc-if>
+    <p style="font-size: 12px; line-height: 1.5; margin: 12px 0 0; color: #4A5580;">By continuing you agree to our <a href="/terms" target="_blank">Terms</a> and to receive emails from Zorya AI about your membership. See how we handle your data in our <a href="/privacy" target="_blank">Privacy policy</a>. You can cancel within 14 days of your first payment for a full refund.</p>
+
+    <p style="font-size: 12px; line-height: 1.6; color: #4A5580; margin: 28px 0 0; text-align: center;">Payment is processed by Stripe. Zorya AI never sees or stores your card details.</p>
+
+    <div style="margin-top: 56px; padding-top: 32px; border-top: 1px solid rgba(20,32,92,0.08); text-align: center;">
+      <p style="font-size: 13px; color: #4A5580; margin: 0;">Questions before you join? <a href="/contact">Get in touch</a></p>
+    </div>
+
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  q = (() => { try { return new URLSearchParams(window.location.search); } catch (e) { return new URLSearchParams(''); } })();
+  pairEnabled = false; // 1+1 offer: switch to true once its Stripe links are added below
+  state = { offer: (this.pairEnabled && this.q.get('offer') === 'pair') ? '1+1' : 'single', plan: this.q.get('plan') === 'yearly' ? 'yearly' : 'monthly', name: '', email: '', phone: '', tool: '', challenge: '',
+    f_name: '', f_email: '', f_phone: '', f_tool: '', f_challenge: '', website: '',
+    showValidation: false, validationText: '', submitting: false };
+
+  // Stripe Payment Links. Turn on "Allow promotion codes" in Stripe if you want discount codes.
+  links = {
+    single: { monthly: 'https://buy.stripe.com/28E7sM2i803zcMS7w66Na02', yearly: 'https://buy.stripe.com/5kQ8wQ8Gw17DeV08Aa6Na01' },
+    pair:   { monthly: '', yearly: '' } // 1+1 links: add when they exist
+  };
+  prices = { single: { monthly: '€49', yearly: '€490' }, pair: { monthly: '€73.50', yearly: '€735' } };
+  backupFormspreeId = 'mdekylpy';
+
+  phoneOk(p) { return /^\+\d{8,15}$/.test(String(p || '').replace(/[\s\-().]/g, '').replace(/^00/, '+')); }
+  emailOk(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e || '').trim()); }
+  link() { const k = this.state.offer === '1+1' ? 'pair' : 'single'; return this.links[k][this.state.plan]; }
+
+  check() {
+    const s = this.state;
+    if (!s.name.trim() || !this.emailOk(s.email) || !this.phoneOk(s.phone)) return 'Please add your full name, email and phone number with country code (for example +34 600 000 000).';
+    if (s.offer === '1+1') {
+      if (!s.f_name.trim() || !this.emailOk(s.f_email) || !this.phoneOk(s.f_phone)) return "Please add your friend's full name, email and phone number with country code.";
+      if (s.f_email.trim().toLowerCase() === s.email.trim().toLowerCase()) return 'Your friend needs her own email address.';
+    }
+    return '';
+  }
+
+  async onSubmit() {
+    if (this.state.submitting || !this.link()) return;
+    const problem = this.check();
+    if (problem) { this.setState({ showValidation: true, validationText: problem }); return; }
+    this.setState({ submitting: true, showValidation: false });
+    const s = this.state;
+    const payload = { offer: s.offer, plan: s.plan, name: s.name, email: s.email, phone: s.phone, tool: s.tool, challenge: s.challenge, website: s.website };
+    if (s.offer === '1+1') Object.assign(payload, { friendName: s.f_name, friendEmail: s.f_email, friendPhone: s.f_phone, friendTool: s.f_tool, friendChallenge: s.f_challenge });
+    let saved = false;
+    try {
+      const r = await fetch('/api/inner-circle-checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      saved = r.ok;
+    } catch (e) {}
+    if (!saved) {
+      // Backup: email the details so no sign-up is lost, then carry on to payment either way.
+      try {
+        await fetch('https://formspree.io/f/' + this.backupFormspreeId, { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.assign({ _subject: 'Inner Circle checkout (Brevo save failed): ' + s.name }, payload)) });
+      } catch (e) {}
+    }
+    const base = this.link();
+    window.location.href = base + (base.includes('?') ? '&' : '?') + 'prefilled_email=' + encodeURIComponent(s.email.trim());
+  }
+
+  renderVals() {
+    const s = this.state, pair = s.offer === '1+1', monthly = s.plan === 'monthly';
+    const on = '#1B3AA0', off = 'rgba(20,32,92,0.12)', onBg = '#EDF1FB', offBg = '#fff';
+    const k = pair ? 'pair' : 'single';
+    const pending = pair && !this.link();
+    const set = f => e => this.setState({ [f]: e.target.value, showValidation: false });
+    const vals = {
+      isPair: pair, pairPending: pending, pairEnabled: this.pairEnabled,
+      singleBg: pair ? offBg : onBg, singleBorder: pair ? off : on, pickSingle: () => this.setState({ offer: 'single' }), pickSinglePressed: String(!pair),
+      pairBg: pair ? onBg : offBg, pairBorder: pair ? on : off, pickPair: () => this.setState({ offer: '1+1' }), pickPairPressed: String(pair),
+      monthlyBg: monthly ? onBg : offBg, monthlyBorder: monthly ? on : off, pickMonthly: () => this.setState({ plan: 'monthly' }), pickMonthlyPressed: String(monthly),
+      yearlyBg: monthly ? offBg : onBg, yearlyBorder: monthly ? off : on, pickYearly: () => this.setState({ plan: 'yearly' }), pickYearlyPressed: String(!monthly),
+      monthlyPrice: this.prices[k].monthly, yearlyPrice: this.prices[k].yearly,
+      monthlyNote: pair ? '€49 for you plus €24.50 for your friend. No minimum term.' : 'No minimum term. Cancel in any month.',
+      yearlyNote: pair ? '€490 for you plus €245 for your friend. Pay 10 months, get 12.' : 'Pay 10 months, get 12.',
+      summaryLabel: (pair ? 'You and a friend' : 'Your membership') + ', ' + (monthly ? 'monthly' : 'yearly'),
+      summaryPrice: this.prices[k][s.plan] + (monthly ? ' / month' : ' / year'),
+      showValidation: s.showValidation, validationText: s.validationText,
+      ctaBg: (s.submitting || pending) ? '#8892C2' : '#1B3AA0',
+      ctaLabel: pending ? '1+1 checkout opens soon' : (s.submitting ? 'Saving your details...' : 'Continue to secure payment →'),
+      onSubmit: () => this.onSubmit(), website: s.website, on_website: set('website')
+    };
+    ['name','email','phone','tool','challenge','f_name','f_email','f_phone','f_tool','f_challenge'].forEach(f => { vals[f] = s[f]; vals['on_' + f] = set(f); });
+    return vals;
+  }
+}
+</script>
+</body>
+</html>
