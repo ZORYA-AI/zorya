@@ -86,7 +86,7 @@ module.exports = async (req, res) => {
       name: clean(body.friendName, 120), email: clean(body.friendEmail, 160).toLowerCase(), phone: normPhone(clean(body.friendPhone, 40)),
       challenge: clean(body.friendChallenge, 1000), tool: clean(body.friendTool, 120), plan, offer, role: 'friend', referredBy: member.email
     };
-    if (!friend.name || !validEmail(friend.email) || !validPhone(friend.phone) || friend.email === member.email) return res.status(400).json({ error: 'friend' });
+    if (!friend.name || !validEmail(friend.email) || (friend.phone && !validPhone(friend.phone)) || friend.email === member.email) return res.status(400).json({ error: 'friend' });
   }
 
   const key = process.env.BREVO_API_KEY;

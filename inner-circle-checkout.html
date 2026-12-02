@@ -100,13 +100,11 @@
     <sc-if value="{{ isPair }}" hint-placeholder-val="{{ false }}">
     <div style="margin-top: 36px; padding-top: 32px; border-top: 1px solid rgba(20,32,92,0.08);">
       <h2 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 22px; letter-spacing: -0.01em; margin: 0 0 6px;">Your friend's details</h2>
-      <p style="font-size: 14px; line-height: 1.6; color: #4A5580; margin: 0 0 20px;">We will welcome her into the Inner Circle with you. Fill in what you know about her AI tools and challenges, or leave them empty.</p>
+      <p style="font-size: 14px; line-height: 1.6; color: #4A5580; margin: 0 0 20px;">We will send her a welcome email with everything she needs.</p>
       <div data-fields="1" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
-        <div><label for="f_name" style="font-size: 13px; color: #14205C; display: block; margin-bottom: 6px;">Full name</label><input id="f_name" type="text" value="{{ f_name }}" onChange="{{ on_f_name }}" placeholder="Jane Doe" autocomplete="off" style="width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(20,32,92,0.16); background: #fff; color: #14205C; font-size: 15px; font-family: inherit;"></div>
-        <div><label for="f_email" style="font-size: 13px; color: #14205C; display: block; margin-bottom: 6px;">Email</label><input id="f_email" type="email" value="{{ f_email }}" onChange="{{ on_f_email }}" placeholder="jane@company.com" autocomplete="off" style="width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(20,32,92,0.16); background: #fff; color: #14205C; font-size: 15px; font-family: inherit;"></div>
-        <div><label for="f_phone" style="font-size: 13px; color: #14205C; display: block; margin-bottom: 6px;">Phone number, with country code</label><input id="f_phone" type="tel" value="{{ f_phone }}" onChange="{{ on_f_phone }}" placeholder="+34 600 000 000" autocomplete="off" style="width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(20,32,92,0.16); background: #fff; color: #14205C; font-size: 15px; font-family: inherit;"></div>
-        <div><label for="f_tool" style="font-size: 13px; color: #14205C; display: block; margin-bottom: 6px;">Which AI tool does she use most?<span style="color: #4A5580;"> (optional)</span></label><input id="f_tool" type="text" value="{{ f_tool }}" onChange="{{ on_f_tool }}" placeholder="ChatGPT, Claude, Gemini..." list="ai-tools" style="width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(20,32,92,0.16); background: #fff; color: #14205C; font-size: 15px; font-family: inherit;"></div>
-        <div style="grid-column: 1 / -1;"><label for="f_challenge" style="font-size: 13px; color: #14205C; display: block; margin-bottom: 6px;">Her biggest AI challenge<span style="color: #4A5580;"> (optional)</span></label><textarea id="f_challenge" value="{{ f_challenge }}" onChange="{{ on_f_challenge }}" placeholder="If you know it" rows="3" style="width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(20,32,92,0.16); background: #fff; color: #14205C; font-size: 15px; font-family: inherit; resize: vertical;"></textarea></div>
+        <div><label for="f_name" style="font-size: 13px; color: #14205C; display: block; margin-bottom: 6px;">First name</label><input id="f_name" type="text" value="{{ f_name }}" onChange="{{ on_f_name }}" placeholder="Jane" autocomplete="off" style="width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(20,32,92,0.16); background: #fff; color: #14205C; font-size: 15px; font-family: inherit;"></div>
+        <div><label for="f_last" style="font-size: 13px; color: #14205C; display: block; margin-bottom: 6px;">Last name<span style="color: #4A5580;"> (optional)</span></label><input id="f_last" type="text" value="{{ f_last }}" onChange="{{ on_f_last }}" placeholder="Doe" autocomplete="off" style="width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(20,32,92,0.16); background: #fff; color: #14205C; font-size: 15px; font-family: inherit;"></div>
+        <div style="grid-column: 1 / -1;"><label for="f_email" style="font-size: 13px; color: #14205C; display: block; margin-bottom: 6px;">Email</label><input id="f_email" type="email" value="{{ f_email }}" onChange="{{ on_f_email }}" placeholder="jane@company.com" autocomplete="off" style="width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(20,32,92,0.16); background: #fff; color: #14205C; font-size: 15px; font-family: inherit;"></div>
       </div>
     </div>
     </sc-if>
@@ -143,7 +141,7 @@ class Component extends DCLogic {
   q = (() => { try { return new URLSearchParams(window.location.search); } catch (e) { return new URLSearchParams(''); } })();
   pairEnabled = true; // 1+1 offer: Stripe links added below
   state = { offer: (this.pairEnabled && this.q.get('offer') === 'pair') ? '1+1' : 'single', plan: this.q.get('plan') === 'yearly' ? 'yearly' : 'monthly', name: '', email: '', phone: '', tool: '', challenge: '',
-    f_name: '', f_email: '', f_phone: '', f_tool: '', f_challenge: '', website: '',
+    f_name: '', f_last: '', f_email: '', website: '',
     showValidation: false, validationText: '', submitting: false };
 
   // Stripe Payment Links. Turn on "Allow promotion codes" in Stripe if you want discount codes.
@@ -163,7 +161,7 @@ class Component extends DCLogic {
     const s = this.state;
     if (!s.name.trim() || !this.emailOk(s.email) || !this.phoneOk(s.phone)) return 'Please add your full name, email and phone number with country code (for example +34 600 000 000).';
     if (s.offer === '1+1') {
-      if (!s.f_name.trim() || !this.emailOk(s.f_email) || !this.phoneOk(s.f_phone)) return "Please add your friend's full name, email and phone number with country code.";
+      if (!s.f_name.trim() || !this.emailOk(s.f_email)) return "Please add your friend's first name and email.";
       if (s.f_email.trim().toLowerCase() === s.email.trim().toLowerCase()) return 'Your friend needs her own email address.';
     }
     return '';
@@ -176,7 +174,7 @@ class Component extends DCLogic {
     this.setState({ submitting: true, showValidation: false });
     const s = this.state;
     const payload = { offer: s.offer, plan: s.plan, name: s.name, email: s.email, phone: s.phone, tool: s.tool, challenge: s.challenge, website: s.website };
-    if (s.offer === '1+1') Object.assign(payload, { friendName: s.f_name, friendEmail: s.f_email, friendPhone: s.f_phone, friendTool: s.f_tool, friendChallenge: s.f_challenge });
+    if (s.offer === '1+1') Object.assign(payload, { friendName: (s.f_name.trim() + ' ' + s.f_last.trim()).trim(), friendEmail: s.f_email });
     let saved = false;
     try {
       const r = await fetch('/api/inner-circle-checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
@@ -215,7 +213,7 @@ class Component extends DCLogic {
       ctaLabel: pending ? '1+1 checkout opens soon' : (s.submitting ? 'Saving your details...' : 'Continue to secure payment →'),
       onSubmit: () => this.onSubmit(), website: s.website, on_website: set('website')
     };
-    ['name','email','phone','tool','challenge','f_name','f_email','f_phone','f_tool','f_challenge'].forEach(f => { vals[f] = s[f]; vals['on_' + f] = set(f); });
+    ['name','email','phone','tool','challenge','f_name','f_last','f_email'].forEach(f => { vals[f] = s[f]; vals['on_' + f] = set(f); });
     return vals;
   }
 }
