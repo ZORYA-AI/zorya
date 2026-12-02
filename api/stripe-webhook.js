@@ -6,11 +6,23 @@
 //   BREVO_API_KEY                required (already set)
 //   BREVO_IC_LIST_ID             optional, Inner Circle list (falls back to BREVO_LIST_ID, then 3)
 //   BREVO_WELCOME_TEMPLATE_ID    optional, Brevo template id of the welcome email (no email is sent until this is set)
+//   BREVO_FRIEND_TEMPLATE_ID     optional, Brevo template id of the email to the friend in a 1+1 booking
+//   STRIPE_SECRET_KEY            needed to move the next charge to after launch (a restricted key with
+//                                "Subscriptions: write" and "Customers: read" is enough)
 // Stripe events to send: checkout.session.completed, customer.subscription.deleted
 
 const crypto = require('crypto');
 
-const FIELDS = ['IC_STATUS', 'IC_PLAN', 'IC_PAID_AT', 'STRIPE_CUSTOMER'];
+const FIELDS = ['IC_STATUS', 'IC_PLAN', 'IC_PAID_AT', 'STRIPE_CUSTOMER', 'IC_GIFT_UNTIL'];
+
+// Launch: 4 Jan 2027, 00:00 Berlin time. Anyone who pays before launch has their first period
+// start at launch, so their next charge moves to one period after launch.
+const LAUNCH = Date.UTC(2027, 0, 3, 23, 0, 0);
+const NEXT_CHARGE = {
+  monthly: Date.UTC(2027, 1, 3, 23, 0, 0), // 4 Feb 2027, 00:00 Berlin
+  yearly: Date.UTC(2028, 0, 3, 23, 0, 0)   // 4 Jan 2028, 00:00 Berlin
+};
+const GIFT_UNTIL = { monthly: '2027-02-04', yearly: '2028-01-04' };
 let fieldsReady = false;
 
 function readRaw(req) {
@@ -48,10 +60,34 @@ async function ensureFields(key) {
 }
 
 function planFrom(session) {
+  const m = session.metadata || {};
+  if (m.plan === 'monthly' || m.plan === 'yearly') return m.plan;
   const amount = session.amount_total || 0; // in cents
   if (amount >= 40000) return 'yearly';
   if (amount > 0) return 'monthly';
   return '';
+}
+
+async function stripe(path, form) {
+  const sk = process.env.STRIPE_SECRET_KEY;
+  if (!sk) return null;
+  return fetch('https://api.stripe.com/v1' + path, {
+    method: 'POST',
+    headers: { authorization: 'Bearer ' + sk, 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams(form).toString()
+  });
+}
+
+// Paid before launch: the first payment covers the first period from launch,
+// so the next charge is pushed to 4 Feb 2027 (monthly) or 4 Jan 2028 (yearly). No refund, no extra charge.
+async function moveNextChargeAfterLaunch(session, plan) {
+  if (Date.now() >= LAUNCH || !NEXT_CHARGE[plan]) return;
+  const sub = typeof session.subscription === 'string' ? session.subscription : (session.subscription && session.subscription.id);
+  if (!sub) return;
+  await stripe('/subscriptions/' + sub, {
+    trial_end: String(Math.floor(NEXT_CHARGE[plan] / 1000)),
+    proration_behavior: 'none'
+  });
 }
 
 async function stripeCustomerEmail(customerId) {
@@ -96,6 +132,33 @@ module.exports = async (req, res) => {
       const existing = await brevo(key, '/contacts/' + encodeURIComponent(email), 'GET');
       if (!existing.ok && first) Object.assign(attributes, { FIRSTNAME: first, LASTNAME: rest.join(' ') });
       await brevo(key, '/contacts', 'POST', { email, attributes, listIds: [list], updateEnabled: true });
+
+      // Move the next charge to after launch (needs STRIPE_SECRET_KEY).
+      try { await moveNextChargeAfterLaunch(s, attributes.IC_PLAN); } catch (e) {}
+
+      // 1+1: the friend was saved on the checkout page with REFERRED_BY = member email.
+      // Mark her as gifted for her first month or year and send her email if a template is set.
+      if ((s.metadata || {}).offer === '1+1') {
+        const r = await brevo(key, '/contacts?limit=5&filter=' + encodeURIComponent('equals(REFERRED_BY,"' + email + '")'), 'GET');
+        if (r.ok) {
+          const d = await r.json();
+          const friend = (d.contacts || []).sort((a, b) => String(b.modifiedAt || '').localeCompare(String(a.modifiedAt || '')))[0];
+          if (friend) {
+            await brevo(key, '/contacts/' + encodeURIComponent(friend.email), 'PUT', {
+              attributes: { IC_STATUS: 'gifted', IC_PLAN: attributes.IC_PLAN, IC_GIFT_UNTIL: GIFT_UNTIL[attributes.IC_PLAN] || '' }
+            });
+            const ftpl = Number(process.env.BREVO_FRIEND_TEMPLATE_ID || 0);
+            if (ftpl) {
+              const fa = friend.attributes || {};
+              await brevo(key, '/smtp/email', 'POST', {
+                templateId: ftpl,
+                to: [{ email: friend.email, name: fa.FIRSTNAME || undefined }],
+                params: { FIRSTNAME: fa.FIRSTNAME || '', MEMBER_FIRSTNAME: first || '', PLAN: attributes.IC_PLAN, GIFT_UNTIL: GIFT_UNTIL[attributes.IC_PLAN] || '' }
+              });
+            }
+          }
+        }
+      }
 
       const tpl = Number(process.env.BREVO_WELCOME_TEMPLATE_ID || 0);
       if (tpl) {

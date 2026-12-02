@@ -65,7 +65,7 @@
       <button type="button" onClick="{{ pickPair }}" aria-pressed="{{ pickPairPressed }}" style="text-align: left; cursor: pointer; padding: 24px 24px; border-radius: 20px; background: {{ pairBg }}; border: 2px solid {{ pairBorder }}; font-family: inherit; color: #14205C;">
         <div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #E8552E;">🎄🎁 1+1 holiday offer</div>
         <div style="font-family: 'Newsreader', serif; font-size: 30px; letter-spacing: -0.02em; margin-top: 8px;">Me + a friend</div>
-        <p style="font-size: 14px; line-height: 1.55; color: #4A5580; margin: 8px 0 0;">Bring a friend and her seat is half price.</p>
+        <p style="font-size: 14px; line-height: 1.55; color: #4A5580; margin: 8px 0 0;">Bring a friend: her first month or year is half price.</p>
       </button>
     </div>
 
@@ -141,7 +141,7 @@
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
   q = (() => { try { return new URLSearchParams(window.location.search); } catch (e) { return new URLSearchParams(''); } })();
-  pairEnabled = false; // 1+1 offer: switch to true once its Stripe links are added below
+  pairEnabled = true; // 1+1 offer: Stripe links added below
   state = { offer: (this.pairEnabled && this.q.get('offer') === 'pair') ? '1+1' : 'single', plan: this.q.get('plan') === 'yearly' ? 'yearly' : 'monthly', name: '', email: '', phone: '', tool: '', challenge: '',
     f_name: '', f_email: '', f_phone: '', f_tool: '', f_challenge: '', website: '',
     showValidation: false, validationText: '', submitting: false };
@@ -149,9 +149,10 @@ class Component extends DCLogic {
   // Stripe Payment Links. Turn on "Allow promotion codes" in Stripe if you want discount codes.
   links = {
     single: { monthly: 'https://buy.stripe.com/28E7sM2i803zcMS7w66Na02', yearly: 'https://buy.stripe.com/5kQ8wQ8Gw17DeV08Aa6Na01' },
-    pair:   { monthly: '', yearly: '' } // 1+1 links: add when they exist
+    pair:   { monthly: 'https://buy.stripe.com/aFa8wQbSIcQl7sy9Ee6Na05', yearly: 'https://buy.stripe.com/3cIeVe2i8eYtcMSbMm6Na06' } // 1+1: your membership + your friend's first month/year at half price (one-time)
   };
-  prices = { single: { monthly: '€49', yearly: '€490' }, pair: { monthly: '€73.50', yearly: '€735' } };
+  prices = { single: { monthly: '€49', yearly: '€490' }, pair: { monthly: '€49', yearly: '€490' } };
+  todayTotal = { single: { monthly: '€49', yearly: '€490' }, pair: { monthly: '€73.50', yearly: '€735' } };
   backupFormspreeId = 'mdekylpy';
 
   phoneOk(p) { return /^\+\d{8,15}$/.test(String(p || '').replace(/[\s\-().]/g, '').replace(/^00/, '+')); }
@@ -205,10 +206,10 @@ class Component extends DCLogic {
       monthlyBg: monthly ? onBg : offBg, monthlyBorder: monthly ? on : off, pickMonthly: () => this.setState({ plan: 'monthly' }), pickMonthlyPressed: String(monthly),
       yearlyBg: monthly ? offBg : onBg, yearlyBorder: monthly ? off : on, pickYearly: () => this.setState({ plan: 'yearly' }), pickYearlyPressed: String(!monthly),
       monthlyPrice: this.prices[k].monthly, yearlyPrice: this.prices[k].yearly,
-      monthlyNote: pair ? '€49 for you plus €24.50 for your friend. No minimum term.' : 'No minimum term. Cancel in any month.',
-      yearlyNote: pair ? '€490 for you plus €245 for your friend. Pay 10 months, get 12.' : 'Pay 10 months, get 12.',
+      monthlyNote: pair ? 'Plus €24.50 one-time for your friend\'s first month. After that she continues on her own. No minimum term.' : 'No minimum term. Cancel in any month.',
+      yearlyNote: pair ? 'Plus €245 one-time for your friend\'s first year. Pay 10 months, get 12.' : 'Pay 10 months, get 12.',
       summaryLabel: (pair ? 'You and a friend' : 'Your membership') + ', ' + (monthly ? 'monthly' : 'yearly'),
-      summaryPrice: this.prices[k][s.plan] + (monthly ? ' / month' : ' / year'),
+      summaryPrice: pair ? (this.todayTotal.pair[s.plan] + ' today, then ' + this.prices.single[s.plan] + (monthly ? ' / month' : ' / year')) : (this.prices[k][s.plan] + (monthly ? ' / month' : ' / year')),
       showValidation: s.showValidation, validationText: s.validationText,
       ctaBg: (s.submitting || pending) ? '#8892C2' : '#1B3AA0',
       ctaLabel: pending ? '1+1 checkout opens soon' : (s.submitting ? 'Saving your details...' : 'Continue to secure payment →'),
