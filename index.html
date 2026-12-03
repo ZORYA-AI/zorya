@@ -104,15 +104,28 @@
     [data-thread-item] { flex-direction: row !important; align-items: flex-start !important; gap: 16px !important; }
   }
   /* Home hero (chair) */
-  .zr-hero{position:relative;max-width:1280px;margin:0 auto;padding:44px 48px 64px;min-height:680px;box-sizing:border-box}
-  .zr-l1{display:block;position:relative;z-index:1;white-space:nowrap;font-size:clamp(64px,7.6vw,116px);line-height:0.98;letter-spacing:-0.03em}
+  .zr-hero{position:relative;max-width:1280px;margin:0 auto;padding:clamp(16px,4vh,44px) 48px 64px;min-height:680px;box-sizing:border-box}
+  .zr-l1{display:block;position:relative;z-index:1;white-space:nowrap;font-size:clamp(56px,min(7.6vw,12vh),116px);line-height:0.98;letter-spacing:-0.03em}
   .zr-w{display:block}
-  .zr-l2{display:block;position:relative;z-index:3;max-width:680px;font-size:clamp(32px,3vw,44px);line-height:1.1;margin-top:12px;letter-spacing:-0.02em;text-wrap:balance}
-  .zr-img{position:absolute;z-index:2;right:16px;top:44px;height:min(700px,54vw);width:auto;pointer-events:none}
+  .zr-l2{display:block;position:relative;z-index:3;max-width:680px;font-size:clamp(28px,min(3vw,5.2vh),44px);line-height:1.1;margin-top:12px;letter-spacing:-0.02em;text-wrap:balance}
+  .zr-img{position:absolute;z-index:2;right:16px;top:clamp(16px,5vh,44px);height:min(700px,54vw,calc(100vh - 150px));width:auto;pointer-events:none}
   .zr-body{position:relative;z-index:3;max-width:460px}
-  .zr-glass{position:absolute;z-index:4;right:290px;bottom:36px;width:300px}
+  .zr-glass{position:absolute;z-index:4;right:290px;top:clamp(300px,52vh,520px);width:300px}
   @media (min-width: 821px) { header nav[data-nav] > a[data-cta] { display: none !important; } }
   @media (max-width:1100px){.zr-img{right:0}.zr-glass{right:250px}}
+  @media (min-width:901px) and (max-height:860px){
+   .zr-card{padding:20px!important;margin-top:16px!important}
+   .zr-card button{height:40px!important}
+   .zr-card a{height:48px!important;margin-top:14px!important}
+   .zr-p{margin-top:12px!important;font-size:17px!important}
+   .zr-glass{padding:16px 20px!important}
+  }
+  @media (min-width:901px) and (max-height:760px){
+   .zr-hero{padding-top:12px!important}
+   .zr-l1{font-size:clamp(56px,min(7.6vw,11vh),116px)}
+   .zr-card{margin-top:12px!important}
+   .zr-card > div:last-child{margin-top:8px!important}
+  }
   @media (max-width:900px){
    .zr-hero{padding:24px 20px 48px !important;min-height:0;display:flex;flex-direction:column}
    .zr-hero h1{display:contents}
@@ -122,7 +135,7 @@
    .zr-l2{font-size:clamp(28px,7vw,42px);line-height:1.18;margin-top:16px;max-width:none}
    .zr-body{max-width:560px}.zr-card{max-width:none!important}
    .zr-img{position:relative;right:auto;top:auto;height:auto;width:min(100%,520px);align-self:center;margin-top:36px}
-   .zr-glass{position:relative;right:auto;bottom:auto;width:auto;max-width:400px;align-self:center;margin:-200px 16px 0}
+   .zr-glass{position:relative;right:auto;bottom:auto;top:auto;width:auto;max-width:400px;align-self:center;margin:-200px 16px 0}
    .zr-p{font-size:17px!important;margin-top:16px!important}.zr-eye{font-size:12px!important;margin-bottom:14px!important}
   }
   @media (min-width:601px) and (max-width:900px){
@@ -148,7 +161,7 @@
     <span style="color: #FFD500; font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap;">Become a founding member →</span>
   </a>
 
-<header style="position: sticky; top: 0; z-index: 50; backdrop-filter: blur(26px) saturate(1.6); -webkit-backdrop-filter: blur(26px) saturate(1.6); background: rgba(251,249,242,0.88); border-bottom: 1px solid rgba(27,58,160,0.08); display: flex; align-items: center; justify-content: space-between; gap: 24px;"><div style="width: 100%; max-width: 1400px; margin: 0 auto; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 4px clamp(56px, 8vw, 112px);">
+<header style="position: sticky; top: 0; z-index: 50; backdrop-filter: blur(26px) saturate(1.6); -webkit-backdrop-filter: blur(26px) saturate(1.6); background: rgba(251,249,242,0.88); border-bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px;"><div style="width: 100%; max-width: 1400px; margin: 0 auto; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 4px clamp(56px, 8vw, 112px);">
     <a href="#top" style="font-family: 'Newsreader', serif; font-size: 23px; letter-spacing: -0.01em; color: #14205C; display: flex; align-items: baseline; gap: 9px;">
       <img src="web/logo.webp" alt="Zorya AI" style="height: 72px; width: auto; display: block;">
     </a>
