@@ -45,7 +45,7 @@
 
 <div style="font-family: 'DM Sans', system-ui, sans-serif; color: #14205C; background: #FBF9F2; min-height: 100vh;">
   <header style="height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(20px, 5vw, 48px); border-bottom: 1px solid rgba(20,32,92,0.10);">
-    <a href="/inner-circle" aria-label="Zorya AI, back to the Inner Circle" style="display: flex; align-items: center;"><img src="web/logo.webp" alt="Zorya AI" style="height: 36px; width: auto; display: block;"></a>
+    <a href="/inner-circle" aria-label="Zorya AI, back to the Inner Circle" style="display: flex; align-items: center;"><img src="web/logo.webp" alt="Zorya AI" style="height: 56px; width: auto; display: block;"></a>
     <span style="font-size: 13px; color: #4A5580; display: flex; align-items: center; gap: 8px;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Secure checkout<span class="ic-hide-sm">&nbsp;with Stripe</span></span>
   </header>
 
@@ -91,11 +91,11 @@
       </section>
 
       <aside class="ic-aside" style="background: #1B3AA0; color: #FBF9F2; border-radius: 20px; padding: 28px; display: flex; flex-direction: column;">
-        <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #F4CF6E;">YOUR ORDER</div>
+        <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #FFD500;">YOUR ORDER</div>
         <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 15px;">
           <div style="display: flex; justify-content: space-between; gap: 12px;"><span>Inner Circle, {{ planWord }}</span><span><sc-if value="{{ isYearly }}" hint-placeholder-val="{{ false }}"><s style="color: #A9B6E3; margin-right: 8px;">€588.00</s></sc-if>{{ memberPrice }}</span></div>
           <sc-if value="{{ isYearly }}" hint-placeholder-val="{{ false }}">
-            <div style="display: flex; justify-content: space-between; gap: 12px; margin-top: -6px; font-size: 13px; color: #F4CF6E;"><span>12 months for the price of 10</span><span>You save €98</span></div>
+            <div style="display: flex; justify-content: space-between; gap: 12px; margin-top: -6px; font-size: 13px; color: #FFD500;"><span>12 months for the price of 10</span><span>You save €98</span></div>
           </sc-if>
           <sc-if value="{{ isPair }}" hint-placeholder-val="{{ false }}">
             <div style="display: flex; justify-content: space-between; gap: 12px;"><span>Gift: friend's first {{ periodWord }}</span><span>{{ friendPrice }}</span></div>
@@ -105,15 +105,15 @@
           <span style="font-size: 15px;">Today</span><span style="font-family: 'Newsreader', serif; font-size: 40px; font-weight: 300;">{{ todayTotal }}</span>
         </div>
         <p style="font-size: 13px; line-height: 1.55; color: #DCE3F7; margin: 8px 0 24px;">Covers {{ coverage }}. Next {{ nextPayment }} on {{ nextDate }}. Incl. VAT.</p>
-        <button type="button" onClick="{{ onSubmit }}" style="cursor: pointer; height: 52px; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 999px; border: none; background: #FBF9F2; color: #1B3AA0; font-family: inherit; font-size: 16px; font-weight: 500; opacity: {{ ctaOpacity }};">{{ ctaLabel }}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+        <button type="button" onClick="{{ onSubmit }}" style="cursor: pointer; height: 52px; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 999px; border: none; background: #FFD500; color: #14205C; font-family: inherit; font-size: 16px; font-weight: 500; opacity: {{ ctaOpacity }};">{{ ctaLabel }}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
         <p style="font-size: 12px; line-height: 1.5; color: #DCE3F7; margin: 16px 0 0; text-align: center;">Card, PayPal, Apple Pay, Klarna · Payment by Stripe</p>
       </aside>
     </div>
   </main>
 
   <div class="ic-bar">
-    <div><div style="font-size: 12px; color: #DCE3F7;">Today</div><div style="font-family: 'Newsreader', serif; font-size: 28px; line-height: 1.1;">{{ todayTotal }}</div><sc-if value="{{ isYearly }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; color: #F4CF6E; margin-top: 2px;">12 months for the price of 10 · save €98</div></sc-if></div>
-    <button type="button" onClick="{{ onSubmit }}" style="cursor: pointer; height: 52px; padding: 0 24px; display: flex; align-items: center; gap: 8px; border-radius: 999px; border: none; background: #FBF9F2; color: #1B3AA0; font-family: inherit; font-size: 16px; font-weight: 500; opacity: {{ ctaOpacity }};">{{ ctaShort }}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+    <div><div style="font-size: 12px; color: #DCE3F7;">Today</div><div style="font-family: 'Newsreader', serif; font-size: 28px; line-height: 1.1;">{{ todayTotal }}</div><sc-if value="{{ isYearly }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; color: #FFD500; margin-top: 2px;">12 months for the price of 10 · save €98</div></sc-if></div>
+    <button type="button" onClick="{{ onSubmit }}" style="cursor: pointer; height: 52px; padding: 0 24px; display: flex; align-items: center; gap: 8px; border-radius: 999px; border: none; background: #FFD500; color: #14205C; font-family: inherit; font-size: 16px; font-weight: 500; opacity: {{ ctaOpacity }};">{{ ctaShort }}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
   </div>
 </div>
 
