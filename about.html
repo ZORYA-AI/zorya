@@ -108,7 +108,7 @@
 </helmet>
 
 <sc-if value="{{ isAbout }}">
-<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #14205C; background: #FBF9F2; overflow-x: clip; overflow-anchor: none;">
+<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #1B3AA0; background: #FBF9F2; overflow-x: clip; overflow-anchor: none;">
 
     <a onClick="{{ closeMenu }}" href="/inner-circle-checkout" style="display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 10px 20px; background: #1B3AA0; color: #FBF9F2; font-size: 13px; text-align: center;" style-hover="background: #14205C;">
     <span style="font-size: 15px;"><span aria-hidden="true" style="margin-right: 8px; letter-spacing: 4px;">🎄🎁</span><strong style="font-weight: 500;">Give yourself the gift of working smarter with AI.</strong></span>
@@ -116,7 +116,7 @@
   </a>
 
 <header style="position: sticky; top: 0; z-index: 50; backdrop-filter: blur(26px) saturate(1.6); -webkit-backdrop-filter: blur(26px) saturate(1.6); background: rgba(251,249,242,0.88); border-bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px;"><div style="width: 100%; max-width: 1400px; margin: 0 auto; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 4px clamp(56px, 8vw, 112px);">
-    <a href="/" style="font-family: 'Newsreader', serif; font-size: 23px; letter-spacing: -0.01em; color: #14205C; display: flex; align-items: baseline; gap: 9px;">
+    <a href="/" style="font-family: 'Newsreader', serif; font-size: 23px; letter-spacing: -0.01em; color: #1B3AA0; display: flex; align-items: baseline; gap: 9px;">
       <img src="web/logo.webp" alt="Zorya AI" style="height: 72px; width: auto; display: block;">
     </a>
     <button type="button" data-burger="1" aria-label="Menu" onClick="{{ toggleMenu }}" style="display: none; width: 46px; height: 46px; margin-left: auto; align-items: center; justify-content: center; flex-direction: column; gap: 5px; border: 1px solid rgba(27,58,160,0.22); border-radius: 12px; background: rgba(255,255,255,0.5); cursor: pointer; padding: 0;">
@@ -125,7 +125,7 @@
       <span style="display: block; width: 18px; height: 1.5px; background: #14205C;"></span>
     </button>
     <nav data-nav="1" data-open="{{ navOpen }}" style="display: flex; align-items: center; gap: 36px; font-size: 16px; letter-spacing: 0.01em; white-space: nowrap;">
-      <a onClick="{{ closeMenu }}" href="/about" style="color: #14205C;">About</a>
+      <a onClick="{{ closeMenu }}" href="/about" style="color: #1B3AA0;">About</a>
       <a onClick="{{ closeMenu }}" href="/mission-europe">Mission Europe</a>
       <a onClick="{{ closeMenu }}" href="/inner-circle">Inner Circle</a>
       <a onClick="{{ closeMenu }}" href="/accelerator">AI Accelerator</a>
@@ -149,11 +149,11 @@
         <div style="position: relative; aspect-ratio: 4/3; border-radius: 32px; overflow: hidden; background: #F6D2C3; display: flex; align-items: flex-end; padding: 18px;">
           <img src="web/maja.webp" alt="Maja Završnik" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%;">
           <div style="position: relative; padding: 14px 18px; border-radius: 22px; background: linear-gradient(155deg, rgba(255,255,255,0.82), rgba(255,255,255,0.62) 65%); border: 1px solid rgba(255,255,255,0.8); box-shadow: 0 18px 42px rgba(20,32,92,0.18), inset 0 1px 0 rgba(255,255,255,0.75); backdrop-filter: blur(30px) saturate(1.8); -webkit-backdrop-filter: blur(30px) saturate(1.8); animation: floaty 8s ease-in-out infinite;">
-            <div style="font-family: 'Newsreader', serif; font-size: 20px; letter-spacing: -0.01em; color: #14205C;">Maja Završnik</div>
+            <div style="font-family: 'Newsreader', serif; font-size: 20px; letter-spacing: -0.01em; color: #1B3AA0;">Maja Završnik</div>
             <div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #1B3AA0; margin-top: 5px;">CEO and co-founder</div>
           </div>
         </div>
-        <p style="font-size: 15px; line-height: 1.65; color: #4A5580; margin: 22px 0 0; text-wrap: pretty;">Thirteen years in marketing, 5x founder and AI GTM strategist. An anthropologist by training, she fights for inclusivity and diversity in AI. Builder, keynote and TEDx speaker.</p>
+        <p style="font-size: 15px; line-height: 1.65; color: #1B3AA0; margin: 22px 0 0; text-wrap: pretty;">Thirteen years in marketing, 5x founder and AI GTM strategist. An anthropologist by training, she fights for inclusivity and diversity in AI. Builder, keynote and TEDx speaker.</p>
         <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px;">
             <span style="padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(232,85,46,0.75); background: rgba(232,85,46,0.16); font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #1B3AA0;">Growth marketing</span>
             <span style="padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(232,85,46,0.75); background: rgba(232,85,46,0.16); font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #1B3AA0;">5x founder</span>
@@ -169,9 +169,9 @@
         </div>
         <sc-if value="{{ majaOpen }}" hint-placeholder-val="{{ false }}">
           <div style="margin-top: 16px; padding: 22px 24px; border-radius: 24px; background: linear-gradient(155deg, rgba(255,255,255,0.72), rgba(255,255,255,0.42) 60%); border: 1px solid rgba(255,255,255,0.8); box-shadow: 0 16px 40px rgba(20,32,92,0.08), inset 0 1px 0 rgba(255,255,255,0.9); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4); display: grid; gap: 14px;">
-            <p style="font-size: 14px; line-height: 1.7; color: #4A5580; margin: 0; text-wrap: pretty;">Maja Zavrsnik is a growth marketer, founder and speaker. She grew up in Ljubljana, Slovenia, has lived in five countries, and studied Cultural Studies and Strategic Marketing Communication. For ten years she grew SaaS and hospitality companies across the UK, EMEA and the US, driving 350% growth at Factorial HR on its way to unicorn status. She later helped launch seven EMEA and Middle East markets for Beyond and doubled traffic and leads at Somewhere Crazy.</p>
-            <p style="font-size: 14px; line-height: 1.7; color: #4A5580; margin: 0; text-wrap: pretty;">Three years ago her focus shifted to AI. She worked on an AI therapist that would be accessible to people anytime, anywhere, widening the access of personal support for people. Today she runs SheAI, a United-Nations partners of AI for Good and works directly with companies, organisations and universities to close that gap in practice.</p>
-            <p style="font-size: 14px; line-height: 1.7; color: #4A5580; margin: 0; text-wrap: pretty;">She is also a founder of five ventures, all with social impact, a TEDx speaker, a two-time Mobile World Congress speaker, and has spoken for the AI Collective and Agenda for Change. As a speaker she advocates for diversity in AI, in hiring, promotions, data sets and product development.</p>
+            <p style="font-size: 14px; line-height: 1.7; color: #1B3AA0; margin: 0; text-wrap: pretty;">Maja Zavrsnik is a growth marketer, founder and speaker. She grew up in Ljubljana, Slovenia, has lived in five countries, and studied Cultural Studies and Strategic Marketing Communication. For ten years she grew SaaS and hospitality companies across the UK, EMEA and the US, driving 350% growth at Factorial HR on its way to unicorn status. She later helped launch seven EMEA and Middle East markets for Beyond and doubled traffic and leads at Somewhere Crazy.</p>
+            <p style="font-size: 14px; line-height: 1.7; color: #1B3AA0; margin: 0; text-wrap: pretty;">Three years ago her focus shifted to AI. She worked on an AI therapist that would be accessible to people anytime, anywhere, widening the access of personal support for people. Today she runs SheAI, a United-Nations partners of AI for Good and works directly with companies, organisations and universities to close that gap in practice.</p>
+            <p style="font-size: 14px; line-height: 1.7; color: #1B3AA0; margin: 0; text-wrap: pretty;">She is also a founder of five ventures, all with social impact, a TEDx speaker, a two-time Mobile World Congress speaker, and has spoken for the AI Collective and Agenda for Change. As a speaker she advocates for diversity in AI, in hiring, promotions, data sets and product development.</p>
           </div>
         </sc-if>
       </div>
@@ -179,11 +179,11 @@
         <div style="position: relative; aspect-ratio: 4/3; border-radius: 32px; overflow: hidden; background: #F6D2C3; display: flex; align-items: flex-end; padding: 18px;">
           <img src="web/sara.webp" alt="Sara Kukovec" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%;">
           <div style="position: relative; padding: 14px 18px; border-radius: 22px; background: linear-gradient(155deg, rgba(255,255,255,0.82), rgba(255,255,255,0.62) 65%); border: 1px solid rgba(255,255,255,0.8); box-shadow: 0 18px 42px rgba(20,32,92,0.18), inset 0 1px 0 rgba(255,255,255,0.75); backdrop-filter: blur(30px) saturate(1.8); -webkit-backdrop-filter: blur(30px) saturate(1.8); animation: floaty 8s ease-in-out infinite;">
-            <div style="font-family: 'Newsreader', serif; font-size: 20px; letter-spacing: -0.01em; color: #14205C;">Sara Kukovec</div>
+            <div style="font-family: 'Newsreader', serif; font-size: 20px; letter-spacing: -0.01em; color: #1B3AA0;">Sara Kukovec</div>
             <div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #1B3AA0; margin-top: 5px;">Managing partner and co-founder</div>
           </div>
         </div>
-        <p style="font-size: 15px; line-height: 1.65; color: #4A5580; margin: 22px 0 0; text-wrap: pretty;">Fifteen years in product and operations, the last four spent shipping AI systems inside companies from ten to ten thousand people. Builder, keynote and TEDx speaker.</p>
+        <p style="font-size: 15px; line-height: 1.65; color: #1B3AA0; margin: 22px 0 0; text-wrap: pretty;">Fifteen years in product and operations, the last four spent shipping AI systems inside companies from ten to ten thousand people. Builder, keynote and TEDx speaker.</p>
         <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px;">
             <span style="padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(232,85,46,0.75); background: rgba(232,85,46,0.16); font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #1B3AA0;">Product &amp; operations</span>
             <span style="padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(232,85,46,0.75); background: rgba(232,85,46,0.16); font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #1B3AA0;">AI systems in production</span>
@@ -198,10 +198,10 @@
         </div>
         <sc-if value="{{ saraOpen }}" hint-placeholder-val="{{ false }}">
           <div style="margin-top: 16px; padding: 22px 24px; border-radius: 24px; background: linear-gradient(155deg, rgba(255,255,255,0.72), rgba(255,255,255,0.42) 60%); border: 1px solid rgba(255,255,255,0.8); box-shadow: 0 16px 40px rgba(20,32,92,0.08), inset 0 1px 0 rgba(255,255,255,0.9); backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4); display: grid; gap: 14px;">
-            <p style="font-size: 14px; line-height: 1.7; color: #4A5580; margin: 0; text-wrap: pretty;">Sara Kukovec is an engineer, innovator and entrepreneur. She grew up in Slovenia, played basketball at competitive level and studied industrial engineering. For eighteen years she built infrastructure, with project responsibility of more than 400 million euros. She later served as managing director of eight mid-sized companies belonging to a family investment holding, developing several business models within them.</p>
-            <p style="font-size: 14px; line-height: 1.7; color: #4A5580; margin: 0; text-wrap: pretty;">She then founded her first own company, Builders &amp; Co. She thinks in systems and acts for the long term. She selects her projects by where solutions have the greatest leverage, socially and planetarily. Today she rebuilds established organisations around AI, develops new business areas and supports the founding and growth of new companies.</p>
+            <p style="font-size: 14px; line-height: 1.7; color: #1B3AA0; margin: 0; text-wrap: pretty;">Sara Kukovec is an engineer, innovator and entrepreneur. She grew up in Slovenia, played basketball at competitive level and studied industrial engineering. For eighteen years she built infrastructure, with project responsibility of more than 400 million euros. She later served as managing director of eight mid-sized companies belonging to a family investment holding, developing several business models within them.</p>
+            <p style="font-size: 14px; line-height: 1.7; color: #1B3AA0; margin: 0; text-wrap: pretty;">She then founded her first own company, Builders &amp; Co. She thinks in systems and acts for the long term. She selects her projects by where solutions have the greatest leverage, socially and planetarily. Today she rebuilds established organisations around AI, develops new business areas and supports the founding and growth of new companies.</p>
             
-            <p style="font-size: 14px; line-height: 1.7; color: #4A5580; margin: 0; text-wrap: pretty;">She is also a shareholder in further ventures, editor of five specialist books and co-author of others, a TEDx speaker and active on several boards. As a mentor she advocates for female entrepreneurship.</p>
+            <p style="font-size: 14px; line-height: 1.7; color: #1B3AA0; margin: 0; text-wrap: pretty;">She is also a shareholder in further ventures, editor of five specialist books and co-author of others, a TEDx speaker and active on several boards. As a mentor she advocates for female entrepreneurship.</p>
           </div>
         </sc-if>
       </div>
@@ -234,7 +234,7 @@
         <div onMouseMove="{{ v.onMove }}" onMouseLeave="{{ v.onLeave }}" style="padding: 30px 26px 32px; border-radius: 32px; background: linear-gradient(155deg, rgba(255,255,255,0.42), rgba(255,255,255,0.14) 65%); border: 1px solid rgba(255,255,255,0.55); box-shadow: 0 18px 40px rgba(20,32,92,0.1), inset 0 1px 0 rgba(255,255,255,0.6); backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6); transition: transform 0.12s ease-out; will-change: transform; {{ v.tiltStyle }}">
           <div style="font-family: 'Newsreader', serif; font-size: 29px; color: #E8552E; letter-spacing: -0.01em;">{{ v.n }}</div>
           <h3 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 22px; letter-spacing: -0.01em; margin: 14px 0 8px;">{{ v.title }}</h3>
-          <p style="font-size: 14px; line-height: 1.6; color: #4A5580; margin: 0; text-wrap: pretty;">{{ v.body }}</p>
+          <p style="font-size: 14px; line-height: 1.6; color: #1B3AA0; margin: 0; text-wrap: pretty;">{{ v.body }}</p>
         </div>
       </sc-for>
     </div>
@@ -257,7 +257,7 @@
       <div>
         <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;">Beyond this room</div>
         <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(28px, 3vw, 40px); line-height: 1.12; letter-spacing: -0.02em; margin: 14px 0 0; max-width: 22ch;">Why we're building this across Europe</h2>
-        <p style="font-size: 16px; line-height: 1.65; color: #4A5580; margin: 16px 0 0; max-width: 54ch; text-wrap: pretty;">Slovenia is where we start. Mission Europe sets out why we exist, how we work country by country, and where we intend to be by 2030.</p>
+        <p style="font-size: 16px; line-height: 1.65; color: #1B3AA0; margin: 16px 0 0; max-width: 54ch; text-wrap: pretty;">Slovenia is where we start. Mission Europe sets out why we exist, how we work country by country, and where we intend to be by 2030.</p>
       </div>
       <div>
         <a onClick="{{ closeMenu }}" href="/mission-europe" style="display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; border-radius: 999px; background: #1B3AA0; color: #FBF9F2; font-size: 14px; font-weight: 500;" style-hover="background: #14205C; color: #FBF9F2;">Read Mission Europe <span style="font-size: 15px;">→</span></a>
@@ -271,7 +271,7 @@
         <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(31px, 3.6vw, 49px); line-height: 1.08; letter-spacing: -0.02em; color: #FBF9F2; margin: 0;">See how we teach it</h2>
         <p style="font-size: 16px; line-height: 1.6; color: rgba(251,249,242,0.78); margin: 18px 0 0;">AI-First Leaders, the 10-week accelerator, is where this work happens. Read the program, then decide.</p>
         <div style="margin-top: 30px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-          <a href="/accelerator" style="padding: 15px 30px; border-radius: 999px; background: {{ accent }}; color: #14205C; font-size: 14px;" style-hover="filter: brightness(1.06);">See the program</a>
+          <a href="/accelerator" style="padding: 15px 30px; border-radius: 999px; background: {{ accent }}; color: #1B3AA0; font-size: 14px;" style-hover="filter: brightness(1.06);">See the program</a>
           <a href="/contact" style="padding: 15px 26px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28); color: #FBF9F2; font-size: 14px;" style-hover="background: rgba(255,255,255,0.10);">Talk to us</a>
         </div>
       </div>
@@ -281,7 +281,7 @@
   <footer style="padding: 6px clamp(56px, 8vw, 112px) 38px; max-width: 1400px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap; border-top: 1px solid rgba(27,58,160,0.14); padding-top: 40px;">
     <div>
       <img src="web/logo.webp" alt="Zorya AI" style="height: 56px; width: auto; display: block;">
-      <div style="font-size: 13px; color: #4A5580; margin-top: 6px;">Global community, local events</div>
+      <div style="font-size: 13px; color: #1B3AA0; margin-top: 6px;">Global community, local events</div>
       <div style="display: flex; align-items: center; gap: 18px; margin-top: 14px; font-size: 13px;">
         <a onClick="{{ closeMenu }}" href="/slovenija" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Slovenija</a>
         <a onClick="{{ closeMenu }}" href="/free-masterclass" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Free Masterclass</a>

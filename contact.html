@@ -107,7 +107,7 @@
 </helmet>
 
 <sc-if value="{{ isContact }}">
-<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #14205C; background: #FBF9F2; min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip;">
+<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #1B3AA0; background: #FBF9F2; min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip;">
 
     <a onClick="{{ closeMenu }}" href="/inner-circle-checkout" style="display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 10px 20px; background: #1B3AA0; color: #FBF9F2; font-size: 13px; text-align: center;" style-hover="background: #14205C;">
     <span style="font-size: 15px;"><span aria-hidden="true" style="margin-right: 8px; letter-spacing: 4px;">🎄🎁</span><strong style="font-weight: 500;">Give yourself the gift of working smarter with AI.</strong></span>
@@ -115,7 +115,7 @@
   </a>
 
 <header style="position: sticky; top: 0; z-index: 50; backdrop-filter: blur(26px) saturate(1.6); -webkit-backdrop-filter: blur(26px) saturate(1.6); background: rgba(251,249,242,0.88); border-bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px;"><div style="width: 100%; max-width: 1400px; margin: 0 auto; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 4px clamp(56px, 8vw, 112px);">
-    <a href="/" style="font-family: 'Newsreader', serif; font-size: 23px; letter-spacing: -0.01em; color: #14205C; display: flex; align-items: baseline; gap: 9px;">
+    <a href="/" style="font-family: 'Newsreader', serif; font-size: 23px; letter-spacing: -0.01em; color: #1B3AA0; display: flex; align-items: baseline; gap: 9px;">
       <img src="web/logo.webp" alt="Zorya AI" style="height: 72px; width: auto; display: block;">
     </a>
     <button type="button" data-burger="1" aria-label="Menu" onClick="{{ toggleMenu }}" style="display: none; width: 46px; height: 46px; margin-left: auto; align-items: center; justify-content: center; flex-direction: column; gap: 5px; border: 1px solid rgba(27,58,160,0.22); border-radius: 12px; background: rgba(255,255,255,0.5); cursor: pointer; padding: 0;">
@@ -128,7 +128,7 @@
       <a onClick="{{ closeMenu }}" href="/mission-europe">Mission Europe</a>
       <a onClick="{{ closeMenu }}" href="/inner-circle">Inner Circle</a>
       <a onClick="{{ closeMenu }}" href="/accelerator">AI Accelerator</a>
-      <a onClick="{{ closeMenu }}" href="/contact" style="color: #14205C;">Contact</a>
+      <a onClick="{{ closeMenu }}" href="/contact" style="color: #1B3AA0;">Contact</a>
       <a onClick="{{ closeMenu }}" href="/inner-circle" style="display: inline-block; white-space: nowrap; padding: 10px 20px; border-radius: 999px; background: #1B3AA0; color: #FBF9F2; font-size: 12px; letter-spacing: 0.02em;" style-hover="background: #14205C;">Become a founding member</a>
     </nav>
   </div></header>
@@ -136,9 +136,9 @@
   <section style="flex: 1; padding: 65px clamp(56px, 8vw, 112px) 70px; max-width: 1400px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 72px; align-items: center;">
     <div>
       <h1 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(43px, 4.8vw, 73px); line-height: 1.03; letter-spacing: -0.025em; margin: 0;">Let’s <em style="font-style: italic; color: #E8552E;">talk</em></h1>
-      <p style="font-size: 17px; line-height: 1.65; color: #4A5580; margin: 24px 0 0; max-width: 420px; text-wrap: pretty;">Do you have a question? Would you like to collaborate? Sponsor, co-host, invest, teach, contribute...? We'd love to hear from you.<br><br></p>
+      <p style="font-size: 17px; line-height: 1.65; color: #1B3AA0; margin: 24px 0 0; max-width: 420px; text-wrap: pretty;">Do you have a question? Would you like to collaborate? Sponsor, co-host, invest, teach, contribute...? We'd love to hear from you.<br><br></p>
       
-      <div style="margin-top: 30px; display: grid; gap: 10px; font-size: 14px; color: #4A5580;">
+      <div style="margin-top: 30px; display: grid; gap: 10px; font-size: 14px; color: #1B3AA0;">
         <a href="mailto:team@zoryaai.com" style="font-family: 'Newsreader', serif; font-size: 34px; letter-spacing: -0.01em; color: #1B3AA0;" style-hover="color: #E8552E;">team@zoryaai.com<br><br></a>
         
       </div><span style="font-size: 14px">Global community, local events</span>
@@ -152,7 +152,7 @@
   <footer style="padding: 6px clamp(56px, 8vw, 112px) 38px; max-width: 1400px; margin: 0 auto; width: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap; border-top: 1px solid rgba(27,58,160,0.14); padding-top: 40px;">
     <div>
       <img src="web/logo.webp" alt="Zorya AI" style="height: 56px; width: auto; display: block;">
-      <div style="font-size: 13px; color: #4A5580; margin-top: 6px;">Global community, local events</div>
+      <div style="font-size: 13px; color: #1B3AA0; margin-top: 6px;">Global community, local events</div>
       <div style="display: flex; align-items: center; gap: 18px; margin-top: 14px; font-size: 13px;">
         <a onClick="{{ closeMenu }}" href="/slovenija" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Slovenija</a>
         <a onClick="{{ closeMenu }}" href="/free-masterclass" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Free Masterclass</a>
