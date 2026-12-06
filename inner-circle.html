@@ -104,6 +104,7 @@
     [data-thread-line] { left: 6px !important; right: auto !important; top: 6px !important; bottom: 6px !important; width: 1px !important; height: auto !important; }
     [data-thread-item] { flex-direction: row !important; align-items: flex-start !important; gap: 16px !important; }
   }
+  @media (max-width:900px){ [data-circle-photo]{position:relative!important;width:100%!important;height:420px!important;-webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%)!important;mask-image:linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%)!important} #top{display:flex;flex-direction:column-reverse;padding-top:8px!important;padding-bottom:24px!important} #top > div:last-child{padding-top:16px!important;padding-bottom:8px!important} }
 </style>
 <script async="" src="https://tally.so/widgets/embed.js"></script>
 </helmet>
@@ -137,21 +138,37 @@
     </nav>
   </div></header>
 
-  <section id="top" style="padding: 72px clamp(56px, 8vw, 112px) 88px; max-width: 1400px; margin: 0 auto;">
-    <div style="display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 64px; align-items: center;">
+  <section id="top" style="position: relative; overflow: hidden;">
+    <div data-circle-photo="1" style="position: absolute; z-index: 0; top: 0; right: 0; bottom: 0; width: 60%; -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%), linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0%, #000 38%), linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%); mask-composite: intersect;">
+      <img src="web/circle-hero-1000.webp" srcset="web/circle-hero-1000.webp 1000w, web/circle-hero.webp 1500w" sizes="(max-width: 900px) 100vw, 60vw" alt="A member relaxing in an armchair with her laptop, smiling" fetchpriority="high" style="width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; display: block;">
+    </div>
+    <div style="position: relative; z-index: 2; padding: 72px clamp(56px, 8vw, 112px) 88px; max-width: 1400px; margin: 0 auto; box-sizing: border-box;">
+    <div style="max-width: 600px;">
       <div>
         <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;">Monthly membership · Founding members welcome</div>
         <h1 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(50px, 6.2vw, 92px); line-height: 1; letter-spacing: -0.03em; margin: 18px 0 0;">The <em style="font-style: italic; color: #E8552E;">Inner Circle</em></h1>
         <p style="font-size: 19px; line-height: 1.55; color: #14205C; margin: 24px 0 0; max-width: 520px; text-wrap: balance;">Build with AI together, one small step every week.</p>
         <p style="margin: 28px 0 0;"><a href="/quiz" style="display: inline-flex; align-items: center; min-height: 48px; padding: 8px 24px; border-radius: 999px; border: 1px solid rgba(20,32,92,0.32); color: #14205C; font-size: 15px; font-weight: 500; border-color: #E8552E" style-hover="background: rgba(27,58,160,0.08);">Test yourself and find your AI level in 2 minutes →</a></p>
         <div id="join-circle" style="margin-top: 20px; max-width: 560px;">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px;"><a href="/inner-circle-checkout" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 26px; border-radius: 999px; font-size: 15px; font-weight: 500; text-align: center; background: #1B3AA0; color: #FBF9F2;" style-hover="background: #14205C;">Become a founding member</a><span style="font-size: 14px; line-height: 1.5; color: #4A5580;">€49 a month or €490 a year, locked for life.</span></div>
+<div style="margin-top: 8px; max-width: 420px; padding: 24px; border-radius: 20px; background: #1B3AA0; color: #FBF9F2; box-shadow: 0 18px 40px rgba(20,32,92,0.16);">
+        <div role="group" aria-label="Billing" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 4px; border-radius: 999px; background: rgba(251,249,242,0.12);">
+          <button type="button" onClick="{{ heroPickMonthly }}" aria-pressed="{{ heroMPressed }}" style="height: 44px; border: none; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 15px; background: {{ heroMBg }}; color: {{ heroMInk }};">Monthly</button>
+          <button type="button" onClick="{{ heroPickYearly }}" aria-pressed="{{ heroYPressed }}" style="height: 44px; border: none; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 15px; background: {{ heroYBg }}; color: {{ heroYInk }};">Yearly <span style="color: {{ heroSaveInk }}; font-weight: 500;">save €98</span></button>
+        </div>
+        <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 18px;">
+          <sc-if value="{{ heroYearly }}" hint-placeholder-val="{{ false }}"><s style="font-size: 15px; color: #A9B6E3;">€588</s></sc-if>
+          <span style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 32px; line-height: 1;">{{ heroPrice }}</span>
+          <span style="font-size: 14px; color: #DCE3F7;">{{ heroPer }}</span>
+        </div>
+        <div style="font-size: 15px; font-weight: 500; color: #FFD500; margin-top: 8px;">Founding price, locked for life</div>
+        <a href="{{ heroHref }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 54px; margin-top: 18px; border-radius: 999px; background: #FFD500; color: #14205C; font-size: 16px; font-weight: 500;" style-hover="background: #FBF9F2;">Become a founding member <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        <div style="font-size: 13px; color: #DCE3F7; margin-top: 12px; text-align: center;">Incl. VAT · Cancel any month</div>
+      </div>
         </div>
       </div>
-      <div style="position: relative; aspect-ratio: 4/5; border-radius: 24px; overflow: hidden; background: #F6D2C3;">
-        <img src="web/meetup-6.webp" alt="Two members smiling and chatting at a Zorya AI meetup" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block;">
-      </div>
+
     </div>
+  </div>
   </section>
 
   <section style="background: #1B3AA0; color: #FBF9F2; padding: 96px clamp(56px, 8vw, 112px);">
@@ -978,9 +995,24 @@ class Component extends DCLogic {
     };
   }
 
+  heroVals() {
+    const m = this.state.heroPlan !== 'yearly';
+    return {
+      heroYearly: !m, heroPrice: m ? '€49' : '€490', heroPer: m ? 'per month' : 'per year',
+      heroMPressed: String(m), heroYPressed: String(!m),
+      heroMBg: m ? '#FBF9F2' : 'transparent', heroMInk: m ? '#1B3AA0' : '#FBF9F2',
+      heroYBg: m ? 'transparent' : '#FBF9F2', heroYInk: m ? '#FBF9F2' : '#1B3AA0',
+      heroSaveInk: m ? '#FFD500' : '#C8401A',
+      heroHref: '/inner-circle-checkout?plan=' + (m ? 'monthly' : 'yearly'),
+      heroPickMonthly: () => this.setState({ heroPlan: 'monthly' }),
+      heroPickYearly: () => this.setState({ heroPlan: 'yearly' })
+    };
+  }
+
   renderVals() {
     const r = this.state.route;
     return {
+      ...this.heroVals(),
       ...this.homeVals(),
       ...this.servicesVals(),
       ...this.aboutVals(),
