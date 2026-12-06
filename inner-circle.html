@@ -105,6 +105,7 @@
     [data-thread-item] { flex-direction: row !important; align-items: flex-start !important; gap: 16px !important; }
   }
   @media (max-width:900px){ [data-circle-photo]{position:relative!important;width:100%!important;height:420px!important;-webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%)!important;mask-image:linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%)!important} #top{display:flex;flex-direction:column;padding-top:8px!important;padding-bottom:24px!important} #top > div:nth-child(2){order:1;padding-top:16px!important;padding-bottom:8px!important} [data-circle-photo]{order:2} [data-quiz-card]{order:3;position:relative!important;right:auto!important;top:auto!important;width:auto!important;margin:-40px 16px 0!important;animation:none!important} }
+  @media (min-width:901px){ #top{min-height:calc(100vh - 120px);display:flex;align-items:center} #top > div:nth-child(2){width:100%} }
 </style>
 <script async="" src="https://tally.so/widgets/embed.js"></script>
 </helmet>
@@ -160,7 +161,7 @@
           <span style="font-size: 14px; color: #DCE3F7;">{{ heroPer }}</span>
         </div>
         <a href="{{ heroHref }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 54px; margin-top: 18px; border-radius: 999px; background: #FFD500; color: #1B3AA0; font-size: 16px; font-weight: 500;" style-hover="background: #FBF9F2;">Become a founding member <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-        <div style="font-size: 15px; font-weight: 500; color: #FFD500; margin-top: 14px; line-height: 1.45; text-align: center;">Founding price, locked for life<br>We start on 4 January 2027</div>
+        <div style="font-size: 15px; font-weight: 500; color: #FBF9F2; margin-top: 14px; line-height: 1.45; text-align: center;">Founding price, locked for life<br>We start on 4 January 2027</div>
       </div>
         </div>
       </div>
@@ -398,7 +399,7 @@
             <span style="font-size: 15px; color: #DCE3F7;">{{ heroPer }}</span>
           </div>
           <a href="{{ heroHref }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; margin-top: 20px; border-radius: 999px; background: #FFD500; color: #1B3AA0; font-size: 17px; font-weight: 500;" style-hover="background: #FBF9F2;">Become a founding member <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-          <div style="font-size: 15px; font-weight: 500; color: #FFD500; margin-top: 14px; line-height: 1.45;">Founding price, locked for life<br>We start on 4 January 2027</div>
+          <div style="font-size: 15px; font-weight: 500; color: #FBF9F2; margin-top: 14px; line-height: 1.45;">Founding price, locked for life<br>We start on 4 January 2027</div>
           <p style="font-size: 11px; line-height: 1.45; margin: 18px 0 0; color: rgba(251,249,242,0.72);">* By applying you agree to receive occasional emails from Zorya AI about events and membership. Unsubscribe any time.</p>
         </div>
       </div>
