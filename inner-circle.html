@@ -159,9 +159,8 @@
           <span style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 32px; line-height: 1;">{{ heroPrice }}</span>
           <span style="font-size: 14px; color: #DCE3F7;">{{ heroPer }}</span>
         </div>
-        <div style="font-size: 15px; font-weight: 500; color: #FFD500; margin-top: 8px; line-height: 1.45;">Founding price, locked for life<br>We start on 4 January 2027</div>
         <a href="{{ heroHref }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 54px; margin-top: 18px; border-radius: 999px; background: #FFD500; color: #1B3AA0; font-size: 16px; font-weight: 500;" style-hover="background: #FBF9F2;">Become a founding member <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-        <div style="font-size: 13px; color: #DCE3F7; margin-top: 12px; text-align: center;">Incl. VAT · Cancel any month</div>
+        <div style="font-size: 15px; font-weight: 500; color: #FFD500; margin-top: 14px; line-height: 1.45; text-align: center;">Founding price, locked for life<br>We start on 4 January 2027</div>
       </div>
         </div>
       </div>
@@ -1010,7 +1009,7 @@ class Component extends DCLogic {
   heroVals() {
     const m = this.state.heroPlan !== 'yearly';
     return {
-      heroYearly: !m, heroPrice: m ? '€49' : '€490', heroPer: m ? 'per month' : 'per year',
+      heroYearly: !m, heroPrice: m ? '€49' : '€490', heroPer: m ? 'per month, incl. VAT' : 'per year, incl. VAT',
       heroMPressed: String(m), heroYPressed: String(!m),
       heroMBg: m ? '#FBF9F2' : 'transparent', heroMInk: m ? '#1B3AA0' : '#FBF9F2',
       heroYBg: m ? 'transparent' : '#FBF9F2', heroYInk: m ? '#FBF9F2' : '#1B3AA0',

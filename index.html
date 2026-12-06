@@ -982,7 +982,7 @@ class Component extends DCLogic {
   heroVals() {
     const m = this.state.heroPlan !== 'yearly';
     return {
-      heroYearly: !m, heroPrice: m ? '€49' : '€490', heroPer: m ? 'per month' : 'per year',
+      heroYearly: !m, heroPrice: m ? '€49' : '€490', heroPer: m ? 'per month, incl. VAT' : 'per year, incl. VAT',
       heroMPressed: String(m), heroYPressed: String(!m),
       heroMBg: m ? '#FBF9F2' : 'transparent', heroMInk: m ? '#1B3AA0' : '#FBF9F2',
       heroYBg: m ? 'transparent' : '#FBF9F2', heroYInk: m ? '#FBF9F2' : '#1B3AA0',
