@@ -107,12 +107,26 @@
 </helmet>
 
 <sc-if value="{{ isQuiz }}">
-<div data-screen-label="AI level quiz" style="font-family: 'DM Sans', system-ui, sans-serif; color: #14205C; background: #FBF9F2; min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip;">
+<div data-screen-label="AI level quiz" style="font-family: 'DM Sans', system-ui, sans-serif; color: #1B3AA0; background: #FBF9F2; min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip;">
 <iframe name="wl-sink" title="Waitlist submission" style="display: none;"></iframe>
-<header style="border-bottom: 1px solid rgba(27,58,160,0.14);"><div style="width: 100%; max-width: 1400px; margin: 0 auto; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 4px clamp(24px, 8vw, 112px);">
-  <a href="/" style="display: inline-block;"><img src="web/logo.webp" alt="Zorya AI" style="height: 72px; width: auto; display: block;"></a>
-  <a href="/inner-circle" style="font-size: 14px; color: #1B3AA0;">← The Inner Circle</a>
-</div></header>
+<header style="position: sticky; top: 0; z-index: 50; backdrop-filter: blur(26px) saturate(1.6); -webkit-backdrop-filter: blur(26px) saturate(1.6); background: rgba(251,249,242,0.88); border-bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px;"><div style="width: 100%; max-width: 1400px; margin: 0 auto; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 4px clamp(56px, 8vw, 112px);">
+    <a href="/" style="font-family: 'Newsreader', serif; font-size: 23px; letter-spacing: -0.01em; color: #1B3AA0; display: flex; align-items: baseline; gap: 9px;">
+      <img src="web/logo.webp" alt="Zorya AI" style="height: 72px; width: auto; display: block;">
+    </a>
+    <button type="button" data-burger="1" aria-label="Menu" onClick="{{ toggleMenu }}" style="display: none; width: 46px; height: 46px; margin-left: auto; align-items: center; justify-content: center; flex-direction: column; gap: 5px; border: 1px solid rgba(27,58,160,0.22); border-radius: 12px; background: rgba(255,255,255,0.5); cursor: pointer; padding: 0;">
+      <span style="display: block; width: 18px; height: 1.5px; background: #14205C;"></span>
+      <span style="display: block; width: 18px; height: 1.5px; background: #14205C;"></span>
+      <span style="display: block; width: 18px; height: 1.5px; background: #14205C;"></span>
+    </button>
+    <nav data-nav="1" data-open="{{ navOpen }}" style="display: flex; align-items: center; gap: 36px; font-size: 16px; letter-spacing: 0.01em; white-space: nowrap;">
+      <a onClick="{{ closeMenu }}" href="/about">About</a>
+      <a onClick="{{ closeMenu }}" href="/mission-europe">Mission Europe</a>
+      <a onClick="{{ closeMenu }}" href="/inner-circle">Inner Circle</a>
+      <a onClick="{{ closeMenu }}" href="/accelerator">AI Accelerator</a>
+      <a onClick="{{ closeMenu }}" href="/contact">Contact</a>
+      <a onClick="{{ closeMenu }}" href="/inner-circle" style="display: inline-block; white-space: nowrap; padding: 10px 20px; border-radius: 999px; background: #1B3AA0; color: #FBF9F2; font-size: 12px; letter-spacing: 0.02em;" style-hover="background: #14205C;">Join the Circle</a>
+    </nav>
+  </div></header>
 <main style="flex: 1; width: 100%; max-width: 680px; margin: 0 auto; box-sizing: border-box; padding: 64px clamp(24px, 6vw, 40px) 96px;">
 <sc-if value="{{ quizAsking }}" hint-placeholder-val="{{ true }}">
   <div style="display: flex; align-items: center; gap: 16px;"><span style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #E8552E;">{{ quizCount }}</span><div style="flex: 1; height: 4px; border-radius: 2px; background: rgba(27,58,160,0.12);"><div style="height: 100%; border-radius: 2px; background: #E8552E; width: {{ quizPct }}; transition: width 360ms cubic-bezier(.2,.6,.2,1);"></div></div></div>
@@ -122,39 +136,39 @@
     <div role="group" aria-label="Answers" style="display: grid; gap: 10px;">
       <sc-for list="{{ quizOptions }}" as="o" hint-placeholder-count="4"><button type="button" onClick="{{ o.pick }}" style="text-align: left; min-height: 60px; padding: 16px 22px; border-radius: 16px; cursor: {{ o.cur }}; font: 400 17px/1.4 'DM Sans', sans-serif; transition: border-color 120ms, box-shadow 200ms; background: {{ o.bg }}; color: {{ o.fg }}; border: 1.5px solid {{ o.bd }};" style-hover="border-color: #E8552E; box-shadow: 0 0 0 4px rgba(232,85,46,0.16);">{{ o.label }}</button></sc-for>
     </div>
-    <sc-if value="{{ quizRevealed }}" hint-placeholder-val="{{ false }}"><div style="padding: 22px 24px; border-radius: 16px; background: #EDF1FB;"><div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #E8552E;">The short answer</div><p style="font-size: 16px; line-height: 1.6; color: #14205C; margin: 8px 0 0; text-wrap: pretty;">{{ quizWhy }}</p><button type="button" onClick="{{ quizNext }}" style="margin-top: 18px; height: 52px; padding: 0 28px; border-radius: 999px; border: 0; cursor: pointer; background: #1B3AA0; color: #FBF9F2; font: 500 15px 'DM Sans', sans-serif;" style-hover="background: #14205C;">{{ quizNextLabel }} →</button></div></sc-if>
-    <sc-if value="{{ quizCanBack }}" hint-placeholder-val="{{ false }}"><div><button type="button" onClick="{{ quizBack }}" style="height: 48px; padding: 0 22px; border-radius: 999px; border: 1.5px solid rgba(20,32,92,0.32); background: transparent; cursor: pointer; color: #14205C; font: 500 15px 'DM Sans', sans-serif;">← Back</button></div></sc-if>
-    <p style="font-size: 14px; line-height: 1.5; color: #4A5580; margin: 0;">Nine questions: how you use AI today, then foundations, building and governance. "I am not sure" is a fine answer.</p>
+    <sc-if value="{{ quizRevealed }}" hint-placeholder-val="{{ false }}"><div style="padding: 22px 24px; border-radius: 16px; background: #EDF1FB;"><div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #E8552E;">The short answer</div><p style="font-size: 16px; line-height: 1.6; color: #1B3AA0; margin: 8px 0 0; text-wrap: pretty;">{{ quizWhy }}</p><button type="button" onClick="{{ quizNext }}" style="margin-top: 18px; height: 52px; padding: 0 28px; border-radius: 999px; border: 0; cursor: pointer; background: #1B3AA0; color: #FBF9F2; font: 500 15px 'DM Sans', sans-serif;" style-hover="background: #14205C;">{{ quizNextLabel }} →</button></div></sc-if>
+    <sc-if value="{{ quizCanBack }}" hint-placeholder-val="{{ false }}"><div><button type="button" onClick="{{ quizBack }}" style="height: 48px; padding: 0 22px; border-radius: 999px; border: 1.5px solid rgba(20,32,92,0.32); background: transparent; cursor: pointer; color: #1B3AA0; font: 500 15px 'DM Sans', sans-serif;">← Back</button></div></sc-if>
+    <p style="font-size: 14px; line-height: 1.5; color: #1B3AA0; margin: 0;">Nine questions: how you use AI today, then foundations, building and governance. "I am not sure" is a fine answer.</p>
   </div>
 </sc-if>
 <sc-if value="{{ quizDone }}" hint-placeholder-val="{{ false }}">
   <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;">Your AI level · {{ quizLevelN }} of 4</div>
   <div style="display: flex; gap: 6px; margin-top: 14px; max-width: 220px;"><sc-for list="{{ quizBars }}" as="b" hint-placeholder-count="4"><span style="flex: 1; height: 4px; border-radius: 2px; background: {{ b.bg }};"></span></sc-for></div>
   <h1 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(40px, 6vw, 64px); line-height: 1.04; letter-spacing: -0.025em; margin: 28px 0 0;">You are <em style="font-style: italic; color: #E8552E;">{{ quizLevelName }}</em></h1>
-  <p style="font-size: 17px; line-height: 1.62; color: #4A5580; margin: 0; text-wrap: pretty; margin-top: 20px;">{{ quizLevelBody }}</p>
-  <div style="margin-top: 32px; display: grid; gap: 16px;"><sc-for list="{{ quizDomains }}" as="dm" hint-placeholder-count="3"><div><div style="display: flex; justify-content: space-between; font-size: 15px; color: #14205C;"><span>{{ dm.n }}</span><span style="font-family: 'DM Mono', monospace; font-size: 12px; color: #4A5580;">{{ dm.t }}</span></div><div style="margin-top: 8px; height: 6px; border-radius: 3px; background: rgba(27,58,160,0.12);"><div style="height: 100%; border-radius: 3px; background: #E8552E; width: {{ dm.w }};"></div></div></div></sc-for></div>
+  <p style="font-size: 17px; line-height: 1.62; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 20px;">{{ quizLevelBody }}</p>
+  <div style="margin-top: 32px; display: grid; gap: 16px;"><sc-for list="{{ quizDomains }}" as="dm" hint-placeholder-count="3"><div><div style="display: flex; justify-content: space-between; font-size: 15px; color: #1B3AA0;"><span>{{ dm.n }}</span><span style="font-family: 'DM Mono', monospace; font-size: 12px; color: #1B3AA0;">{{ dm.t }}</span></div><div style="margin-top: 8px; height: 6px; border-radius: 3px; background: rgba(27,58,160,0.12);"><div style="height: 100%; border-radius: 3px; background: #E8552E; width: {{ dm.w }};"></div></div></div></sc-for></div>
   <div style="margin-top: 36px; padding: 28px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12);">
     <div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #E8552E;">Where you would start in the Inner Circle</div>
-    <div style="margin-top: 8px;"><sc-for list="{{ quizStarts }}" as="st" hint-placeholder-count="3"><div style="padding: 14px 0; border-bottom: 1px solid rgba(20,32,92,0.12); font-size: 16px; line-height: 1.5; color: #14205C; text-wrap: pretty;">{{ st.t }}</div></sc-for></div>
+    <div style="margin-top: 8px;"><sc-for list="{{ quizStarts }}" as="st" hint-placeholder-count="3"><div style="padding: 14px 0; border-bottom: 1px solid rgba(20,32,92,0.12); font-size: 16px; line-height: 1.5; color: #1B3AA0; text-wrap: pretty;">{{ st.t }}</div></sc-for></div>
   </div>
   <div style="margin-top: 44px;">
     <h2 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 28px; letter-spacing: -0.015em; margin: 0;">Fantastic.</h2>
-    <p style="font-size: 17px; line-height: 1.62; color: #4A5580; margin: 0; text-wrap: pretty; margin-top: 8px;">Put in your email and we'll send you our e-book, Build an AI-native company, a plain guide written for founders and leaders at every level.</p>
+    <p style="font-size: 17px; line-height: 1.62; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 8px;">Put in your email and we'll send you our e-book, Build an AI-native company, a plain guide written for founders and leaders at every level.</p>
     <div style="margin-top: 18px;">
 <sc-if value="{{ wlForm }}" hint-placeholder-val="{{ true }}">
 <form action="https://e0be0e36.sibforms.com/serve/MUIFAN2EtCmT7dooyQnULBkZr4oY3Gw3V3gllLtfYAHYyiIqQwY3PsRWrvGX8-y1c6U4zDTiVPh7YssrJvt8FscYHBdWk9-CKaq2VCNzZccRQ7awtqgyfsHeS1a531csz9S6MnKPU7fICSrH9hEkvXHgYWx6qppd7HBoHHfZe3ZwOnJfUjMkQk4Vjo80UDHBDc0x8s2HC2KTArWeZw==" method="POST" target="wl-sink" onSubmit="{{ submitWaitlist }}" style="display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch;">
   <label style="flex: 1 1 180px; min-width: 0; display: block; position: relative;"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Email address</span>
-  <input type="email" name="EMAIL" required="" autocomplete="email" placeholder="Your email address" style="width: 100%; height: 52px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(20,32,92,0.18); background: #fff; color: #14205C; font: 400 15px 'DM Sans', sans-serif; outline: none;" style-focus="border-color: #1B3AA0; box-shadow: 0 0 0 3px rgba(27,58,160,0.18);"></label>
+  <input type="email" name="EMAIL" required="" autocomplete="email" placeholder="Your email address" style="width: 100%; height: 52px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(20,32,92,0.18); background: #fff; color: #1B3AA0; font: 400 15px 'DM Sans', sans-serif; outline: none;" style-focus="border-color: #1B3AA0; box-shadow: 0 0 0 3px rgba(27,58,160,0.18);"></label>
   <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; opacity: 0;">
   <input type="hidden" name="locale" value="en"><input type="hidden" name="html_type" value="simple">
   <button type="submit" style="height: 52px; padding: 0 26px; border-radius: 999px; border: 0; cursor: pointer; background: #1B3AA0; color: #FBF9F2; font: 500 14px 'DM Sans', sans-serif; white-space: nowrap;" style-hover="background: #14205C;">Send me recommendations</button>
 </form></sc-if><sc-if value="{{ wlError }}" hint-placeholder-val="{{ false }}"><p role="alert" style="font-size: 13px; line-height: 1.5; margin: 10px 0 0; color: #E8552E;">Something went wrong. Please try again, or write to us via the contact page.</p></sc-if>
-      <p style="font-size: 13px; line-height: 1.5; color: #4A5580; margin: 12px 0 0;">Join 200+ women on the list and get a free Ebook on building an AI-native company. Unsubscribe anytime.</p>
+      <p style="font-size: 13px; line-height: 1.5; color: #1B3AA0; margin: 12px 0 0;">Join 200+ women on the list and get a free Ebook on building an AI-native company. Unsubscribe anytime.</p>
     </div>
   </div>
   <div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: center; margin-top: 40px;">
-    <a href="/inner-circle" style="display: inline-flex; align-items: center; min-height: 48px; padding: 8px 24px; border-radius: 999px; border: 1.5px solid #E8552E; color: #14205C; font-size: 15px; font-weight: 500;" style-hover="background: rgba(232,85,46,0.08);">See what is inside the Inner Circle →</a>
-    <button type="button" onClick="{{ quizRetake }}" style="padding: 0; border: 0; background: transparent; cursor: pointer; font: 400 15px 'DM Sans', sans-serif; color: #4A5580; text-decoration: underline; text-underline-offset: 3px;">Retake the quiz</button>
+    <a href="/inner-circle" style="display: inline-flex; align-items: center; min-height: 48px; padding: 8px 24px; border-radius: 999px; border: 1.5px solid #E8552E; color: #1B3AA0; font-size: 15px; font-weight: 500;" style-hover="background: rgba(232,85,46,0.08);">See what is inside the Inner Circle →</a>
+    <button type="button" onClick="{{ quizRetake }}" style="padding: 0; border: 0; background: transparent; cursor: pointer; font: 400 15px 'DM Sans', sans-serif; color: #1B3AA0; text-decoration: underline; text-underline-offset: 3px;">Retake the quiz</button>
   </div>
 </sc-if>
 </main>

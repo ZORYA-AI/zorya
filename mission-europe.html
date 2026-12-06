@@ -107,15 +107,15 @@
 </helmet>
 
 <sc-if value="{{ isMissionEurope }}">
-<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #14205C; background: #FBF9F2; overflow-x: clip; overflow-anchor: none;">
+<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #1B3AA0; background: #FBF9F2; overflow-x: clip; overflow-anchor: none;">
 
     <a onClick="{{ closeMenu }}" href="/inner-circle-checkout" style="display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 10px 20px; background: #1B3AA0; color: #FBF9F2; font-size: 13px; text-align: center;" style-hover="background: #14205C;">
-    <span style="font-size: 13px;"><span aria-hidden="true">🎄🎁</span> <strong>Give yourself the gift of working smarter with AI.</strong></span>
-    <span style="text-decoration: underline; white-space: nowrap;">Become a founding member →</span>
+    <span style="font-size: 15px;"><span aria-hidden="true" style="margin-right: 8px; letter-spacing: 4px;">🎄🎁</span><strong style="font-weight: 500;">Give yourself the gift of working smarter with AI.</strong></span>
+    <span style="color: #FFD500; font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap;">Become a founding member →</span>
   </a>
 
-<header style="position: sticky; top: 0; z-index: 50; backdrop-filter: blur(26px) saturate(1.6); -webkit-backdrop-filter: blur(26px) saturate(1.6); background: rgba(252,250,246,0.55); border-bottom: 1px solid rgba(255,255,255,0.6); box-shadow: 0 8px 30px rgba(20,32,92,0.05); display: flex; align-items: center; justify-content: space-between; gap: 24px;"><div style="width: 100%; max-width: 1400px; margin: 0 auto; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 4px clamp(56px, 8vw, 112px);">
-    <a href="/" style="font-family: 'Newsreader', serif; font-size: 23px; letter-spacing: -0.01em; color: #14205C; display: flex; align-items: baseline; gap: 9px;">
+<header style="position: sticky; top: 0; z-index: 50; backdrop-filter: blur(26px) saturate(1.6); -webkit-backdrop-filter: blur(26px) saturate(1.6); background: rgba(251,249,242,0.88); border-bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px;"><div style="width: 100%; max-width: 1400px; margin: 0 auto; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 4px clamp(56px, 8vw, 112px);">
+    <a href="/" style="font-family: 'Newsreader', serif; font-size: 23px; letter-spacing: -0.01em; color: #1B3AA0; display: flex; align-items: baseline; gap: 9px;">
       <img src="web/logo.webp" alt="Zorya AI" style="height: 72px; width: auto; display: block;">
     </a>
     <button type="button" data-burger="1" aria-label="Menu" onClick="{{ toggleMenu }}" style="display: none; width: 46px; height: 46px; margin-left: auto; align-items: center; justify-content: center; flex-direction: column; gap: 5px; border: 1px solid rgba(27,58,160,0.22); border-radius: 12px; background: rgba(255,255,255,0.5); cursor: pointer; padding: 0;">
@@ -123,13 +123,13 @@
       <span style="display: block; width: 18px; height: 1.5px; background: #14205C;"></span>
       <span style="display: block; width: 18px; height: 1.5px; background: #14205C;"></span>
     </button>
-    <nav data-nav="1" data-open="{{ navOpen }}" style="display: flex; align-items: center; gap: 32px; font-size: 13px; letter-spacing: 0.01em; white-space: nowrap;">
+    <nav data-nav="1" data-open="{{ navOpen }}" style="display: flex; align-items: center; gap: 36px; font-size: 16px; letter-spacing: 0.01em; white-space: nowrap;">
       <a onClick="{{ closeMenu }}" href="/about">About</a>
-      <a onClick="{{ closeMenu }}" href="/mission-europe" style="color: #14205C;">Mission Europe</a>
+      <a onClick="{{ closeMenu }}" href="/mission-europe">Mission Europe</a>
       <a onClick="{{ closeMenu }}" href="/inner-circle">Inner Circle</a>
       <a onClick="{{ closeMenu }}" href="/accelerator">AI Accelerator</a>
       <a onClick="{{ closeMenu }}" href="/contact">Contact</a>
-      <a onClick="{{ closeMenu }}" href="/inner-circle" style="display: inline-block; white-space: nowrap; padding: 10px 20px; border-radius: 999px; background: #1B3AA0; color: #FBF9F2; font-size: 12px; letter-spacing: 0.02em;" style-hover="background: #14205C;">Become a founding member</a>
+      <a onClick="{{ closeMenu }}" href="/inner-circle" style="display: inline-block; white-space: nowrap; padding: 10px 20px; border-radius: 999px; background: #1B3AA0; color: #FBF9F2; font-size: 12px; letter-spacing: 0.02em;" style-hover="background: #14205C;">Join the Circle</a>
     </nav>
   </div></header>
 
@@ -138,7 +138,7 @@
       <div>
         <h1 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(43px, 4.8vw, 73px); line-height: 1.05; letter-spacing: -0.025em; margin: 0; max-width: 16ch; text-wrap: balance;">Mission <em style="font-style: italic; color: #E8552E;">Europe</em></h1>
         <p style="font-family: 'Newsreader', serif; font-weight: 300; font-style: italic; font-size: clamp(21px, 2.2vw, 28px); line-height: 1.4; letter-spacing: -0.01em; margin: 22px 0 0; max-width: 30ch;">Built in Europe, for women leading AI everywhere.</p>
-        <p style="font-size: 16px; color: #4A5580; margin: 14px 0 0; max-width: 48ch;"><span style="font-size: 17px;"><br>This is our manifesto, the place we point to when someone asks what Zorya AI is for. It paints a picture of why we exist, how we work, where we are going, and the accountability we hold ourselves to.<br><br>We wrote it for the ambitious&nbsp;women who build, create value, and lead mindfully, for the partners and funders who back this work, for the people who decide how Europe governs AI, and for everyone working to make Europe stronger in it.</span></p>
+        <p style="font-size: 16px; color: #1B3AA0; margin: 14px 0 0; max-width: 48ch;"><span style="font-size: 17px;"><br>This is our manifesto, the place we point to when someone asks what Zorya AI is for. It paints a picture of why we exist, how we work, where we are going, and the accountability we hold ourselves to.<br><br>We wrote it for the ambitious&nbsp;women who build, create value, and lead mindfully, for the partners and funders who back this work, for the people who decide how Europe governs AI, and for everyone working to make Europe stronger in it.</span></p>
       </div>
       <div style="position: relative; aspect-ratio: 1/1; border-radius: 32px; overflow: hidden; background: #F6D2C3;">
         <img src="web/mission-europe-photo-2.webp" alt="Members listening during a Zorya AI session in Ljubljana" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block;">
@@ -153,7 +153,7 @@
   <section style="padding: 58px clamp(56px, 8vw, 112px); max-width: 1400px; margin: 0 auto; border-bottom: 1px solid rgba(27,58,160,0.16);">
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(28px, 5vw, 64px); align-items: start;">
       <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; max-width: 18ch;">Where Europe stands</h2>
-      <div style="color: #4A5580; font-size: 17px; line-height: 1.7;">
+      <div style="color: #1B3AA0; font-size: 17px; line-height: 1.7;">
         <p style="margin: 0; text-wrap: pretty;">Europe has set itself a bold ambition. It intends to become a <b>leading AI continent</b>, to move from writing the world's most comprehensive rules to putting the technology to work across its industries, and to grow its digital workforce<b> from 9 million to 20 million professionals</b> by the end of this decade.</p>
         
         <p style="margin: 16px 0 0; text-wrap: pretty;">The foundations are here. Compute capacity is being built across the Union, with regional access points for everyone who works with borrowed infrastructure.<br></p><p style="margin: 16px 0 0; text-wrap: pretty;">Europe's gender equality strategy treats artificial intelligence as a field of its own for the first time. An action plan aims to <b>make Europe the most attractive place in the world for women in research, innovation, and enterprise by 2030.</b></p><p style="margin: 16px 0 0; text-wrap: pretty;"><b><span style="font-weight: normal;">Yet today, </span>women hold roughly one in five AI roles worldwide </b>and about one in six of the senior ones<span style="color: rgb(20, 32, 92);">.</span>&nbsp;Europe finds its eleven million additional professionals by opening the path for the women who are already here.</p>
@@ -163,15 +163,15 @@
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1px; background: rgba(27,58,160,0.16); border: 1px solid rgba(27,58,160,0.16); border-radius: 22px; overflow: hidden; margin-top: 40px;">
       <div style="padding: 26px 24px 28px; background-color: #FFFFFF">
         <span style="display: block; font-family: 'Newsreader', serif; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.08; letter-spacing: -0.02em; color: #E8552E">20 million</span>
-        <span style="display: block; margin-top: 11px; font-size: 16px; line-height: 1.5; color: #4A5580">digital professionals Europe aims for by 2030, up from nine million today.</span>
+        <span style="display: block; margin-top: 11px; font-size: 16px; line-height: 1.5; color: #1B3AA0">digital professionals Europe aims for by 2030, up from nine million today.</span>
       </div>
       <div style="background: #FFFFFF; padding: 26px 24px 28px;">
         <span style="display: block; font-family: 'Newsreader', serif; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.08; letter-spacing: -0.02em; color: #E8552E;">22%</span>
-        <span style="display: block; margin-top: 11px; font-size: 16px; line-height: 1.5; color: #4A5580">AI roles worldwide are held by women, and 13% of the senior ones.</span>
+        <span style="display: block; margin-top: 11px; font-size: 16px; line-height: 1.5; color: #1B3AA0">AI roles worldwide are held by women, and 13% of the senior ones.</span>
       </div>
       <div style="padding: 26px 24px 28px; background-color: #FFFFFF">
         <span style="display: block; font-family: 'Newsreader', serif; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.08; letter-spacing: -0.02em; color: #E8552E">27</span>
-        <span style="display: block; margin-top: 11px; font-size: 16px; line-height: 1.5; color: #4A5580">countries currently answer the same question separately.</span>
+        <span style="display: block; margin-top: 11px; font-size: 16px; line-height: 1.5; color: #1B3AA0">countries currently answer the same question separately.</span>
       </div>
     </div>
   </section>
@@ -179,37 +179,37 @@
   <section style="padding: 58px clamp(56px, 8vw, 112px); max-width: 1400px; margin: 0 auto; border-bottom: 1px solid rgba(27,58,160,0.16);">
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(28px, 5vw, 64px); align-items: start;">
       <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; max-width: 18ch;">What we are</h2>
-      <div style="color: #4A5580; font-size: 17px; line-height: 1.7;">
-        <p style="margin: 0; text-wrap: pretty;"><strong style="color: #14205C; font-weight: 500;">Zorya AI is the place for women shaping Europe's AI.</strong> For founders, for women in leadership, for researchers, and for those deciding how AI is put to work.</p>
+      <div style="color: #1B3AA0; font-size: 17px; line-height: 1.7;">
+        <p style="margin: 0; text-wrap: pretty;"><strong style="color: #1B3AA0; font-weight: 500;">Zorya AI is the place for women shaping Europe's AI.</strong> For founders, for women in leadership, for researchers, and for those deciding how AI is put to work.</p>
         <p style="margin: 16px 0 0; text-wrap: pretty;">Our rooms stay open across that whole range: across countries large and small, across sectors and generations, and across the many different paths that lead a woman to the point where she decides about technology.</p>
         <p style="margin: 16px 0 0; text-wrap: pretty;">It is about belonging among women who find someone at eye level here. And it is about craft: programmes, support through the actual build, honest exchange, and a home base in every country we enter.</p>
         <p style="margin: 16px 0 0; text-wrap: pretty;"><b>We built the room we searched for.</b> Small enough that everyone speaks. Experienced enough that every woman arrives already understood. Practical enough that each one leaves with something running.</p>
-        <p style="margin: 16px 0 0; text-wrap: pretty;"><strong style="color: #14205C; font-weight: 500;">The room is for women. The work it does is for Europe.</strong></p>
+        <p style="margin: 16px 0 0; text-wrap: pretty;"><strong style="color: #1B3AA0; font-weight: 500;">The room is for women. The work it does is for Europe.</strong></p>
       </div>
     </div>
   </section>
 
   <section style="padding: 58px clamp(56px, 8vw, 112px); max-width: 1400px; margin: 0 auto; border-bottom: 1px solid rgba(27,58,160,0.16);">
     <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; max-width: 20ch;">How we work</h2>
-    <p style="font-size: 17px; line-height: 1.7; color: #4A5580; max-width: 62ch; margin: 20px 0 0;">We start with the women who are already in motion, and we do so deliberately.</p>
+    <p style="font-size: 17px; line-height: 1.7; color: #1B3AA0; max-width: 62ch; margin: 20px 0 0;">We start with the women who are already in motion, and we do so deliberately.</p>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; margin-top: 40px;">
       <div style="background: #FFFFFF; border: 1px solid rgba(27,58,160,0.16); border-radius: 26px; padding: 28px 26px 30px; box-shadow: 0 8px 30px rgba(20,32,92,0.05);">
         <div style="font-family: 'Newsreader', serif; font-size: 32px; color: #E8552E; letter-spacing: -0.01em;">01</div>
         <h3 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 24px; letter-spacing: -0.01em; margin: 10px 0 0;">Strengthen</h3>
         <div style="width: 36px; height: 3px; border-radius: 2px; background: #E8552E; margin: 14px 0 15px;"></div>
-        <p style="font-size: 15.5px; line-height: 1.6; color: #4A5580; margin: 0;">Women who lead today are Europe's early adopters. They bring the conviction, and we add the capacity to execute. Their decisions take effect immediately, in real companies, real budgets and real teams. We enable them first because they are the first who can pass it on.</p>
+        <p style="font-size: 15.5px; line-height: 1.6; color: #1B3AA0; margin: 0;">Women who lead today are Europe's early adopters. They bring the conviction, and we add the capacity to execute. Their decisions take effect immediately, in real companies, real budgets and real teams. We enable them first because they are the first who can pass it on.</p>
       </div>
       <div style="background: #FFFFFF; border: 1px solid rgba(27,58,160,0.16); border-radius: 26px; padding: 28px 26px 30px; box-shadow: 0 8px 30px rgba(20,32,92,0.05);">
         <div style="font-family: 'Newsreader', serif; font-size: 32px; color: #E8552E; letter-spacing: -0.01em;">02</div>
         <h3 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 24px; letter-spacing: -0.01em; margin: 10px 0 0;">Multiply</h3>
         <div style="width: 36px; height: 3px; border-radius: 2px; background: #1B3AA0; margin: 14px 0 15px;"></div>
-        <p style="font-size: 15.5px; line-height: 1.6; color: #4A5580; margin: 0;">Each of them carries this into her team, her company and her country, and that transmission is what reaches scale. In every country we build our own team that leads the work on the ground, in the local language and in the local setting. We open our programmes, formats and tools to the independent women's, technology and founder initiatives across Europe, so that each of them becomes stronger at home.</p>
+        <p style="font-size: 15.5px; line-height: 1.6; color: #1B3AA0; margin: 0;">Each of them carries this into her team, her company and her country, and that transmission is what reaches scale. In every country we build our own team that leads the work on the ground, in the local language and in the local setting. We open our programmes, formats and tools to the independent women's, technology and founder initiatives across Europe, so that each of them becomes stronger at home.</p>
       </div>
       <div style="background: #FFFFFF; border: 1px solid rgba(27,58,160,0.16); border-radius: 26px; padding: 28px 26px 30px; box-shadow: 0 8px 30px rgba(20,32,92,0.05);">
         <div style="font-family: 'Newsreader', serif; font-size: 32px; color: #E8552E; letter-spacing: -0.01em;">03</div>
         <h3 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 24px; letter-spacing: -0.01em; margin: 10px 0 0;">Anchor</h3>
         <div style="width: 36px; height: 3px; border-radius: 2px; background: #FFD500; margin: 14px 0 15px;"></div>
-        <p style="font-size: 15.5px; line-height: 1.6; color: #4A5580; margin: 0;">From the network comes infrastructure, which is the thing that lasts: shared programmes, open resources, reliable data, and a voice where decisions are made. Infrastructure is what reaches the whole of Europe, and reaches it for a long time.</p>
+        <p style="font-size: 15.5px; line-height: 1.6; color: #1B3AA0; margin: 0;">From the network comes infrastructure, which is the thing that lasts: shared programmes, open resources, reliable data, and a voice where decisions are made. Infrastructure is what reaches the whole of Europe, and reaches it for a long time.</p>
       </div>
     </div>
   </section>
@@ -363,11 +363,11 @@
   <section style="padding: 58px clamp(56px, 8vw, 112px); max-width: 1400px; margin: 0 auto; border-bottom: 1px solid rgba(27,58,160,0.16);">
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(28px, 5vw, 64px); align-items: start;">
       <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; max-width: 18ch;">What we build toward</h2>
-      <div style="color: #4A5580; font-size: 17px; line-height: 1.7;">
+      <div style="color: #1B3AA0; font-size: 17px; line-height: 1.7;">
         <p style="margin: 0; text-wrap: pretty;">That AI capability reaches the women who are still outside it today, whatever their background, education or means. And that it comes to sit inside Europe's education and training systems.</p>
-        <p style="margin: 16px 0 0; text-wrap: pretty;"><strong style="color: #14205C; font-weight: 500;">European law now expects the people who deploy AI to understand what they deploy.</strong> That turns capability into an obligation, and it makes this the moment when serious training reaches women.</p>
+        <p style="margin: 16px 0 0; text-wrap: pretty;"><strong style="color: #1B3AA0; font-weight: 500;">European law now expects the people who deploy AI to understand what they deploy.</strong> That turns capability into an obligation, and it makes this the moment when serious training reaches women.</p>
         <p style="margin: 16px 0 0; text-wrap: pretty;">We work in the languages of the places we enter, because a European network earns that name by speaking many. And we intend that talent beyond Europe finds a way here, through circular mobility and partnerships that build capacity in both directions.</p>
-        <p style="margin: 16px 0 0; text-wrap: pretty;"><strong style="color: #14205C; font-weight: 500;">The same capability serves as protection.</strong> Systems trained on the past repeat it, and women meet that reality in hiring, in credit, in health, and in the rising volume of synthetic images and online abuse aimed at them. Women who understand these systems can name what they see, challenge it with evidence, and build differently. We treat that as part of the craft.</p>
+        <p style="margin: 16px 0 0; text-wrap: pretty;"><strong style="color: #1B3AA0; font-weight: 500;">The same capability serves as protection.</strong> Systems trained on the past repeat it, and women meet that reality in hiring, in credit, in health, and in the rising volume of synthetic images and online abuse aimed at them. Women who understand these systems can name what they see, challenge it with evidence, and build differently. We treat that as part of the craft.</p>
       </div>
     </div>
   </section>
@@ -375,7 +375,7 @@
   <section style="padding: 58px clamp(56px, 8vw, 112px); max-width: 1400px; margin: 0 auto; border-bottom: 1px solid rgba(27,58,160,0.16);">
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(28px, 5vw, 64px); align-items: start;">
       <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; max-width: 18ch;">How we stand on our own</h2>
-      <div style="color: #4A5580; font-size: 17px; line-height: 1.7;">
+      <div style="color: #1B3AA0; font-size: 17px; line-height: 1.7;">
         <p style="margin: 0; text-wrap: pretty;">We carry ourselves through what we deliver. Membership and programmes fund this place. That is the precondition for our position, because a house that stands on its own stays free to speak.</p>
         <p style="margin: 16px 0 0; text-wrap: pretty;">We are open about the sequence this creates: those who invest in programmes make possible the open resources, partnerships and access that reach everyone else. We prefer to state that plainly.</p>
       </div>
@@ -385,9 +385,9 @@
   <section style="padding: 58px clamp(56px, 8vw, 112px); max-width: 1400px; margin: 0 auto; border-bottom: 1px solid rgba(27,58,160,0.16);">
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(28px, 5vw, 64px); align-items: start;">
       <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; max-width: 18ch;">An independent voice</h2>
-      <div style="color: #4A5580; font-size: 17px; line-height: 1.7;">
+      <div style="color: #1B3AA0; font-size: 17px; line-height: 1.7;">
         <p style="margin: 0; text-wrap: pretty;">Europe has strong initiatives for women in technology. What comes next is a shared, independent institution that speaks for the women who decide about AI.</p>
-        <p style="margin: 16px 0 0; text-wrap: pretty;"><strong style="color: #14205C; font-weight: 500;">We are forming an independent advisory board and a strategic council.</strong> Both will be appointed against published criteria, for a fixed term, and answerable to their own mandate alone. They bring together women from different countries, sectors and generations: founders, researchers, lawyers, policy makers and leaders from industry. Their task is to advise national and European policy, to publish what they find, and to make the case with evidence.</p>
+        <p style="margin: 16px 0 0; text-wrap: pretty;"><strong style="color: #1B3AA0; font-weight: 500;">We are forming an independent advisory board and a strategic council.</strong> Both will be appointed against published criteria, for a fixed term, and answerable to their own mandate alone. They bring together women from different countries, sectors and generations: founders, researchers, lawyers, policy makers and leaders from industry. Their task is to advise national and European policy, to publish what they find, and to make the case with evidence.</p>
         <p style="margin: 16px 0 0; text-wrap: pretty;">We will build them at the moment we can build them in full independence, and we will take the time that requires, because an institution that arrives free serves everyone, and serves for a long time.</p>
         <p style="margin: 16px 0 0; text-wrap: pretty;">Until then we earn that right. We take part in the European processes already underway, we support the commitments Europe has made to women in its digital economy, and we bring what we learn in our own rooms to the people writing the next set of rules.</p>
       </div>
@@ -396,46 +396,46 @@
 
   <section style="padding: 58px clamp(56px, 8vw, 112px); max-width: 1400px; margin: 0 auto; border-bottom: 1px solid rgba(27,58,160,0.16);">
     <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0;">Who we connect with</h2>
-    <p style="font-size: 17px; line-height: 1.7; color: #4A5580; max-width: 68ch; margin: 18px 0 0; text-wrap: pretty;">Europe already runs processes that address the same question. We enter them as a counterpart, and we bring what we see among the women who decide in practice.</p>
+    <p style="font-size: 17px; line-height: 1.7; color: #1B3AA0; max-width: 68ch; margin: 18px 0 0; text-wrap: pretty;">Europe already runs processes that address the same question. We enter them as a counterpart, and we bring what we see among the women who decide in practice.</p>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1px; background: rgba(27,58,160,0.16); border: 1px solid rgba(27,58,160,0.16); border-radius: 22px; overflow: hidden; margin-top: 40px;">
       <div style="background: #FBF9F2; padding: 22px 22px 24px;">
         <h4 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 18px; line-height: 1.25; letter-spacing: -0.01em; margin: 0;">Women in Digital Declaration and the Connecting Women in Digital forum</h4>
-        <p style="margin: 9px 0 0; font-size: 15px; line-height: 1.55; color: #4A5580;">A commitment by member states to an active role for women in the digital sector, with indicators and an annual report. A renewed declaration is taking shape right now.</p>
+        <p style="margin: 9px 0 0; font-size: 15px; line-height: 1.55; color: #1B3AA0;">A commitment by member states to an active role for women in the digital sector, with indicators and an annual report. A renewed declaration is taking shape right now.</p>
         <span style="display: inline-block; margin-top: 13px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #E8552E;">Taking part in the thematic groups</span>
       </div>
       <div style="background: #FBF9F2; padding: 22px 22px 24px;">
         <h4 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 18px; line-height: 1.25; letter-spacing: -0.01em; margin: 0;">Gender Equality Strategy 2026 to 2030</h4>
-        <p style="margin: 9px 0 0; font-size: 15px; line-height: 1.55; color: #4A5580;">The first strategy to treat artificial intelligence as a field of its own, together with an action plan for women in research, innovation and startups.</p>
+        <p style="margin: 9px 0 0; font-size: 15px; line-height: 1.55; color: #1B3AA0;">The first strategy to treat artificial intelligence as a field of its own, together with an action plan for women in research, innovation and startups.</p>
         <span style="display: inline-block; margin-top: 13px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #E8552E;">Contributing to implementation</span>
       </div>
       <div style="background: #FBF9F2; padding: 22px 22px 24px;">
         <h4 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 18px; line-height: 1.25; letter-spacing: -0.01em; margin: 0;">AI Continent Action Plan</h4>
-        <p style="margin: 9px 0 0; font-size: 15px; line-height: 1.55; color: #4A5580;">AI factories and regional access points across the Union open compute capacity to startups and researchers.</p>
+        <p style="margin: 9px 0 0; font-size: 15px; line-height: 1.55; color: #1B3AA0;">AI factories and regional access points across the Union open compute capacity to startups and researchers.</p>
         <span style="display: inline-block; margin-top: 13px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #E8552E;">Access for our members</span>
       </div>
       <div style="background: #FBF9F2; padding: 22px 22px 24px;">
         <h4 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 18px; line-height: 1.25; letter-spacing: -0.01em; margin: 0;">Roadmap for Women's Rights</h4>
-        <p style="margin: 9px 0 0; font-size: 15px; line-height: 1.55; color: #4A5580;">A declaration of principles for a society of equals, endorsed by institutions, member states and civil society organisations.</p>
+        <p style="margin: 9px 0 0; font-size: 15px; line-height: 1.55; color: #1B3AA0;">A declaration of principles for a society of equals, endorsed by institutions, member states and civil society organisations.</p>
         <span style="display: inline-block; margin-top: 13px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #E8552E;">Endorsement and commitment</span>
       </div>
       <div style="background: #FBF9F2; padding: 22px 22px 24px;">
         <h4 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 18px; line-height: 1.25; letter-spacing: -0.01em; margin: 0;">Digital Skills and Jobs Platform and the digital academies</h4>
-        <p style="margin: 9px 0 0; font-size: 15px; line-height: 1.55; color: #4A5580;">Europe's shared setting for training and for exchanging good practice, where we bring our own programmes and findings.</p>
+        <p style="margin: 9px 0 0; font-size: 15px; line-height: 1.55; color: #1B3AA0;">Europe's shared setting for training and for exchanging good practice, where we bring our own programmes and findings.</p>
         <span style="display: inline-block; margin-top: 13px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #E8552E;">Programmes and good practice</span>
       </div>
       <div style="background: #FBF9F2; padding: 22px 22px 24px;">
         <h4 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 18px; line-height: 1.25; letter-spacing: -0.01em; margin: 0;">European Women in VC</h4>
-        <p style="margin: 9px 0 0; font-size: 15px; line-height: 1.55; color: #4A5580;">A network of senior women in venture capital across Europe, working on access to funding.</p>
+        <p style="margin: 9px 0 0; font-size: 15px; line-height: 1.55; color: #1B3AA0;">A network of senior women in venture capital across Europe, working on access to funding.</p>
         <span style="display: inline-block; margin-top: 13px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #E8552E;">Connection to capital</span>
       </div>
       <div style="background: #FBF9F2; padding: 22px 22px 24px;">
         <h4 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 18px; line-height: 1.25; letter-spacing: -0.01em; margin: 0;">European Institute for Gender Equality</h4>
-        <p style="margin: 9px 0 0; font-size: 15px; line-height: 1.55; color: #4A5580;">A source of data and method, which we lean our own reporting against so that it stays comparable and citable.</p>
+        <p style="margin: 9px 0 0; font-size: 15px; line-height: 1.55; color: #1B3AA0;">A source of data and method, which we lean our own reporting against so that it stays comparable and citable.</p>
         <span style="display: inline-block; margin-top: 13px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #E8552E;">Data and method</span>
       </div>
       <div style="background: #FBF9F2; padding: 22px 22px 24px;">
         <h4 style="font-family: 'Newsreader', serif; font-weight: 500; font-size: 18px; line-height: 1.25; letter-spacing: -0.01em; margin: 0;">National initiatives for women in technology</h4>
-        <p style="margin: 9px 0 0; font-size: 15px; line-height: 1.55; color: #4A5580;">In every country we enter, we look for the independent initiative that already works there, and we open our programmes and tools to it.</p>
+        <p style="margin: 9px 0 0; font-size: 15px; line-height: 1.55; color: #1B3AA0;">In every country we enter, we look for the independent initiative that already works there, and we open our programmes and tools to it.</p>
         <span style="display: inline-block; margin-top: 13px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #E8552E;">Partnership on the ground</span>
       </div>
     </div>
@@ -457,28 +457,28 @@
 
   <section style="padding: 58px clamp(56px, 8vw, 112px); max-width: 1400px; margin: 0 auto; border-bottom: 1px solid rgba(27,58,160,0.16);">
     <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0;">The rules we hold ourselves to</h2>
-    <p style="font-size: 17px; line-height: 1.7; color: #4A5580; max-width: 62ch; margin: 20px 0 0;">What separates us from a consultancy is the set of rules we live by.</p>
+    <p style="font-size: 17px; line-height: 1.7; color: #1B3AA0; max-width: 62ch; margin: 20px 0 0;">What separates us from a consultancy is the set of rules we live by.</p>
     <ul style="list-style: none; margin: 32px 0 0; padding: 0; max-width: 800px;">
-      <li style="padding: 19px 0; border-top: 1px solid rgba(27,58,160,0.16); border-bottom: 1px solid rgba(27,58,160,0.16); font-size: 17px; color: #4A5580;">The advisory board and the strategic council govern themselves.</li>
-      <li style="padding: 19px 0; border-bottom: 1px solid rgba(27,58,160,0.16); font-size: 17px; color: #4A5580;">We publish each year where our funding comes from.</li>
-      <li style="padding: 19px 0; border-bottom: 1px solid rgba(27,58,160,0.16); font-size: 17px; color: #4A5580;">The independent voice draws its funding from sources outside the industry it assesses.</li>
-      <li style="padding: 19px 0; border-bottom: 1px solid rgba(27,58,160,0.16); font-size: 17px; color: #4A5580;">A seat here is earned.</li>
-      <li style="padding: 19px 0; border-bottom: 1px solid rgba(27,58,160,0.16); font-size: 17px; color: #4A5580;">We disclose any interest we hold in what we recommend.</li>
-      <li style="padding: 19px 0; border-bottom: 1px solid rgba(27,58,160,0.16); font-size: 17px; color: #4A5580;">The data of the women who trust us stays theirs, under European standards, in every country where we work.</li>
+      <li style="padding: 19px 0; border-top: 1px solid rgba(27,58,160,0.16); border-bottom: 1px solid rgba(27,58,160,0.16); font-size: 17px; color: #1B3AA0;">The advisory board and the strategic council govern themselves.</li>
+      <li style="padding: 19px 0; border-bottom: 1px solid rgba(27,58,160,0.16); font-size: 17px; color: #1B3AA0;">We publish each year where our funding comes from.</li>
+      <li style="padding: 19px 0; border-bottom: 1px solid rgba(27,58,160,0.16); font-size: 17px; color: #1B3AA0;">The independent voice draws its funding from sources outside the industry it assesses.</li>
+      <li style="padding: 19px 0; border-bottom: 1px solid rgba(27,58,160,0.16); font-size: 17px; color: #1B3AA0;">A seat here is earned.</li>
+      <li style="padding: 19px 0; border-bottom: 1px solid rgba(27,58,160,0.16); font-size: 17px; color: #1B3AA0;">We disclose any interest we hold in what we recommend.</li>
+      <li style="padding: 19px 0; border-bottom: 1px solid rgba(27,58,160,0.16); font-size: 17px; color: #1B3AA0;">The data of the women who trust us stays theirs, under European standards, in every country where we work.</li>
     </ul>
   </section>
 
   <section style="padding: 72px clamp(56px, 8vw, 112px) 80px; max-width: 1400px; margin: 0 auto;">
     <p style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(26px, 3vw, 40px); line-height: 1.26; letter-spacing: -0.015em; max-width: 24ch; margin: 0;">Europe will reach its 2030 goals only by valuing women.</p>
     
-    <p style="color: #4A5580; font-size: clamp(18px, 2vw, 23px); max-width: 34ch; margin: 36px 0 0; text-wrap: pretty;">We would like to be measured by what we do, and by how well we do it.</p>
-    <p style="margin-top: 46px; font-size: 15px; color: #4A5580; font-family: 'DM Mono', monospace; letter-spacing: 0.04em;">Zorya AI · Mission Europe</p>
+    <p style="color: #1B3AA0; font-size: clamp(18px, 2vw, 23px); max-width: 34ch; margin: 36px 0 0; text-wrap: pretty;">We would like to be measured by what we do, and by how well we do it.</p>
+    <p style="margin-top: 46px; font-size: 15px; color: #1B3AA0; font-family: 'DM Mono', monospace; letter-spacing: 0.04em;">Zorya AI · Mission Europe</p>
   </section>
 
   <footer style="padding: 6px clamp(56px, 8vw, 112px) 38px; max-width: 1400px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap; border-top: 1px solid rgba(27,58,160,0.14); padding-top: 40px;">
     <div>
       <img src="web/logo.webp" alt="Zorya AI" style="height: 56px; width: auto; display: block;">
-      <div style="font-size: 13px; color: #4A5580; margin-top: 6px;">Global community, local events</div>
+      <div style="font-size: 13px; color: #1B3AA0; margin-top: 6px;">Global community, local events</div>
       <div style="display: flex; align-items: center; gap: 18px; margin-top: 14px; font-size: 13px;">
         <a onClick="{{ closeMenu }}" href="/slovenija" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Slovenija</a>
         <a onClick="{{ closeMenu }}" href="/free-masterclass" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Free Masterclass</a>

@@ -104,22 +104,24 @@
     [data-thread-line] { left: 6px !important; right: auto !important; top: 6px !important; bottom: 6px !important; width: 1px !important; height: auto !important; }
     [data-thread-item] { flex-direction: row !important; align-items: flex-start !important; gap: 16px !important; }
   }
+  @media (max-width:900px){ [data-circle-photo]{position:relative!important;width:100%!important;height:420px!important;-webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%)!important;mask-image:linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%)!important} #top{display:flex;flex-direction:column;padding-top:8px!important;padding-bottom:24px!important} #top > div:nth-child(2){order:1;padding-top:16px!important;padding-bottom:8px!important} [data-circle-photo]{order:2} [data-quiz-card]{order:3;position:relative!important;right:auto!important;top:auto!important;width:auto!important;margin:-40px 16px 0!important;animation:none!important} }
+  @media (min-width:901px){ #top{min-height:calc(100vh - 120px);display:flex;align-items:center} #top > div:nth-child(2){width:100%} }
 </style>
 <script async="" src="https://tally.so/widgets/embed.js"></script>
 </helmet>
 
 <sc-if value="{{ isCircle }}">
-<div data-screen-label="Inner Circle" style="font-family: 'DM Sans', system-ui, sans-serif; color: #14205C; background: #FBF9F2; overflow-x: clip; overflow-anchor: none;">
+<div data-screen-label="Inner Circle" style="font-family: 'DM Sans', system-ui, sans-serif; color: #1B3AA0; background: #FBF9F2; overflow-x: clip; overflow-anchor: none;">
 <iframe name="wl-sink" title="Waitlist submission" style="display: none;"></iframe>
 <sc-if value="{{ true }}"><a data-sticky-cta="1" href="/inner-circle-checkout" style="display: none; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; height: 52px; align-items: center; justify-content: center; border-radius: 999px; background: #1B3AA0; color: #FBF9F2; font-size: 15px; font-weight: 500; box-shadow: 0 10px 30px rgba(20,32,92,0.25);">Become a founding member</a></sc-if>
 
     <a onClick="{{ closeMenu }}" href="/inner-circle-checkout" style="display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 10px 20px; background: #1B3AA0; color: #FBF9F2; font-size: 13px; text-align: center;" style-hover="background: #14205C;">
-    <span style="font-size: 13px;"><span aria-hidden="true">🎄🎁</span> <strong>Give yourself the gift of working smarter with AI.</strong></span>
-    <span style="text-decoration: underline; white-space: nowrap;">Become a founding member →</span>
+    <span style="font-size: 15px;"><span aria-hidden="true" style="margin-right: 8px; letter-spacing: 4px;">🎄🎁</span><strong style="font-weight: 500;">Give yourself the gift of working smarter with AI.</strong></span>
+    <span style="color: #FFD500; font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap;">Become a founding member →</span>
   </a>
 
-<header style="position: sticky; top: 0; z-index: 50; backdrop-filter: blur(26px) saturate(1.6); -webkit-backdrop-filter: blur(26px) saturate(1.6); background: rgba(252,250,246,0.55); border-bottom: 1px solid rgba(255,255,255,0.6); box-shadow: 0 8px 30px rgba(20,32,92,0.05); display: flex; align-items: center; justify-content: space-between; gap: 24px;"><div style="width: 100%; max-width: 1400px; margin: 0 auto; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 4px clamp(56px, 8vw, 112px);">
-    <a href="/" style="font-family: 'Newsreader', serif; font-size: 23px; letter-spacing: -0.01em; color: #14205C; display: flex; align-items: baseline; gap: 9px;">
+<header style="position: sticky; top: 0; z-index: 50; backdrop-filter: blur(26px) saturate(1.6); -webkit-backdrop-filter: blur(26px) saturate(1.6); background: rgba(251,249,242,0.88); border-bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px;"><div style="width: 100%; max-width: 1400px; margin: 0 auto; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 4px clamp(56px, 8vw, 112px);">
+    <a href="/" style="font-family: 'Newsreader', serif; font-size: 23px; letter-spacing: -0.01em; color: #1B3AA0; display: flex; align-items: baseline; gap: 9px;">
       <img src="web/logo.webp" alt="Zorya AI" style="height: 72px; width: auto; display: block;">
     </a>
     <button type="button" data-burger="1" aria-label="Menu" onClick="{{ toggleMenu }}" style="display: none; width: 46px; height: 46px; margin-left: auto; align-items: center; justify-content: center; flex-direction: column; gap: 5px; border: 1px solid rgba(27,58,160,0.22); border-radius: 12px; background: rgba(255,255,255,0.5); cursor: pointer; padding: 0;">
@@ -127,32 +129,51 @@
       <span style="display: block; width: 18px; height: 1.5px; background: #14205C;"></span>
       <span style="display: block; width: 18px; height: 1.5px; background: #14205C;"></span>
     </button>
-    <nav data-nav="1" data-open="{{ navOpen }}" style="display: flex; align-items: center; gap: 32px; font-size: 13px; letter-spacing: 0.01em; white-space: nowrap;">
+    <nav data-nav="1" data-open="{{ navOpen }}" style="display: flex; align-items: center; gap: 36px; font-size: 16px; letter-spacing: 0.01em; white-space: nowrap;">
       <a onClick="{{ closeMenu }}" href="/about">About</a>
       <a onClick="{{ closeMenu }}" href="/mission-europe">Mission Europe</a>
-      <a onClick="{{ closeMenu }}" href="/inner-circle" style="color: #14205C;">Inner Circle</a>
+      <a onClick="{{ closeMenu }}" href="/inner-circle" style="color: #1B3AA0;">Inner Circle</a>
       <a onClick="{{ closeMenu }}" href="/accelerator">AI Accelerator</a>
       <a onClick="{{ closeMenu }}" href="/contact">Contact</a>
       <a onClick="{{ closeMenu }}" href="#apply" style="display: inline-block; white-space: nowrap; padding: 10px 20px; border-radius: 999px; background: #1B3AA0; color: #FBF9F2; font-size: 12px; letter-spacing: 0.02em;" style-hover="background: #14205C;">Join the Circle</a>
     </nav>
   </div></header>
 
-  <section id="top" style="padding: 72px clamp(56px, 8vw, 112px) 88px; max-width: 1400px; margin: 0 auto;">
-    <div style="display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 64px; align-items: center;">
+  <section id="top" style="position: relative; overflow: hidden;">
+    <div data-circle-photo="1" style="position: absolute; z-index: 0; top: 0; right: 0; bottom: 0; width: 60%; -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%), linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0%, #000 38%), linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%); mask-composite: intersect;">
+      <img src="web/circle-hero-1000.webp" srcset="web/circle-hero-1000.webp 1000w, web/circle-hero.webp 1500w" sizes="(max-width: 900px) 100vw, 60vw" alt="A member relaxing in an armchair with her laptop, smiling" fetchpriority="high" style="width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; display: block;">
+    </div>
+    <div style="position: relative; z-index: 2; padding: 72px clamp(56px, 8vw, 112px) 88px; max-width: 1400px; margin: 0 auto; box-sizing: border-box;">
+    <div style="max-width: 600px;">
       <div>
-        <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;">Monthly membership · Founding members welcome</div>
-        <h1 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(50px, 6.2vw, 92px); line-height: 1; letter-spacing: -0.03em; margin: 18px 0 0;">The <em style="font-style: italic; color: #E8552E;">Inner Circle</em></h1>
-        <p style="font-size: 19px; line-height: 1.55; color: #14205C; margin: 24px 0 0; max-width: 520px; text-wrap: balance;">Build with AI together, one small step every week.</p>
-        <p style="margin: 28px 0 0;"><a href="/quiz" style="display: inline-flex; align-items: center; min-height: 48px; padding: 8px 24px; border-radius: 999px; border: 1px solid rgba(20,32,92,0.32); color: #14205C; font-size: 15px; font-weight: 500; border-color: #E8552E" style-hover="background: rgba(27,58,160,0.08);">Test yourself and find your AI level in 2 minutes →</a></p>
-        <div id="join-circle" style="margin-top: 20px; max-width: 560px;">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px;"><a href="/inner-circle-checkout" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 26px; border-radius: 999px; font-size: 15px; font-weight: 500; text-align: center; background: #1B3AA0; color: #FBF9F2;" style-hover="background: #14205C;">Become a founding member</a><span style="font-size: 14px; line-height: 1.5; color: #4A5580;">€49 a month or €490 a year, locked for life.</span></div>
+        <h1 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(50px, 6.2vw, 92px); line-height: 1; letter-spacing: -0.03em; margin: 0;">The <span style="color: #E8552E;">Inner Circle</span></h1>
+        <p style="font-size: 19px; line-height: 1.55; color: #1B3AA0; margin: 24px 0 0; max-width: 520px; text-wrap: balance;">Build with AI together, one small step every week.</p>
+        
+        <div id="join-circle" style="margin-top: 28px; max-width: 560px;">
+<div style="margin-top: 8px; max-width: 420px; padding: 24px; border-radius: 20px; background: #1B3AA0; color: #FBF9F2; box-shadow: 0 18px 40px rgba(20,32,92,0.16);">
+        <div role="group" aria-label="Billing" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 4px; border-radius: 999px; background: rgba(251,249,242,0.12);">
+          <button type="button" onClick="{{ heroPickMonthly }}" aria-pressed="{{ heroMPressed }}" style="height: 44px; border: none; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 15px; background: {{ heroMBg }}; color: {{ heroMInk }};">Monthly</button>
+          <button type="button" onClick="{{ heroPickYearly }}" aria-pressed="{{ heroYPressed }}" style="height: 44px; border: none; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 15px; background: {{ heroYBg }}; color: {{ heroYInk }};">Yearly <span style="color: {{ heroSaveInk }}; font-weight: 500;">save €98</span></button>
+        </div>
+        <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 18px;">
+          <sc-if value="{{ heroYearly }}" hint-placeholder-val="{{ false }}"><s style="font-size: 15px; color: #A9B6E3;">€588</s></sc-if>
+          <span style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 32px; line-height: 1;">{{ heroPrice }}</span>
+          <span style="font-size: 14px; color: #DCE3F7;">{{ heroPer }}</span>
+        </div>
+        <a href="{{ heroHref }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 54px; margin-top: 18px; border-radius: 999px; background: #FFD500; color: #1B3AA0; font-size: 16px; font-weight: 500;" style-hover="background: #FBF9F2;">Become a founding member <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        <div style="font-size: 15px; font-weight: 500; color: #FBF9F2; margin-top: 14px; line-height: 1.45; text-align: center;">Founding price, locked for life<br>We start on 4 January 2027</div>
+      </div>
         </div>
       </div>
-      <div style="position: relative; aspect-ratio: 4/5; border-radius: 24px; overflow: hidden; background: #F6D2C3;">
-        <img src="web/meetup-6.webp" alt="Two members smiling and chatting at a Zorya AI meetup" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block;">
-      </div>
+
     </div>
-  </section>
+  </div>
+    <a data-quiz-card="1" href="/quiz" style="position: absolute; z-index: 3; right: clamp(32px, 4vw, 80px); top: 110px; width: 214px; display: block; padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,0.45); border: 1px solid rgba(255,255,255,0.7); box-shadow: 0 14px 34px rgba(20,32,92,0.12); backdrop-filter: blur(14px) saturate(1.5); -webkit-backdrop-filter: blur(14px) saturate(1.5); animation: floaty 7s ease-in-out infinite; color: #1B3AA0; text-decoration: none;">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;"><span style="font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #1B3AA0;">2-minute quiz</span><span style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; padding: 3px 8px; border-radius: 999px; background: #FFD500; color: #1B3AA0;">FREE</span></div>
+      <div style="font-family: 'Newsreader', serif; font-size: 19px; line-height: 1.2; margin-top: 8px;">What is your AI level?</div>
+      <div style="margin-top: 8px; font-size: 13.5px; font-weight: 500; color: #1B3AA0;">Test yourself →</div>
+    </a>
+</section>
 
   <section style="background: #1B3AA0; color: #FBF9F2; padding: 96px clamp(56px, 8vw, 112px);">
     <div style="max-width: 1400px; margin: 0 auto;">
@@ -178,54 +199,54 @@
         <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;">The solution</div>
         <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(31px, 3.4vw, 47px); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 0; text-wrap: balance;">The Inner Circle is not just about the <em style="font-style: italic; color: #E8552E;">Second Brain</em></h2>
       </div>
-      <p style="font-size: 17px; line-height: 1.62; color: #4A5580; margin: 0; text-wrap: pretty; max-width: 600px;">The Inner Circle is a monthly membership. Your Second Brain is one system that runs your day and grows with your business. It builds up as a result of the work you do in the six pillars below.</p>
+      <p style="font-size: 17px; line-height: 1.62; color: #1B3AA0; margin: 0; text-wrap: pretty; max-width: 600px;">The Inner Circle is a monthly membership. Your Second Brain is one system that runs your day and grows with your business. It builds up as a result of the work you do in the six pillars below.</p>
     </div>
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; align-items: stretch;">
       <div ref="{{ revealRef }}" data-delay="0" style="opacity: 0; transform: translateY(24px); display: flex;">
       <div style="flex: 1; display: flex; flex-direction: column; padding: 28px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);">
-        <div style="display: flex; align-items: center; gap: 10px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #E8552E;"></span><span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5580;">01</span></div>
+        <div style="display: flex; align-items: center; gap: 10px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #E8552E;"></span><span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #1B3AA0;">01</span></div>
         <h3 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; margin-top: 18px;">Learn in small groups</h3>
-        <p style="font-size: 15px; line-height: 1.6; color: #4A5580; margin: 0; text-wrap: pretty; margin-top: 10px; flex: 1;">A live session every week. Each topic runs for two weeks, taught by the founders of Zorya AI with guest experts. You work in breakout groups and finish each topic with a hands-on challenge. Your buddy is there to lean on as you figure it out.</p>
+        <p style="font-size: 15px; line-height: 1.6; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 10px; flex: 1;">A live session every week. Each topic runs for two weeks, taught by the founders of Zorya AI with guest experts. You work in breakout groups and finish each topic with a hands-on challenge. Your buddy is there to lean on as you figure it out.</p>
         
       </div>
       </div>
       <div ref="{{ revealRef }}" data-delay="90" style="opacity: 0; transform: translateY(24px); display: flex;">
       <div style="flex: 1; display: flex; flex-direction: column; padding: 28px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);">
-        <div style="display: flex; align-items: center; gap: 10px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #E8552E;"></span><span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5580;">02</span></div>
+        <div style="display: flex; align-items: center; gap: 10px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #E8552E;"></span><span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #1B3AA0;">02</span></div>
         <h3 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; margin-top: 18px;">Build and orchestrate agents</h3>
-        <p style="font-size: 15px; line-height: 1.6; color: #4A5580; margin: 0; text-wrap: pretty; margin-top: 10px; flex: 1;">Agents are AI helpers that carry out a task for you. You learn the principles behind them, not templates, so you can build your own and make them work together.</p>
+        <p style="font-size: 15px; line-height: 1.6; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 10px; flex: 1;">Agents are AI helpers that carry out a task for you. You learn the principles behind them, not templates, so you can build your own and make them work together.</p>
         
       </div>
       </div>
       <div ref="{{ revealRef }}" data-delay="180" style="opacity: 0; transform: translateY(24px); display: flex;">
       <div style="flex: 1; display: flex; flex-direction: column; padding: 28px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);">
-        <div style="display: flex; align-items: center; gap: 10px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #E8552E;"></span><span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5580;">03</span></div>
+        <div style="display: flex; align-items: center; gap: 10px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #E8552E;"></span><span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #1B3AA0;">03</span></div>
         <h3 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; margin-top: 18px;">Use AI responsibly</h3>
-        <p style="font-size: 15px; line-height: 1.6; color: #4A5580; margin: 0; text-wrap: pretty; margin-top: 10px; flex: 1;">Write your own AI policy. Understand the EU AI Act in simple terms. Work with European, privacy-first tools.</p>
+        <p style="font-size: 15px; line-height: 1.6; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 10px; flex: 1;">Write your own AI policy. Understand the EU AI Act in simple terms. Work with European, privacy-first tools.</p>
         
       </div>
       </div>
       <div ref="{{ revealRef }}" data-delay="0" style="opacity: 0; transform: translateY(24px); display: flex;">
       <div style="flex: 1; display: flex; flex-direction: column; padding: 28px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);">
-        <div style="display: flex; align-items: center; gap: 10px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #E8552E;"></span><span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5580;">04</span></div>
+        <div style="display: flex; align-items: center; gap: 10px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #E8552E;"></span><span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #1B3AA0;">04</span></div>
         <h3 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; margin-top: 18px;">Resources worth your time</h3>
-        <p style="font-size: 15px; line-height: 1.6; color: #4A5580; margin: 0; text-wrap: pretty; margin-top: 10px; flex: 1;">Courses, tools, articles and agent skills, chosen for you so you do not have to search.</p>
+        <p style="font-size: 15px; line-height: 1.6; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 10px; flex: 1;">Courses, tools, articles and agent skills, chosen for you so you do not have to search.</p>
         
       </div>
       </div>
       <div ref="{{ revealRef }}" data-delay="90" style="opacity: 0; transform: translateY(24px); display: flex;">
       <div style="flex: 1; display: flex; flex-direction: column; padding: 28px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);">
-        <div style="display: flex; align-items: center; gap: 10px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #E8552E;"></span><span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5580;">05</span></div>
+        <div style="display: flex; align-items: center; gap: 10px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #E8552E;"></span><span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #1B3AA0;">05</span></div>
         <h3 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; margin-top: 18px;">Grants, made findable</h3>
-        <p style="font-size: 15px; line-height: 1.6; color: #4A5580; margin: 0; text-wrap: pretty; margin-top: 10px; flex: 1;">A grant platform you can filter by what fits you, plus a roundup every month.</p>
+        <p style="font-size: 15px; line-height: 1.6; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 10px; flex: 1;">A grant platform you can filter by what fits you, plus a roundup every month.</p>
         
       </div>
       </div>
       <div ref="{{ revealRef }}" data-delay="180" style="opacity: 0; transform: translateY(24px); display: flex;">
       <div style="flex: 1; display: flex; flex-direction: column; padding: 28px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);">
-        <div style="display: flex; align-items: center; gap: 10px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #E8552E;"></span><span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5580;">06</span></div>
+        <div style="display: flex; align-items: center; gap: 10px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #E8552E;"></span><span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #1B3AA0;">06</span></div>
         <h3 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; margin-top: 18px;">Investors in the room</h3>
-        <p style="font-size: 15px; line-height: 1.6; color: #4A5580; margin: 0; text-wrap: pretty; margin-top: 10px; flex: 1;">A network of VCs and angel investors, and pitch sessions where you can practise and be heard.</p>
+        <p style="font-size: 15px; line-height: 1.6; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 10px; flex: 1;">A network of VCs and angel investors, and pitch sessions where you can practise and be heard.</p>
         
       </div>
       </div>
@@ -238,9 +259,9 @@
       <h2 ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px); font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(31px, 3.4vw, 47px); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 0; text-wrap: balance;">A steady <em style="font-style: italic; color: #E8552E;">rhythm</em></h2>
       <div data-thread="1" style="position: relative; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 48px;">
         <div data-thread-line="1" style="position: absolute; left: 0; right: 0; top: 6px; height: 1px; background: #E8552E;"></div>
-        <div data-thread-item="1" ref="{{ revealRef }}" data-delay="0" style="opacity: 0; transform: translateY(24px); position: relative; display: flex; flex-direction: column; gap: 18px;"><span style="flex: none; width: 13px; height: 13px; border-radius: 50%; background: #E8552E; box-shadow: 0 0 0 5px #F4F0E2;"></span><div style="flex: 1; padding: 24px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);"><div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #E8552E;">Every week</div><h3 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; font-size: 22px; margin-top: 12px;">Live sessions</h3><p style="font-size: 15px; line-height: 1.6; color: #4A5580; margin: 0; text-wrap: pretty; margin-top: 8px;">Learn together live, with breakout groups and a safe space to experiment and ask questions. Our open office hours to help you if you get stuck.</p></div></div>
-        <div data-thread-item="1" ref="{{ revealRef }}" data-delay="110" style="opacity: 0; transform: translateY(24px); position: relative; display: flex; flex-direction: column; gap: 18px;"><span style="flex: none; width: 13px; height: 13px; border-radius: 50%; background: #E8552E; box-shadow: 0 0 0 5px #F4F0E2;"></span><div style="flex: 1; padding: 24px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);"><div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #E8552E;">Every two weeks</div><h3 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; font-size: 22px; margin-top: 12px;">New topics</h3><p style="font-size: 15px; line-height: 1.6; color: #4A5580; margin: 0; text-wrap: pretty; margin-top: 8px;">Biggest business bottlenecks tackled with AI. Taught by the founders of Zorya AI, with expert guests.&nbsp;</p></div></div>
-        <div data-thread-item="1" ref="{{ revealRef }}" data-delay="220" style="opacity: 0; transform: translateY(24px); position: relative; display: flex; flex-direction: column; gap: 18px;"><span style="flex: none; width: 13px; height: 13px; border-radius: 50%; background: #E8552E; box-shadow: 0 0 0 5px #F4F0E2;"></span><div style="flex: 1; padding: 24px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);"><div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #E8552E;">Every month</div><h3 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; font-size: 22px; margin-top: 12px;">Challenges</h3><p style="font-size: 15px; line-height: 1.6; color: #4A5580; margin: 0; text-wrap: pretty; margin-top: 8px;">A hands-on challenge to put what you learned into practice. Your buddy is there to lean on as you figure it out.</p></div></div>
+        <div data-thread-item="1" ref="{{ revealRef }}" data-delay="0" style="opacity: 0; transform: translateY(24px); position: relative; display: flex; flex-direction: column; gap: 18px;"><span style="flex: none; width: 13px; height: 13px; border-radius: 50%; background: #E8552E; box-shadow: 0 0 0 5px #F4F0E2;"></span><div style="flex: 1; padding: 24px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);"><div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #E8552E;">Every week</div><h3 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; font-size: 22px; margin-top: 12px;">Live sessions</h3><p style="font-size: 15px; line-height: 1.6; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 8px;">Learn together live, with breakout groups and a safe space to experiment and ask questions. Our open office hours to help you if you get stuck.</p></div></div>
+        <div data-thread-item="1" ref="{{ revealRef }}" data-delay="110" style="opacity: 0; transform: translateY(24px); position: relative; display: flex; flex-direction: column; gap: 18px;"><span style="flex: none; width: 13px; height: 13px; border-radius: 50%; background: #E8552E; box-shadow: 0 0 0 5px #F4F0E2;"></span><div style="flex: 1; padding: 24px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);"><div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #E8552E;">Every two weeks</div><h3 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; font-size: 22px; margin-top: 12px;">New topics</h3><p style="font-size: 15px; line-height: 1.6; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 8px;">Biggest business bottlenecks tackled with AI. Taught by the founders of Zorya AI, with expert guests.&nbsp;</p></div></div>
+        <div data-thread-item="1" ref="{{ revealRef }}" data-delay="220" style="opacity: 0; transform: translateY(24px); position: relative; display: flex; flex-direction: column; gap: 18px;"><span style="flex: none; width: 13px; height: 13px; border-radius: 50%; background: #E8552E; box-shadow: 0 0 0 5px #F4F0E2;"></span><div style="flex: 1; padding: 24px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);"><div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #E8552E;">Every month</div><h3 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; font-size: 22px; margin-top: 12px;">Challenges</h3><p style="font-size: 15px; line-height: 1.6; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 8px;">A hands-on challenge to put what you learned into practice. Your buddy is there to lean on as you figure it out.</p></div></div>
       </div>
     </div>
   </section>
@@ -255,17 +276,17 @@
     <div style="max-width: 760px;">
       <div ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px); font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;">What sets Zorya apart</div>
       <h2 ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px); font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(31px, 3.4vw, 47px); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 0; text-wrap: balance;">Not another <em style="font-style: italic; color: #E8552E;">course</em></h2>
-      <p ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px); font-size: 17px; line-height: 1.62; color: #4A5580; margin: 16px 0 0;">Compared with other learning platforms and communities.</p>
+      <p ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px); font-size: 17px; line-height: 1.62; color: #1B3AA0; margin: 16px 0 0;">Compared with other learning platforms and communities.</p>
     </div>
     <div ref="{{ revealRef }}" style="margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); opacity: 0; transform: translateY(24px);">
-      <div style="padding: 12px 20px; background: #EDF1FB; color: #1B3AA0; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;">Zorya Inner Circle</div><div style="padding: 12px 20px; color: #4A5580; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;">Other courses and communities</div>
-      <div style="padding: 10px 20px; background: #EDF1FB; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #14205C; text-wrap: pretty; transition: background 160ms;" style-hover="background: #DDE4F6;"><strong style="font-weight: 500;">Format.</strong> A monthly membership with a live session every week and a new topic every two weeks, so your skills keep up as the tools change.</div><div style="padding: 10px 20px; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #4A5580; text-wrap: pretty;">A fixed programme of 6 to 12 weeks. When it ends, the teaching and the community end with it.</div>
-      <div style="padding: 10px 20px; background: #EDF1FB; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #14205C; text-wrap: pretty; transition: background 160ms;" style-hover="background: #DDE4F6;"><strong style="font-weight: 500;">Skills.</strong> You learn the principles behind agents, so you can build your own for any task and keep them working when models change.</div><div style="padding: 10px 20px; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #4A5580; text-wrap: pretty;">You receive prompt libraries and templates, and you depend on someone updating them for you.</div>
-      <div style="padding: 10px 20px; background: #EDF1FB; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #14205C; text-wrap: pretty; transition: background 160ms;" style-hover="background: #DDE4F6;"><strong style="font-weight: 500;">AI policy.</strong> In week 1 you draft a company AI policy, and it stays part of how you work every day.</div><div style="padding: 10px 20px; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #4A5580; text-wrap: pretty;">Governance is one optional module, usually covered once near the end.</div>
-      <div style="padding: 10px 20px; background: #EDF1FB; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #14205C; text-wrap: pretty; transition: background 160ms;" style-hover="background: #DDE4F6;"><strong style="font-weight: 500;">Employer.</strong> We give you a business case and talking points to ask your employer to fund your seat.</div><div style="padding: 10px 20px; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #4A5580; text-wrap: pretty;">No help with asking your employer to pay, so the full cost falls on you.</div>
-      <div style="padding: 10px 20px; background: #EDF1FB; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #14205C; text-wrap: pretty; transition: background 160ms;" style-hover="background: #DDE4F6;"><strong style="font-weight: 500;">Second Brain.</strong> You build a working dashboard of your tasks, goals and milestones that your agents read from, and you can share it with your team.</div><div style="padding: 10px 20px; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #4A5580; text-wrap: pretty;">A folder of notes or a generic workspace that you set up alone, if it exists at all.</div>
-      <div style="padding: 10px 20px; background: #EDF1FB; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #14205C; text-wrap: pretty; transition: background 160ms;" style-hover="background: #DDE4F6;"><strong style="font-weight: 500;">Network.</strong> You learn beside leaders who face the same problems. They become your advisory board, with investors in the room.</div><div style="padding: 10px 20px; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #4A5580; text-wrap: pretty;">A cohort that disbands when the course ends.</div>
-      <div style="padding: 10px 20px; background: #EDF1FB; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #14205C; text-wrap: pretty; transition: background 160ms;" style-hover="background: #DDE4F6;"><strong style="font-weight: 500;">Models.</strong> You work with European, open-source and other models, so what you build is not tied to one vendor.</div><div style="padding: 10px 20px; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #4A5580; text-wrap: pretty;">Mostly taught on ChatGPT, so your skills are tied to one tool.</div>
+      <div style="padding: 12px 20px; background: #EDF1FB; color: #1B3AA0; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;">Zorya Inner Circle</div><div style="padding: 12px 20px; color: #1B3AA0; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;">Other courses and communities</div>
+      <div style="padding: 10px 20px; background: #EDF1FB; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty; transition: background 160ms;" style-hover="background: #DDE4F6;"><strong style="font-weight: 500;">Format.</strong> A monthly membership with a live session every week and a new topic every two weeks, so your skills keep up as the tools change.</div><div style="padding: 10px 20px; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty;">A fixed programme of 6 to 12 weeks. When it ends, the teaching and the community end with it.</div>
+      <div style="padding: 10px 20px; background: #EDF1FB; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty; transition: background 160ms;" style-hover="background: #DDE4F6;"><strong style="font-weight: 500;">Skills.</strong> You learn the principles behind agents, so you can build your own for any task and keep them working when models change.</div><div style="padding: 10px 20px; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty;">You receive prompt libraries and templates, and you depend on someone updating them for you.</div>
+      <div style="padding: 10px 20px; background: #EDF1FB; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty; transition: background 160ms;" style-hover="background: #DDE4F6;"><strong style="font-weight: 500;">AI policy.</strong> In week 1 you draft a company AI policy, and it stays part of how you work every day.</div><div style="padding: 10px 20px; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty;">Governance is one optional module, usually covered once near the end.</div>
+      <div style="padding: 10px 20px; background: #EDF1FB; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty; transition: background 160ms;" style-hover="background: #DDE4F6;"><strong style="font-weight: 500;">Employer.</strong> We give you a business case and talking points to ask your employer to fund your seat.</div><div style="padding: 10px 20px; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty;">No help with asking your employer to pay, so the full cost falls on you.</div>
+      <div style="padding: 10px 20px; background: #EDF1FB; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty; transition: background 160ms;" style-hover="background: #DDE4F6;"><strong style="font-weight: 500;">Second Brain.</strong> You build a working dashboard of your tasks, goals and milestones that your agents read from, and you can share it with your team.</div><div style="padding: 10px 20px; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty;">A folder of notes or a generic workspace that you set up alone, if it exists at all.</div>
+      <div style="padding: 10px 20px; background: #EDF1FB; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty; transition: background 160ms;" style-hover="background: #DDE4F6;"><strong style="font-weight: 500;">Network.</strong> You learn beside leaders who face the same problems. They become your advisory board, with investors in the room.</div><div style="padding: 10px 20px; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty;">A cohort that disbands when the course ends.</div>
+      <div style="padding: 10px 20px; background: #EDF1FB; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty; transition: background 160ms;" style-hover="background: #DDE4F6;"><strong style="font-weight: 500;">Models.</strong> You work with European, open-source and other models, so what you build is not tied to one vendor.</div><div style="padding: 10px 20px; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty;">Mostly taught on ChatGPT, so your skills are tied to one tool.</div>
     </div>
   </section>
 
@@ -287,7 +308,7 @@
       <div>
         <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;">If you are employed</div>
         <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(31px, 3.4vw, 47px); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 0; text-wrap: balance;">Ask your employer to <em style="font-style: italic; color: #E8552E;">pay</em></h2>
-        <p style="font-size: 17px; line-height: 1.62; color: #4A5580; margin: 0; text-wrap: pretty; margin-top: 16px; max-width: 560px;">Many employers have a training budget. We wrote a short business case you can forward to your manager.</p>
+        <p style="font-size: 17px; line-height: 1.62; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 16px; max-width: 560px;">Many employers have a training budget. We wrote a short business case you can forward to your manager.</p>
       </div>
       <div>
         <a href="/web/inner-circle-business-case.pdf" download="" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 26px; border-radius: 999px; background: #1B3AA0; color: #FBF9F2; font-size: 15px; font-weight: 500; text-align: center; transition: background 120ms, transform 200ms;" style-hover="background: #14205C; transform: translateY(-1px);">Download the business case (PDF)</a>
@@ -302,20 +323,20 @@
       <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px;">
         <div style="display: flex; flex-direction: column; padding: 28px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);">
           <div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #E8552E;">Monthly · Founding price</div>
-          <div style="font-family: 'Newsreader', serif; font-weight: 300; font-size: 60px; line-height: 1; letter-spacing: -0.025em; margin-top: 20px;">€49<span style="font-family: 'DM Sans', sans-serif; font-size: 16px; letter-spacing: 0; color: #4A5580;"> / month</span></div>
-          <p style="font-size: 15px; line-height: 1.6; color: #4A5580; margin: 0; text-wrap: pretty; margin-top: 16px; flex: 1;">Locked for life. No minimum term.</p>
+          <div style="font-family: 'Newsreader', serif; font-weight: 300; font-size: 60px; line-height: 1; letter-spacing: -0.025em; margin-top: 20px;">€49<span style="font-family: 'DM Sans', sans-serif; font-size: 16px; letter-spacing: 0; color: #1B3AA0;"> / month</span></div>
+          <p style="font-size: 15px; line-height: 1.6; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 16px; flex: 1;">Locked for life. No minimum term.</p>
           <div style="margin-top: 24px;"><a href="/inner-circle-checkout?plan=monthly" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 26px; border-radius: 999px; background: #1B3AA0; color: #FBF9F2; font-size: 15px; font-weight: 500; text-align: center; transition: background 120ms, transform 200ms;" style-hover="background: #14205C; transform: translateY(-1px);">Join monthly</a></div>
         </div>
         <div style="display: flex; flex-direction: column; padding: 28px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);">
           <div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #E8552E;">Yearly · Founding price</div>
-          <div style="font-family: 'Newsreader', serif; font-weight: 300; font-size: 60px; line-height: 1; letter-spacing: -0.025em; margin-top: 20px;">€490<span style="font-family: 'DM Sans', sans-serif; font-size: 16px; letter-spacing: 0; color: #4A5580;"> / year</span></div>
-          <p style="font-size: 15px; line-height: 1.6; color: #4A5580; margin: 0; text-wrap: pretty; margin-top: 16px; flex: 1;">Pay 10 months, get 12. Founding price, locked for life.</p>
+          <div style="font-family: 'Newsreader', serif; font-weight: 300; font-size: 60px; line-height: 1; letter-spacing: -0.025em; margin-top: 20px;">€490<span style="font-family: 'DM Sans', sans-serif; font-size: 16px; letter-spacing: 0; color: #1B3AA0;"> / year</span></div>
+          <p style="font-size: 15px; line-height: 1.6; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 16px; flex: 1;">Pay 10 months, get 12. Founding price, locked for life.</p>
           <div style="margin-top: 24px;"><a href="/inner-circle-checkout?plan=yearly" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 26px; border-radius: 999px; background: #1B3AA0; color: #FBF9F2; font-size: 15px; font-weight: 500; text-align: center; transition: background 120ms, transform 200ms;" style-hover="background: #14205C; transform: translateY(-1px);">Join yearly</a></div>
         </div>
         <div style="display: flex; flex-direction: column; padding: 28px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);">
-          <div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5580;">Accelerator graduates</div>
+          <div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #1B3AA0;">Accelerator graduates</div>
           <div style="font-family: 'Newsreader', serif; font-weight: 300; font-size: 36px; line-height: 1.1; letter-spacing: -0.02em; margin-top: 20px;">12 months included</div>
-          <p style="font-size: 15px; line-height: 1.6; color: #4A5580; margin: 0; text-wrap: pretty; margin-top: 16px; flex: 1;">Your membership comes with the Accelerator.</p>
+          <p style="font-size: 15px; line-height: 1.6; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 16px; flex: 1;">Your membership comes with the Accelerator.</p>
           <p style="margin: 24px 0 0;"><a href="/accelerator" style="font-size: 15px; color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #E8552E;">See the Accelerator →</a></p>
         </div>
       </div>
@@ -330,48 +351,56 @@
   <section id="circle-faq" style="padding: 32px clamp(56px, 8vw, 112px) 64px; max-width: 900px; margin: 0 auto;">
     <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(31px, 3.4vw, 47px); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 0; text-wrap: balance; margin: 0 0 32px;">Questions</h2>
     <details style="border-top: 1px solid rgba(27,58,160,0.16);">
-      <summary style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; font-family: 'Newsreader', serif; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; color: #14205C;"><span>Do I need any AI experience?</span><span data-faq-plus="1" style="flex: none; font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 26px; line-height: 1; color: #1B3AA0; transition: transform 200ms;">+</span></summary>
-      <p style="font-size: 16px; line-height: 1.62; color: #4A5580; margin: 0 0 24px; max-width: 64ch; text-wrap: pretty;">No. We start from the basics and explain every term in plain language.</p>
+      <summary style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; font-family: 'Newsreader', serif; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; color: #1B3AA0;"><span>Do I need any AI experience?</span><span data-faq-plus="1" style="flex: none; font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 26px; line-height: 1; color: #1B3AA0; transition: transform 200ms;">+</span></summary>
+      <p style="font-size: 16px; line-height: 1.62; color: #1B3AA0; margin: 0 0 24px; max-width: 64ch; text-wrap: pretty;">No. We start from the basics and explain every term in plain language.</p>
     </details>
     <details style="border-top: 1px solid rgba(27,58,160,0.16);">
-      <summary style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; font-family: 'Newsreader', serif; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; color: #14205C;"><span>Who is it for?</span><span data-faq-plus="1" style="flex: none; font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 26px; line-height: 1; color: #1B3AA0; transition: transform 200ms;">+</span></summary>
-      <p style="font-size: 16px; line-height: 1.62; color: #4A5580; margin: 0 0 24px; max-width: 64ch; text-wrap: pretty;">Women founders, solopreneurs, and women who are upskilling or changing careers. The LGBT community is welcome.</p>
+      <summary style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; font-family: 'Newsreader', serif; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; color: #1B3AA0;"><span>Who is it for?</span><span data-faq-plus="1" style="flex: none; font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 26px; line-height: 1; color: #1B3AA0; transition: transform 200ms;">+</span></summary>
+      <p style="font-size: 16px; line-height: 1.62; color: #1B3AA0; margin: 0 0 24px; max-width: 64ch; text-wrap: pretty;">Women founders, solopreneurs, and women who are upskilling or changing careers. The LGBT community is welcome.</p>
     </details>
     <details style="border-top: 1px solid rgba(27,58,160,0.16);">
-      <summary style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; font-family: 'Newsreader', serif; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; color: #14205C;"><span>How much time does it take?</span><span data-faq-plus="1" style="flex: none; font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 26px; line-height: 1; color: #1B3AA0; transition: transform 200ms;">+</span></summary>
-      <p style="font-size: 16px; line-height: 1.62; color: #4A5580; margin: 0 0 24px; max-width: 64ch; text-wrap: pretty;">One live session a week and one small challenge per topic. Do what fits your week.</p>
+      <summary style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; font-family: 'Newsreader', serif; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; color: #1B3AA0;"><span>How much time does it take?</span><span data-faq-plus="1" style="flex: none; font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 26px; line-height: 1; color: #1B3AA0; transition: transform 200ms;">+</span></summary>
+      <p style="font-size: 16px; line-height: 1.62; color: #1B3AA0; margin: 0 0 24px; max-width: 64ch; text-wrap: pretty;">One live session a week and one small challenge per topic. Do what fits your week.</p>
     </details>
     <details style="border-top: 1px solid rgba(27,58,160,0.16);">
-      <summary style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; font-family: 'Newsreader', serif; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; color: #14205C;"><span>Is it online?</span><span data-faq-plus="1" style="flex: none; font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 26px; line-height: 1; color: #1B3AA0; transition: transform 200ms;">+</span></summary>
-      <p style="font-size: 16px; line-height: 1.62; color: #4A5580; margin: 0 0 24px; max-width: 64ch; text-wrap: pretty;">Yes. Sessions are online, so you can join from anywhere.</p>
+      <summary style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; font-family: 'Newsreader', serif; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; color: #1B3AA0;"><span>Is it online?</span><span data-faq-plus="1" style="flex: none; font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 26px; line-height: 1; color: #1B3AA0; transition: transform 200ms;">+</span></summary>
+      <p style="font-size: 16px; line-height: 1.62; color: #1B3AA0; margin: 0 0 24px; max-width: 64ch; text-wrap: pretty;">Yes. Sessions are online, so you can join from anywhere.</p>
     </details>
     <details style="border-top: 1px solid rgba(27,58,160,0.16);">
-      <summary style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; font-family: 'Newsreader', serif; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; color: #14205C;"><span>What does "locked for life" mean?</span><span data-faq-plus="1" style="flex: none; font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 26px; line-height: 1; color: #1B3AA0; transition: transform 200ms;">+</span></summary>
-      <p style="font-size: 16px; line-height: 1.62; color: #4A5580; margin: 0 0 24px; max-width: 64ch; text-wrap: pretty;">Founding members pay €49 a month for as long as they stay members.</p>
+      <summary style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; font-family: 'Newsreader', serif; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; color: #1B3AA0;"><span>What does "locked for life" mean?</span><span data-faq-plus="1" style="flex: none; font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 26px; line-height: 1; color: #1B3AA0; transition: transform 200ms;">+</span></summary>
+      <p style="font-size: 16px; line-height: 1.62; color: #1B3AA0; margin: 0 0 24px; max-width: 64ch; text-wrap: pretty;">Founding members pay €49 a month for as long as they stay members.</p>
     </details>
     <details style="border-top: 1px solid rgba(27,58,160,0.16);">
-      <summary style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; font-family: 'Newsreader', serif; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; color: #14205C;"><span>Can I cancel?</span><span data-faq-plus="1" style="flex: none; font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 26px; line-height: 1; color: #1B3AA0; transition: transform 200ms;">+</span></summary>
-      <p style="font-size: 16px; line-height: 1.62; color: #4A5580; margin: 0 0 24px; max-width: 64ch; text-wrap: pretty;">Yes. There is no minimum term. You can cancel in any month.</p>
+      <summary style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; font-family: 'Newsreader', serif; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; color: #1B3AA0;"><span>Can I cancel?</span><span data-faq-plus="1" style="flex: none; font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 26px; line-height: 1; color: #1B3AA0; transition: transform 200ms;">+</span></summary>
+      <p style="font-size: 16px; line-height: 1.62; color: #1B3AA0; margin: 0 0 24px; max-width: 64ch; text-wrap: pretty;">Yes. There is no minimum term. You can cancel in any month.</p>
     </details>
     <details style="border-top: 1px solid rgba(27,58,160,0.16);">
-      <summary style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; font-family: 'Newsreader', serif; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; color: #14205C;"><span>Can my employer pay?</span><span data-faq-plus="1" style="flex: none; font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 26px; line-height: 1; color: #1B3AA0; transition: transform 200ms;">+</span></summary>
-      <p style="font-size: 16px; line-height: 1.62; color: #4A5580; margin: 0 0 24px; max-width: 64ch; text-wrap: pretty;">Yes. Download the business case on this page and forward it to your manager.</p>
+      <summary style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; font-family: 'Newsreader', serif; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; color: #1B3AA0;"><span>Can my employer pay?</span><span data-faq-plus="1" style="flex: none; font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 26px; line-height: 1; color: #1B3AA0; transition: transform 200ms;">+</span></summary>
+      <p style="font-size: 16px; line-height: 1.62; color: #1B3AA0; margin: 0 0 24px; max-width: 64ch; text-wrap: pretty;">Yes. Download the business case on this page and forward it to your manager.</p>
     </details>
     <details style="border-top: 1px solid rgba(27,58,160,0.16);">
-      <summary style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; font-family: 'Newsreader', serif; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; color: #14205C;"><span>I am an Accelerator graduate. Do I need to sign up?</span><span data-faq-plus="1" style="flex: none; font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 26px; line-height: 1; color: #1B3AA0; transition: transform 200ms;">+</span></summary>
-      <p style="font-size: 16px; line-height: 1.62; color: #4A5580; margin: 0 0 24px; max-width: 64ch; text-wrap: pretty;">No. 12 months of the Inner Circle are included with the Accelerator.</p>
+      <summary style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; font-family: 'Newsreader', serif; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; color: #1B3AA0;"><span>I am an Accelerator graduate. Do I need to sign up?</span><span data-faq-plus="1" style="flex: none; font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 26px; line-height: 1; color: #1B3AA0; transition: transform 200ms;">+</span></summary>
+      <p style="font-size: 16px; line-height: 1.62; color: #1B3AA0; margin: 0 0 24px; max-width: 64ch; text-wrap: pretty;">No. 12 months of the Inner Circle are included with the Accelerator.</p>
     </details>
   </section>
 
   <section id="apply" style="padding: 63px clamp(56px, 8vw, 112px) 68px;">
     <div style="max-width: 1400px; margin: 0 auto; border-radius: 32px; overflow: hidden; background: #1B3AA0; padding: 62px 28px 60px; text-align: center;">
-      <div style="max-width: 640px; margin: 0 auto;">
-        <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(33px, 3.8vw, 51px); line-height: 1.08; letter-spacing: -0.02em; color: #FBF9F2; margin: 0;">Become a <em style="font-style: italic; color: #FFD500;">founding member</em></h2>
-        <p style="font-size: 16px; line-height: 1.6; color: rgba(251,249,242,0.78); margin: 18px 0 0;">€49 a month, locked for life. No minimum term. No AI experience needed.</p>
-        <div style="margin-top: 26px; max-width: 560px; margin-left: auto; margin-right: auto;">
-          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;"><a href="/inner-circle-checkout?plan=monthly" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 26px; border-radius: 999px; font-size: 15px; font-weight: 500; text-align: center; background: #FFD500; color: #14205C;" style-hover="background: #FBF9F2;">Join monthly · €49</a><a href="/inner-circle-checkout?plan=yearly" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 26px; border-radius: 999px; font-size: 15px; font-weight: 500; text-align: center; border: 1px solid rgba(251,249,242,0.6); color: #FBF9F2;" style-hover="background: rgba(251,249,242,0.12);">Join yearly · €490</a></div>
-          <p style="font-size: 11px; line-height: 1.45; margin: 4px 0 0; color: rgba(251,249,242,0.72);">* By applying you agree to receive occasional emails from Zorya AI about events and membership. Unsubscribe any time.</p>
-          <p style="margin: 22px 0 0; font-size: 14px;"><a href="/quiz" style="color: #FBF9F2; border-bottom: 1px solid rgba(251,249,242,0.4); padding-bottom: 3px;" style-hover="border-color: #FBF9F2;">Not sure where you stand? Find your AI level in 2 minutes →</a></p>
+      <div style="max-width: 620px; margin: 0 auto;">
+        <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(35px, 4vw, 55px); line-height: 1.08; letter-spacing: -0.02em; color: #FBF9F2; margin: 0;">Become a <em style="font-style: italic; color: #FFD500;">founding member</em></h2>
+        <div style="max-width: 400px; margin: 32px auto 0;">
+          <div role="group" aria-label="Billing" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 4px; border-radius: 999px; background: rgba(251,249,242,0.12);">
+            <button type="button" onClick="{{ heroPickMonthly }}" aria-pressed="{{ heroMPressed }}" style="height: 44px; border: none; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 15px; background: {{ heroMBg }}; color: {{ heroMInk }};">Monthly</button>
+            <button type="button" onClick="{{ heroPickYearly }}" aria-pressed="{{ heroYPressed }}" style="height: 44px; border: none; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 15px; background: {{ heroYBg }}; color: {{ heroYInk }};">Yearly <span style="color: {{ heroSaveInk }}; font-weight: 500;">save €98</span></button>
+          </div>
+          <div style="display: flex; align-items: baseline; justify-content: center; gap: 8px; margin-top: 22px;">
+            <sc-if value="{{ heroYearly }}" hint-placeholder-val="{{ false }}"><s style="font-size: 15px; color: #A9B6E3;">€588</s></sc-if>
+            <span style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 36px; line-height: 1; color: #FBF9F2;">{{ heroPrice }}</span>
+            <span style="font-size: 15px; color: #DCE3F7;">{{ heroPer }}</span>
+          </div>
+          <a href="{{ heroHref }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; margin-top: 20px; border-radius: 999px; background: #FFD500; color: #1B3AA0; font-size: 17px; font-weight: 500;" style-hover="background: #FBF9F2;">Become a founding member <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+          <div style="font-size: 15px; font-weight: 500; color: #FBF9F2; margin-top: 14px; line-height: 1.45;">Founding price, locked for life<br>We start on 4 January 2027</div>
+          <p style="font-size: 11px; line-height: 1.45; margin: 18px 0 0; color: rgba(251,249,242,0.72);">* By applying you agree to receive occasional emails from Zorya AI about events and membership. Unsubscribe any time.</p>
         </div>
       </div>
     </div>
@@ -380,7 +409,7 @@
   <footer style="padding: 6px clamp(56px, 8vw, 112px) 38px; max-width: 1400px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap; border-top: 1px solid rgba(27,58,160,0.14); padding-top: 40px;">
     <div>
       <img src="web/logo.webp" alt="Zorya AI" style="height: 56px; width: auto; display: block;">
-      <div style="font-size: 13px; color: #4A5580; margin-top: 6px;">Global community, local events</div>
+      <div style="font-size: 13px; color: #1B3AA0; margin-top: 6px;">Global community, local events</div>
       <div style="display: flex; align-items: center; gap: 18px; margin-top: 14px; font-size: 13px;">
         <a onClick="{{ closeMenu }}" href="/slovenija" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Slovenija</a>
         <a onClick="{{ closeMenu }}" href="/free-masterclass" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Free Masterclass</a>
@@ -978,9 +1007,24 @@ class Component extends DCLogic {
     };
   }
 
+  heroVals() {
+    const m = this.state.heroPlan !== 'yearly';
+    return {
+      heroYearly: !m, heroPrice: m ? '€49' : '€490', heroPer: m ? 'per month, incl. VAT' : 'per year, incl. VAT',
+      heroMPressed: String(m), heroYPressed: String(!m),
+      heroMBg: m ? '#FBF9F2' : 'transparent', heroMInk: m ? '#1B3AA0' : '#FBF9F2',
+      heroYBg: m ? 'transparent' : '#FBF9F2', heroYInk: m ? '#FBF9F2' : '#1B3AA0',
+      heroSaveInk: m ? '#FFD500' : '#C8401A',
+      heroHref: '/inner-circle-checkout?plan=' + (m ? 'monthly' : 'yearly'),
+      heroPickMonthly: () => this.setState({ heroPlan: 'monthly' }),
+      heroPickYearly: () => this.setState({ heroPlan: 'yearly' })
+    };
+  }
+
   renderVals() {
     const r = this.state.route;
     return {
+      ...this.heroVals(),
       ...this.homeVals(),
       ...this.servicesVals(),
       ...this.aboutVals(),
