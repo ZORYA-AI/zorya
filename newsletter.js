@@ -1,188 +1,233 @@
-/* ZORYA Newsletter: signup card above the footer + floating card after scrolling.
-   Plain JS, no dependencies. Sign-ups go to /api/subscribe (double opt-in via Brevo). */
+/* ZORYA Newsletter
+   1) A sign-up card above the footer on every content page.
+   2) A small floating card that appears once after scrolling down a bit.
+   After subscribing, the card turns calm and white: "You're in!" plus optional questions
+   (country, interests). Sign-ups go to /api/subscribe (double opt-in via Brevo, list "Newsletter – Website"). */
 (function () {
   if (window.__zrNewsletter) return;
   window.__zrNewsletter = true;
 
-  var KEY_HIDE = 'zr_nl_hidden_until';   // floating card closed or subscribed
+  var KEY_HIDE = 'zr_nl_hidden_until';
   var path = location.pathname.replace(/\/$/, '') || '/';
   var isInnerCircle = /\/inner-circle(\.html)?$/.test(path);
 
-  var TITLE = 'ZORYA Newsletter';
-  var LINE = 'The best of AI for women who build';
-  var BENEFITS = [
-    'Practical tips and knowledge worth your time',
-    'Events, masterclasses and networking',
-    'Inspiring women founders building with AI'
-  ];
-  var INTERESTS = ['Practical AI tips', 'AI news', 'Events in my country', 'Grants and funding', 'Inspiring founder stories'];
+  var BENEFITS = ['Practical tips and knowledge worth your time', 'Events, masterclasses and networking', 'Inspiring women founders building with AI'];
+  var TOPICS = ['Practical AI tips', 'AI news and trends', 'AI for my business', 'Events in my country', 'Online events', 'Grants and funding', 'Inspiring founder stories'];
+  var COUNTRIES = ['Austria', 'Belgium', 'Croatia', 'Czechia', 'Denmark', 'Finland', 'France', 'Germany', 'Greece', 'Hungary', 'Ireland', 'Italy', 'Netherlands', 'Norway', 'Poland', 'Portugal', 'Romania', 'Serbia', 'Slovakia', 'Slovenia', 'Spain', 'Sweden', 'Switzerland', 'United Kingdom', 'United States', 'Other'];
+
+  var FADE_SIDE = 'linear-gradient(to right, #000 50%, rgba(0,0,0,0.55) 72%, transparent 100%)';
+  var FADE_DOWN = 'linear-gradient(to bottom, #000 72%, transparent 100%)';
 
   var css = [
     '.zrnl, .zrnl * { box-sizing: border-box; }',
     '.zrnl { font-family: "DM Sans", system-ui, sans-serif; color: #1B3AA0; }',
-    '.zrnl-title { font-family: "Newsreader", Georgia, serif; font-weight: 300; letter-spacing: -0.015em; margin: 0; line-height: 1.15; }',
+    '.zrnl h2, .zrnl h3, .zrnl p { margin: 0; }',
+    '.zrnl-title { font-family: "Newsreader", Georgia, serif; font-weight: 300; letter-spacing: -0.015em; line-height: 1.15; font-size: clamp(26px, 2.6vw, 34px); }',
     '.zrnl-title .zrnl-red { color: #E8552E; display: block; }',
-    '.zrnl-title .zrnl-blue { color: #1B3AA0; display: block; }',
-    '.zrnl form { display: flex; gap: 10px; margin: 0; }',
-    '.zrnl input[type=email], .zrnl input[type=text] { flex: 1; min-width: 0; height: 50px; border-radius: 999px; border: 1px solid rgba(20,32,92,0.18); background: #fff; padding: 0 20px; font: inherit; font-size: 15px; color: #1B3AA0; }',
-    '.zrnl input:focus { outline: 2px solid #E8552E; outline-offset: 2px; }',
-    '.zrnl .zrnl-btn { height: 50px; padding: 0 24px; border-radius: 999px; border: none; background: #FFD500; color: #1B3AA0; font: inherit; font-size: 15px; font-weight: 500; white-space: nowrap; cursor: pointer; }',
-    '.zrnl .zrnl-btn:hover { background: #FFE14D; }',
-    '.zrnl .zrnl-ghost { background: none; border: none; color: #4A5BB0; font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; padding: 0 6px; }',
-    '.zrnl .zrnl-fine { font-size: 12px; color: #4A5BB0; margin-top: 10px; line-height: 1.5; }',
-    '.zrnl .zrnl-fine a { color: #1B3AA0; }',
-    '.zrnl .zrnl-err { font-size: 13px; color: #C8401A; margin-top: 8px; }',
-    '.zrnl .zrnl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }',
-    '.zrnl .zrnl-chip { height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(27,58,160,0.25); background: #fff; color: #1B3AA0; font: inherit; font-size: 14px; cursor: pointer; }',
-    '.zrnl .zrnl-chip[aria-pressed=true] { background: #1B3AA0; border-color: #1B3AA0; color: #FBF9F2; }',
-    /* footer card */
-    '.zrnl-sec { max-width: 1400px; margin: 0 auto; padding: 0 clamp(22px, 8vw, 112px) 56px; }',
-    '.zrnl-card { background: #fff; border-radius: 28px; box-shadow: inset 0 0 0 1px rgba(27,58,160,0.12); overflow: hidden; display: flex; flex-wrap: wrap; }',
-    '.zrnl-photo { flex: 1 1 360px; min-height: 320px; background: url(/web/newsletter-women.webp) 25% 35% / cover; -webkit-mask-image: linear-gradient(to right, #000 55%, transparent 100%); mask-image: linear-gradient(to right, #000 55%, transparent 100%); }',
-    '.zrnl-body { flex: 1 1 380px; padding: clamp(24px, 4vw, 44px); }',
-    '.zrnl-body .zrnl-title { font-size: clamp(26px, 2.6vw, 36px); }',
-    '.zrnl-body ul { list-style: none; padding: 0; margin: 18px 0 22px; font-size: 15px; line-height: 1.5; }',
-    '.zrnl-body li { display: flex; gap: 10px; margin-top: 8px; }',
-    '.zrnl-body li span { color: #E8552E; }',
-    /* floating card */
-    '.zrnl-float { position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 370px; max-width: calc(100vw - 24px); background: #FBF9F2; border-radius: 20px; padding: 22px; box-shadow: 0 18px 48px rgba(20,32,92,0.22), inset 0 0 0 1px rgba(27,58,160,0.10); transform: translateY(24px); opacity: 0; transition: transform .35s ease, opacity .35s ease; }',
-    '.zrnl-float.zrnl-show { transform: none; opacity: 1; }',
-    '.zrnl-float .zrnl-x { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: none; border-radius: 999px; background: transparent; color: #1B3AA0; font-size: 22px; line-height: 1; cursor: pointer; }',
-    '.zrnl-float .zrnl-x:hover { background: #EEF1FA; }',
-    '.zrnl-float form { flex-direction: column; }',
-    '.zrnl-float input[type=email], .zrnl-float .zrnl-btn { flex: none; width: 100%; height: 46px; }',
-    '@media (max-width: 760px) {',
-    '  .zrnl-photo { flex-basis: 100%; min-height: 240px; background-image: url(/web/newsletter-women-700.webp); -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%); mask-image: linear-gradient(to bottom, #000 60%, transparent 100%); }',
-    '  .zrnl-sec form { flex-direction: column; } .zrnl-sec input[type=email], .zrnl-sec .zrnl-btn { flex: none; width: 100%; }',
+    '.zrnl-row { display: flex; gap: 10px; }',
+    '.zrnl-field { width: 100%; min-width: 0; height: 50px; border-radius: 999px; border: 1px solid rgba(20,32,92,0.18); background: #fff; padding: 0 20px; font: inherit; font-size: 16px; color: #1B3AA0; }',
+    'select.zrnl-field { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, #1B3AA0 50%), linear-gradient(135deg, #1B3AA0 50%, transparent 50%); background-position: calc(100% - 24px) 22px, calc(100% - 19px) 22px; background-size: 5px 5px; background-repeat: no-repeat; }',
+    '.zrnl-field:focus, .zrnl button:focus-visible { outline: 2px solid #E8552E; outline-offset: 2px; }',
+    '.zrnl-btn { height: 50px; padding: 0 26px; border-radius: 999px; border: none; background: #FFD500; color: #1B3AA0; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; white-space: nowrap; flex: none; }',
+    '.zrnl-btn:hover { background: #FFE14D; } .zrnl-btn[disabled] { opacity: .6; cursor: default; }',
+    '.zrnl-link { background: none; border: none; color: #4A5BB0; font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 8px; }',
+    '.zrnl-fine { font-size: 12px; color: #4A5BB0; margin-top: 10px !important; line-height: 1.5; } .zrnl-fine a { color: #1B3AA0; text-decoration: underline; }',
+    '.zrnl-err { font-size: 13px; color: #C8401A; margin-top: 8px; }',
+    '.zrnl-ben { list-style: none; padding: 0; margin: 18px 0 24px; font-size: 15px; line-height: 1.5; }',
+    '.zrnl-ben li { display: flex; gap: 10px; margin-top: 8px; } .zrnl-ben li::before { content: "\\2713"; color: #E8552E; }',
+    '@keyframes zrnlFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }',
+    '.zrnl-thanks { text-align: center; animation: zrnlFade .5s ease both; }',
+    '.zrnl-tick { width: 56px; height: 56px; border-radius: 50%; background: #EEF1FA; display: flex; align-items: center; justify-content: center; margin: 0 auto; }',
+    '.zrnl-big { font-family: "Newsreader", Georgia, serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 40px); line-height: 1.1; margin-top: 18px !important; letter-spacing: -0.015em; }',
+    '.zrnl-lead { font-size: 16px; line-height: 1.6; margin: 12px auto 0 !important; max-width: 460px; }',
+    '.zrnl-small { font-size: 13px; color: #4A5BB0; margin-top: 10px !important; }',
+    '.zrnl-divider { height: 1px; background: rgba(27,58,160,.12); margin: 30px 0 26px; }',
+    '.zrnl-more { text-align: left; }',
+    '.zrnl-more h3 { font-family: "Newsreader", Georgia, serif; font-weight: 400; font-size: 22px; text-align: center; }',
+    '.zrnl-more h3 span { font-family: "DM Sans", sans-serif; font-size: 13px; color: #4A5BB0; font-weight: 400; }',
+    '.zrnl-sub2 { text-align: center; font-size: 14px; margin: 6px 0 20px !important; color: #4A5BB0; }',
+    '.zrnl-label { font-size: 13px; margin: 18px 0 8px; display: block; }',
+    '.zrnl-chips { display: flex; flex-wrap: wrap; gap: 8px; }',
+    '.zrnl-chip { height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(27,58,160,.22); background: #fff; color: #1B3AA0; font: inherit; font-size: 14px; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }',
+    '.zrnl-chip:hover { border-color: #1B3AA0; } .zrnl-chip[aria-pressed=true] { background: #1B3AA0; border-color: #1B3AA0; color: #FBF9F2; } .zrnl-chip.zrnl-all { border-style: dashed; }',
+    '.zrnl-actions { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 26px; }',
+    '.zrnl-sec { max-width: 1400px; margin: 0 auto; padding: 0 clamp(22px, 8vw, 112px) 56px; container-type: inline-size; }',
+    '.zrnl-card { position: relative; background: #fff; border-radius: 28px; box-shadow: inset 0 0 0 1px rgba(27,58,160,.12); overflow: hidden; display: grid; grid-template-columns: 60fr 40fr; min-height: 420px; }',
+    '.zrnl-photo { background: url(/web/newsletter-women.webp) 4% 45% / cover; -webkit-mask-image: ' + FADE_SIDE + '; mask-image: ' + FADE_SIDE + '; transition: opacity .45s ease; }',
+    '.zrnl-body { padding: 44px 44px 40px 24px; display: flex; flex-direction: column; justify-content: center; }',
+    '.zrnl-card.zrnl-done { grid-template-columns: 1fr; min-height: 0; }',
+    '.zrnl-card.zrnl-done .zrnl-photo { position: absolute; inset: 0; opacity: 0; pointer-events: none; }',
+    '.zrnl-card .zrnl-thanks { max-width: 620px; margin: 0 auto; padding: 56px 32px 48px; }',
+    '@container (max-width: 760px) {',
+    '  .zrnl-card { grid-template-columns: 1fr; min-height: 0; }',
+    '  .zrnl-photo { aspect-ratio: 16 / 10; background-image: url(/web/newsletter-women-700.webp); background-position: 8% 40%;',
+    '    -webkit-mask-image: ' + FADE_SIDE + ', ' + FADE_DOWN + '; -webkit-mask-composite: source-in; mask-image: ' + FADE_SIDE + ', ' + FADE_DOWN + '; mask-composite: intersect; }',
+    '  .zrnl-body { padding: 4px 22px 28px; }',
+    '  .zrnl-row { flex-direction: column; } .zrnl-row .zrnl-btn { width: 100%; }',
+    '  .zrnl-card .zrnl-thanks { padding: 40px 22px 32px; }',
+    '  .zrnl-actions { flex-direction: column-reverse; gap: 6px; } .zrnl-actions .zrnl-btn { width: 100%; }',
     '}',
-    '@media (max-width: 600px) { .zrnl-float { left: 12px; right: 12px; bottom: 12px; width: auto; padding: 18px; } }',
-    '@media (prefers-reduced-motion: reduce) { .zrnl-float { transition: none; } }'
+    '.zrnl-float { position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 380px; max-width: calc(100vw - 24px); max-height: calc(100vh - 48px); overflow-y: auto; background: #FBF9F2; border-radius: 22px; padding: 22px; box-shadow: 0 18px 48px rgba(20,32,92,.22), inset 0 0 0 1px rgba(27,58,160,.10); transform: translateY(24px); opacity: 0; transition: transform .35s ease, opacity .35s ease; }',
+    '.zrnl-float.zrnl-show { transform: none; opacity: 1; }',
+    '.zrnl-x { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border: none; border-radius: 999px; background: transparent; color: #1B3AA0; font-size: 22px; line-height: 1; cursor: pointer; }',
+    '.zrnl-x:hover { background: #EEF1FA; }',
+    '.zrnl-float .zrnl-title { font-size: 22px; padding-right: 30px; }',
+    '.zrnl-float .zrnl-row { flex-direction: column; } .zrnl-float .zrnl-btn { width: 100%; height: 46px; } .zrnl-float .zrnl-field { height: 46px; }',
+    '.zrnl-float .zrnl-thanks { padding: 6px 0 0; } .zrnl-float .zrnl-big { font-size: 28px; } .zrnl-float .zrnl-divider { margin: 20px 0 18px; }',
+    '.zrnl-float .zrnl-actions { flex-direction: column-reverse; gap: 4px; } .zrnl-float .zrnl-actions .zrnl-btn { width: 100%; }',
+    '@media (max-width: 600px) { .zrnl-float { left: 12px; right: 12px; bottom: 12px; width: auto; padding: 18px; max-height: calc(100vh - 24px); } }',
+    '@media (prefers-reduced-motion: reduce) { .zrnl-float, .zrnl-photo { transition: none; } .zrnl-thanks { animation: none; } }'
   ].join('\n');
 
   function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function hideFloatFor(days) { try { localStorage.setItem(KEY_HIDE, String(Date.now() + days * 864e5)); } catch (e) {} }
   function floatHidden() { try { return Number(localStorage.getItem(KEY_HIDE) || 0) > Date.now(); } catch (e) { return false; } }
-  function post(body) {
-    return fetch('/api/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
-  }
+  function post(body) { return fetch('/api/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); }
+  var TICK = '<div class="zrnl-tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B3AA0" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>';
 
-  var titleHtml = '<h3 class="zrnl-title"><span class="zrnl-red">' + TITLE + '</span><span class="zrnl-blue">' + LINE + '</span></h3>';
-  var formHtml = '<form novalidate><input type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" aria-label="Your email" required>' +
-    '<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
-    '<button type="submit" class="zrnl-btn">Subscribe</button></form><div class="zrnl-err" role="alert" hidden></div>';
-  var fineHtml = '<div class="zrnl-fine">No spam. Unsubscribe anytime. See our <a href="/privacy">Privacy policy</a>.</div>';
+  function titleHtml(tag) { return '<' + tag + ' class="zrnl-title"><span class="zrnl-red">ZORYA Newsletter</span>The best of AI for women who build</' + tag + '>'; }
+  var formHtml = '<div class="zrnl-row"><input class="zrnl-field" type="email" placeholder="Your email" autocomplete="email" inputmode="email" aria-label="Your email">' +
+    '<input type="text" class="zrnl-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
+    '<button type="button" class="zrnl-btn zrnl-go">Subscribe</button></div><div class="zrnl-err" role="alert" hidden></div>' +
+    '<p class="zrnl-fine">No spam. Unsubscribe anytime. See our <a href="/privacy">Privacy policy</a>.</p>';
 
-  /* After a successful sign-up: confirm hint + optional interests step */
-  function showInterests(box, email, onDone) {
-    var picked = [];
-    var html = '<div class="zrnl-done">' +
-      '<p style="margin:0;font-size:16px;font-weight:500;">Almost there! Please check your inbox and confirm your email.</p>' +
-      '<p style="margin:14px 0 0;font-size:15px;">What interests you most? <span style="color:#4A5BB0;">(optional)</span></p>' +
-      '<div class="zrnl-chips">' + INTERESTS.map(function (t) { return '<button type="button" class="zrnl-chip" aria-pressed="false">' + esc(t) + '</button>'; }).join('') + '</div>' +
-      '<div class="zrnl-country" hidden style="margin-top:12px;"><input type="text" name="country" placeholder="Your country" autocomplete="country-name" aria-label="Your country" style="width:100%;flex:none;"></div>' +
-      '<div style="display:flex;align-items:center;gap:12px;margin-top:16px;"><button type="button" class="zrnl-btn zrnl-save">Save my interests</button><button type="button" class="zrnl-ghost zrnl-skip">Skip</button></div>' +
-      '</div>';
-    box.innerHTML = html;
-    var country = box.querySelector('.zrnl-country');
-    box.querySelectorAll('.zrnl-chip').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var on = b.getAttribute('aria-pressed') !== 'true';
-        b.setAttribute('aria-pressed', String(on));
-        var t = b.textContent;
-        picked = on ? picked.concat([t]) : picked.filter(function (x) { return x !== t; });
-        country.hidden = picked.indexOf('Events in my country') < 0;
+  function thanksView(email) {
+    var box = el('<div class="zrnl-thanks" aria-live="polite">' + TICK +
+      '<h2 class="zrnl-big">You\'re in!</h2>' +
+      '<p class="zrnl-lead">Welcome to the ZORYA community. We\'re so happy to have another brilliant woman with us.</p>' +
+      '<p class="zrnl-small">We\'ve sent you a short email. One tap to confirm and you\'re all set.</p>' +
+      '<div class="zrnl-divider"></div>' +
+      '<div class="zrnl-more"><h3>Tell us a little about you <span>(optional)</span></h3>' +
+      '<p class="zrnl-sub2">So we can send you what matters most to you.</p>' +
+      '<label class="zrnl-label">Where do you live?<select class="zrnl-field zrnl-country" style="margin-top:8px;"><option value="">Choose your country</option>' +
+      COUNTRIES.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select></label>' +
+      '<span class="zrnl-label">What are you most curious about? <span style="color:#4A5BB0;">Pick as many as you like.</span></span>' +
+      '<div class="zrnl-chips">' + TOPICS.map(function (t) { return '<button type="button" class="zrnl-chip" aria-pressed="false">' + esc(t) + '</button>'; }).join('') +
+      '<button type="button" class="zrnl-chip zrnl-all" aria-pressed="false" data-all>All of it</button>' +
+      '<button type="button" class="zrnl-chip" aria-pressed="false" data-other>Something else</button></div>' +
+      '<div class="zrnl-otherwrap" hidden style="margin-top:10px;"><input class="zrnl-field zrnl-other" placeholder="Tell us what interests you" aria-label="Something else that interests you" maxlength="120"></div>' +
+      '<div class="zrnl-actions"><button type="button" class="zrnl-link zrnl-skip">No thanks</button><button type="button" class="zrnl-btn zrnl-save">Save</button></div>' +
+      '</div></div>');
+    var chips = [].slice.call(box.querySelectorAll('.zrnl-chip'));
+    var topics = chips.filter(function (c) { return !c.hasAttribute('data-all') && !c.hasAttribute('data-other'); });
+    var allBtn = box.querySelector('[data-all]'), otherBtn = box.querySelector('[data-other]'), otherWrap = box.querySelector('.zrnl-otherwrap');
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        var on = c.getAttribute('aria-pressed') !== 'true';
+        c.setAttribute('aria-pressed', String(on));
+        if (c === allBtn) topics.forEach(function (t) { t.setAttribute('aria-pressed', String(on)); });
+        if (c === otherBtn) { otherWrap.hidden = !on; if (on) box.querySelector('.zrnl-other').focus(); }
+        allBtn.setAttribute('aria-pressed', String(topics.every(function (t) { return t.getAttribute('aria-pressed') === 'true'; })));
       });
     });
-    function finish(msg) { box.innerHTML = '<p style="margin:0;font-size:16px;font-weight:500;">' + msg + '</p><p style="margin:8px 0 0;font-size:14px;">Don\'t forget to confirm your email, the link is in your inbox.</p>'; if (onDone) onDone(); }
+    function finish(saved) {
+      box.innerHTML = TICK + '<h2 class="zrnl-big">' + (saved ? 'Thank you!' : 'Thanks for joining!') + '</h2>' +
+        '<p class="zrnl-lead">' + (saved ? 'That helps us a lot. ' : '') + 'Watch your inbox for the next ZORYA Newsletter.</p>' +
+        '<p class="zrnl-small">Don\'t forget to confirm your email, the link is in your inbox.</p>';
+    }
     box.querySelector('.zrnl-save').addEventListener('click', function () {
-      var c = (box.querySelector('input[name=country]') || {}).value || '';
-      if (picked.length) post({ email: email, step: 'interests', interests: picked, country: c }).catch(function () {});
-      finish('Thank you! We\'ll tailor what we send you.');
+      var picked = topics.filter(function (t) { return t.getAttribute('aria-pressed') === 'true'; }).map(function (t) { return t.textContent; });
+      var other = otherBtn.getAttribute('aria-pressed') === 'true' ? box.querySelector('.zrnl-other').value.trim() : '';
+      var country = box.querySelector('.zrnl-country').value;
+      if (picked.length || other || country) post({ email: email, step: 'interests', interests: picked, other: other, country: country }).catch(function () {});
+      finish(true);
     });
-    box.querySelector('.zrnl-skip').addEventListener('click', function () { finish('Thank you for joining!'); });
+    box.querySelector('.zrnl-skip').addEventListener('click', function () { finish(false); });
+    return box;
   }
 
   function wire(root, source, onSubscribed) {
-    var form = root.querySelector('form'), err = root.querySelector('.zrnl-err');
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var email = form.email.value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please enter a valid email address.'; err.hidden = false; form.email.focus(); return; }
-      err.hidden = true;
-      var btn = form.querySelector('.zrnl-btn'); btn.disabled = true; btn.textContent = 'Sending…';
-      post({ email: email, website: form.website.value, source: source, page: path }).then(function (r) {
+    var input = root.querySelector('input[type=email]'), btn = root.querySelector('.zrnl-go'), err = root.querySelector('.zrnl-err'), hp = root.querySelector('.zrnl-hp');
+    function go() {
+      var email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please enter a valid email address.'; err.hidden = false; input.focus(); return; }
+      err.hidden = true; btn.disabled = true; btn.textContent = 'Sending…';
+      post({ email: email, website: hp.value, source: source, page: path }).then(function (r) {
         if (!r.ok) throw new Error('bad');
         hideFloatFor(365);
-        if (onSubscribed) onSubscribed();
-        showInterests(root.querySelector('.zrnl-slot'), email);
+        onSubscribed(email);
       }).catch(function () {
         btn.disabled = false; btn.textContent = 'Subscribe';
         err.textContent = 'Something went wrong. Please try again.'; err.hidden = false;
       });
-    });
-    form.email.addEventListener('input', function () { err.hidden = true; });
+    }
+    btn.addEventListener('click', go);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    input.addEventListener('input', function () { err.hidden = true; });
   }
+
+  var card = null, floatEl = null, cardVisible = false;
 
   function buildCard() {
     var node = el('<section class="zrnl zrnl-sec" data-zrnl="card" aria-label="ZORYA Newsletter"><div class="zrnl-card">' +
       '<div class="zrnl-photo" role="img" aria-label="Three women laughing together at a table with a laptop"></div>' +
-      '<div class="zrnl-body">' + titleHtml +
-      '<ul>' + BENEFITS.map(function (b) { return '<li><span aria-hidden="true">&#10003;</span>' + esc(b) + '</li>'; }).join('') + '</ul>' +
-      '<div class="zrnl-slot">' + formHtml + fineHtml + '</div></div></div></section>');
-    wire(node, 'footer-card');
+      '<div class="zrnl-body">' + titleHtml('h2') + '<ul class="zrnl-ben">' + BENEFITS.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' + formHtml + '</div>' +
+      '</div></section>');
+    var box = node.querySelector('.zrnl-card');
+    wire(node, 'website-footer-card', function (email) {
+      box.classList.add('zrnl-done');
+      node.querySelector('.zrnl-body').replaceWith(thanksView(email));
+      if (floatEl) floatEl.remove();
+    });
     return node;
   }
 
   function buildFloat() {
     var node = el('<div class="zrnl zrnl-float" role="dialog" aria-label="ZORYA Newsletter" data-zrnl="float">' +
       '<button type="button" class="zrnl-x" aria-label="Close">&times;</button>' +
-      '<h3 class="zrnl-title" style="font-size:22px;padding-right:28px;"><span class="zrnl-red">' + TITLE + '</span><span class="zrnl-blue">' + LINE + '</span></h3>' +
-      '<p style="font-size:14px;line-height:1.5;margin:8px 0 14px;">Practical tips, events and inspiring women founders building with AI.</p>' +
-      '<div class="zrnl-slot">' + formHtml + fineHtml + '</div></div>');
+      '<div class="zrnl-fbody">' + titleHtml('h3') +
+      '<p style="font-size:14px;line-height:1.5;margin:8px 0 14px;">Practical tips, events and inspiring women founders building with AI.</p>' + formHtml + '</div></div>');
     node.querySelector('.zrnl-x').addEventListener('click', function () {
       node.classList.remove('zrnl-show'); hideFloatFor(14);
       setTimeout(function () { node.remove(); }, 400);
     });
-    wire(node, 'floating-card');
+    wire(node, 'website-floating-card', function (email) {
+      node.querySelector('.zrnl-fbody').replaceWith(thanksView(email));
+    });
     return node;
   }
 
-  var card = null, floatEl = null, cardVisible = false;
-
   function placeCard() {
     var footer = document.querySelector('footer');
-    if (!footer || !footer.parentNode) return;
-    if (card && card.isConnected && card.nextElementSibling === footer) return;
     if (!card) {
       card = buildCard();
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (es) {
-          cardVisible = es[0].isIntersecting;
-          if (cardVisible && floatEl) floatEl.classList.remove('zrnl-show');
-        }).observe(card);
-      }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+        cardVisible = es[0].isIntersecting;
+        if (!floatEl || floatEl.querySelector('.zrnl-thanks') || !floatEl.isConnected) return;
+        floatEl.classList.toggle('zrnl-show', !cardVisible); // never show both at once
+      }).observe(card);
     }
-    footer.parentNode.insertBefore(card, footer);
+    if (footer && footer.parentNode) {
+      if (card.nextElementSibling !== footer) footer.parentNode.insertBefore(card, footer);
+    } else if (!card.isConnected && document.body) {
+      document.body.appendChild(card); // pages without a footer
+    }
   }
 
-  function maybeFloat() {
-    if (floatHidden() || cardVisible) return;
-    if (isInnerCircle && window.innerWidth < 600) return; // the founding-member bar lives there on mobile
+  function scrollInfo() {
     var de = document.documentElement, bd = document.body;
-    var top = Math.max(window.scrollY || 0, de.scrollTop || 0, bd.scrollTop || 0);
-    var height = Math.max(de.scrollHeight, bd.scrollHeight, 1);
-    if ((top + window.innerHeight) / height < 0.5) return;
-    if (!floatEl) { floatEl = buildFloat(); document.body.appendChild(floatEl); }
-    requestAnimationFrame(function () { if (!cardVisible) floatEl.classList.add('zrnl-show'); });
+    return { top: Math.max(window.scrollY || 0, de.scrollTop || 0, bd.scrollTop || 0), height: Math.max(de.scrollHeight, bd.scrollHeight, 1) };
+  }
+  function maybeFloat() {
+    if (floatEl || floatHidden() || cardVisible) return;
+    if (isInnerCircle && window.innerWidth < 600) return; // the founding-member bar lives there on phones
+    var s = scrollInfo();
+    if (s.top < 600 || (s.top + window.innerHeight) / s.height < 0.4) return; // only after scrolling down a good bit
+    floatEl = buildFloat(); document.body.appendChild(floatEl);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { if (!cardVisible) floatEl.classList.add('zrnl-show'); }); });
   }
 
   function start() {
     var style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
-    placeCard();
-    new MutationObserver(placeCard).observe(document.body, { childList: true, subtree: true });
+    setTimeout(function () {
+      placeCard();
+      new MutationObserver(function () {
+        var f = document.querySelector('footer');
+        if (f && card.nextElementSibling !== f) placeCard();
+      }).observe(document.body, { childList: true, subtree: true });
+    }, 300);
     document.addEventListener('scroll', maybeFloat, { passive: true, capture: true });
   }
-
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
