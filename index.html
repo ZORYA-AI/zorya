@@ -117,7 +117,6 @@
   .zr-img{position:absolute;z-index:2;right:16px;top:clamp(16px,5vh,44px);height:min(700px,54vw,calc(100vh - 150px));width:auto;pointer-events:none}
   .zr-body{position:relative;z-index:3;max-width:460px}
   .zr-glass{position:absolute;z-index:4;right:290px;top:clamp(300px,52vh,520px);width:300px}
-  @media (min-width: 821px) { header nav[data-nav] > a[data-cta] { display: none !important; } }
   @media (max-width:1100px){.zr-img{right:0}.zr-glass{right:250px}}
   @media (min-width:901px) and (max-height:860px){
    .zr-card{padding:20px!important;margin-top:16px!important}
@@ -168,7 +167,7 @@
   </a>
 
 <header style="position: sticky; top: 0; z-index: 50; backdrop-filter: blur(26px) saturate(1.6); -webkit-backdrop-filter: blur(26px) saturate(1.6); background: rgba(251,249,242,0.88); border-bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px;"><div style="width: 100%; max-width: 1400px; margin: 0 auto; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 4px clamp(56px, 8vw, 112px);">
-    <a href="#top" style="font-family: 'Newsreader', serif; font-size: 23px; letter-spacing: -0.01em; color: #1B3AA0; display: flex; align-items: baseline; gap: 9px;">
+    <a href="/" style="font-family: 'Newsreader', serif; font-size: 23px; letter-spacing: -0.01em; color: #1B3AA0; display: flex; align-items: baseline; gap: 9px;">
       <img src="web/logo.webp" alt="Zorya AI" style="height: 72px; width: auto; display: block;">
     </a>
     <button type="button" data-burger="1" aria-label="Menu" onClick="{{ toggleMenu }}" style="display: none; width: 46px; height: 46px; margin-left: auto; align-items: center; justify-content: center; flex-direction: column; gap: 5px; border: 1px solid rgba(27,58,160,0.22); border-radius: 12px; background: rgba(255,255,255,0.5); cursor: pointer; padding: 0;">
@@ -182,7 +181,7 @@
       <a onClick="{{ closeMenu }}" href="/inner-circle">Inner Circle</a>
       <a onClick="{{ closeMenu }}" href="/accelerator">AI Accelerator</a>
       <a onClick="{{ closeMenu }}" href="/contact">Contact</a>
-      <a data-cta="1" onClick="{{ closeMenu }}" href="/inner-circle-checkout" style="display: inline-block; white-space: nowrap; padding: 10px 20px; border-radius: 999px; background: #1B3AA0; color: #FBF9F2; font-size: 12px; letter-spacing: 0.02em;" style-hover="background: #14205C;">Become a founding member</a>
+      <a onClick="{{ closeMenu }}" href="/inner-circle" style="display: inline-block; white-space: nowrap; padding: 10px 20px; border-radius: 999px; background: #1B3AA0; color: #FBF9F2; font-size: 12px; letter-spacing: 0.02em;" style-hover="background: #14205C;">Join the Circle</a>
     </nav>
   </div></header>
 

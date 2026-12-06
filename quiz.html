@@ -109,10 +109,24 @@
 <sc-if value="{{ isQuiz }}">
 <div data-screen-label="AI level quiz" style="font-family: 'DM Sans', system-ui, sans-serif; color: #1B3AA0; background: #FBF9F2; min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip;">
 <iframe name="wl-sink" title="Waitlist submission" style="display: none;"></iframe>
-<header style="border-bottom: 1px solid rgba(27,58,160,0.14);"><div style="width: 100%; max-width: 1400px; margin: 0 auto; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 4px clamp(24px, 8vw, 112px);">
-  <a href="/" style="display: inline-block;"><img src="web/logo.webp" alt="Zorya AI" style="height: 72px; width: auto; display: block;"></a>
-  <a href="/inner-circle" style="font-size: 14px; color: #1B3AA0;">← The Inner Circle</a>
-</div></header>
+<header style="position: sticky; top: 0; z-index: 50; backdrop-filter: blur(26px) saturate(1.6); -webkit-backdrop-filter: blur(26px) saturate(1.6); background: rgba(251,249,242,0.88); border-bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px;"><div style="width: 100%; max-width: 1400px; margin: 0 auto; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 4px clamp(56px, 8vw, 112px);">
+    <a href="/" style="font-family: 'Newsreader', serif; font-size: 23px; letter-spacing: -0.01em; color: #1B3AA0; display: flex; align-items: baseline; gap: 9px;">
+      <img src="web/logo.webp" alt="Zorya AI" style="height: 72px; width: auto; display: block;">
+    </a>
+    <button type="button" data-burger="1" aria-label="Menu" onClick="{{ toggleMenu }}" style="display: none; width: 46px; height: 46px; margin-left: auto; align-items: center; justify-content: center; flex-direction: column; gap: 5px; border: 1px solid rgba(27,58,160,0.22); border-radius: 12px; background: rgba(255,255,255,0.5); cursor: pointer; padding: 0;">
+      <span style="display: block; width: 18px; height: 1.5px; background: #14205C;"></span>
+      <span style="display: block; width: 18px; height: 1.5px; background: #14205C;"></span>
+      <span style="display: block; width: 18px; height: 1.5px; background: #14205C;"></span>
+    </button>
+    <nav data-nav="1" data-open="{{ navOpen }}" style="display: flex; align-items: center; gap: 36px; font-size: 16px; letter-spacing: 0.01em; white-space: nowrap;">
+      <a onClick="{{ closeMenu }}" href="/about">About</a>
+      <a onClick="{{ closeMenu }}" href="/mission-europe">Mission Europe</a>
+      <a onClick="{{ closeMenu }}" href="/inner-circle">Inner Circle</a>
+      <a onClick="{{ closeMenu }}" href="/accelerator">AI Accelerator</a>
+      <a onClick="{{ closeMenu }}" href="/contact">Contact</a>
+      <a onClick="{{ closeMenu }}" href="/inner-circle" style="display: inline-block; white-space: nowrap; padding: 10px 20px; border-radius: 999px; background: #1B3AA0; color: #FBF9F2; font-size: 12px; letter-spacing: 0.02em;" style-hover="background: #14205C;">Join the Circle</a>
+    </nav>
+  </div></header>
 <main style="flex: 1; width: 100%; max-width: 680px; margin: 0 auto; box-sizing: border-box; padding: 64px clamp(24px, 6vw, 40px) 96px;">
 <sc-if value="{{ quizAsking }}" hint-placeholder-val="{{ true }}">
   <div style="display: flex; align-items: center; gap: 16px;"><span style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #E8552E;">{{ quizCount }}</span><div style="flex: 1; height: 4px; border-radius: 2px; background: rgba(27,58,160,0.12);"><div style="height: 100%; border-radius: 2px; background: #E8552E; width: {{ quizPct }}; transition: width 360ms cubic-bezier(.2,.6,.2,1);"></div></div></div>
