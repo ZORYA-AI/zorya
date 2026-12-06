@@ -84,7 +84,8 @@ module.exports = async (req, res) => {
   const site = process.env.SITE_URL || 'https://www.zoryaai.com';
   const isNewsletter = /^website-(footer|floating)-card$/.test(String(body.source || ''));
   const tpl = Number((isNewsletter && process.env.BREVO_NEWSLETTER_CONFIRM_TEMPLATE_ID) || process.env.BREVO_CONFIRM_TEMPLATE_ID || 1);
-  const token = { e: email, x: Date.now() + 7 * 24 * 3600 * 1000 };
+  // Newsletter confirmation links never expire; waitlist links stay valid for 7 days.
+  const token = isNewsletter ? { e: email } : { e: email, x: Date.now() + 7 * 24 * 3600 * 1000 };
   if (isNewsletter) {
     token.l = Number(process.env.BREVO_NEWSLETTER_LIST_ID || 0) || (await newsletterList(key)) || list;
     await ensureAttrs(key, ['NL_SOURCE']);

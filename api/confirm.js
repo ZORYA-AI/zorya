@@ -9,7 +9,7 @@ module.exports = async (req, res) => {
     const good = crypto.createHmac('sha256', key).update(data).digest('base64url');
     if (good.length !== sig.length || !crypto.timingSafeEqual(Buffer.from(good), Buffer.from(sig))) throw new Error('sig');
     const { e, x, l } = JSON.parse(Buffer.from(data, 'base64url').toString());
-    if (!e || Date.now() > x) throw new Error('expired');
+    if (!e || (x && Date.now() > x)) throw new Error('expired');
     const r = await fetch('https://api.brevo.com/v3/contacts', { method: 'POST', headers: { 'api-key': key, 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ email: e, listIds: [Number(l) || list], updateEnabled: true }) });
     if (!(r.ok || r.status === 204)) { const bt = await r.text(); console.error('brevo', r.status, bt); throw new Error('brevo ' + r.status + ' ' + bt.slice(0, 120)); }
     res.setHeader('Location', site + '/confirmed');
