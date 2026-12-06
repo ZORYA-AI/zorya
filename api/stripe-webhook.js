@@ -144,8 +144,9 @@ module.exports = async (req, res) => {
           const d = await r.json();
           const friend = (d.contacts || []).sort((a, b) => String(b.modifiedAt || '').localeCompare(String(a.modifiedAt || '')))[0];
           if (friend) {
+            const giftPlan = ((s.metadata || {}).gift === 'yearly' || (s.metadata || {}).gift === 'monthly') ? s.metadata.gift : attributes.IC_PLAN;
             await brevo(key, '/contacts/' + encodeURIComponent(friend.email), 'PUT', {
-              attributes: { IC_STATUS: 'gifted', IC_PLAN: attributes.IC_PLAN, IC_GIFT_UNTIL: GIFT_UNTIL[attributes.IC_PLAN] || '' }
+              attributes: { IC_STATUS: 'gifted', IC_PLAN: giftPlan, IC_GIFT_UNTIL: GIFT_UNTIL[giftPlan] || '' }
             });
             const ftpl = Number(process.env.BREVO_FRIEND_TEMPLATE_ID || 0);
             if (ftpl) {
@@ -153,7 +154,7 @@ module.exports = async (req, res) => {
               await brevo(key, '/smtp/email', 'POST', {
                 templateId: ftpl,
                 to: [{ email: friend.email, name: fa.FIRSTNAME || undefined }],
-                params: { FIRSTNAME: fa.FIRSTNAME || '', MEMBER_FIRSTNAME: first || '', PLAN: attributes.IC_PLAN, GIFT_UNTIL: GIFT_UNTIL[attributes.IC_PLAN] || '' }
+                params: { FIRSTNAME: fa.FIRSTNAME || '', MEMBER_FIRSTNAME: first || '', PLAN: giftPlan, GIFT_UNTIL: GIFT_UNTIL[giftPlan] || '' }
               });
             }
           }
