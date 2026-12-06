@@ -13,7 +13,15 @@
 
   var BENEFITS = ['Practical tips and knowledge worth your time', 'Events, masterclasses and networking', 'Inspiring women founders building with AI'];
   var TOPICS = ['Practical AI tips', 'AI news and trends', 'AI for my business', 'Events in my country', 'Online events', 'Grants and funding', 'Inspiring founder stories'];
-  var COUNTRIES = ['Austria', 'Belgium', 'Croatia', 'Czechia', 'Denmark', 'Finland', 'France', 'Germany', 'Greece', 'Hungary', 'Ireland', 'Italy', 'Netherlands', 'Norway', 'Poland', 'Portugal', 'Romania', 'Serbia', 'Slovakia', 'Slovenia', 'Spain', 'Sweden', 'Switzerland', 'United Kingdom', 'United States', 'Other'];
+  var ISO = 'AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FR GA GB GD GE GH GM GN GQ GR GT GW GY HK HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KI KM KN KP KR KW KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MR MT MU MV MW MX MY MZ NA NE NG NI NL NO NP NR NZ OM PA PE PG PH PK PL PS PT PW PY QA RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VN VU WS XK YE ZA ZM ZW'.split(' ');
+  var COUNTRIES = (function () {
+    try {
+      var dn = new Intl.DisplayNames(['en'], { type: 'region' });
+      return ISO.map(function (c) { try { return dn.of(c); } catch (e) { return ''; } }).filter(Boolean).sort(function (a, b) { return a.localeCompare(b); });
+    } catch (e) {
+      return ['Austria', 'Belgium', 'Canada', 'Croatia', 'France', 'Germany', 'Italy', 'Netherlands', 'Portugal', 'Slovenia', 'Spain', 'Switzerland', 'United Kingdom', 'United States'];
+    }
+  })();
 
   var FADE_SIDE = 'linear-gradient(to right, #000 50%, rgba(0,0,0,0.55) 72%, transparent 100%)';
   var FADE_DOWN = 'linear-gradient(to bottom, #000 72%, transparent 100%)';
@@ -92,7 +100,9 @@
     '<button type="button" class="zrnl-btn zrnl-go">Subscribe</button></div><div class="zrnl-err" role="alert" hidden></div>' +
     '<p class="zrnl-fine">No spam. Unsubscribe anytime. See our <a href="/privacy">Privacy policy</a>.</p>';
 
+  var uidCount = 0;
   function thanksView(email) {
+    var uid = ++uidCount;
     var box = el('<div class="zrnl-thanks" aria-live="polite">' + TICK +
       '<h2 class="zrnl-big">You\'re in!</h2>' +
       '<p class="zrnl-lead">Welcome to the ZORYA community. We\'re so happy to have another brilliant woman with us.</p>' +
@@ -100,13 +110,14 @@
       '<div class="zrnl-divider"></div>' +
       '<div class="zrnl-more"><h3>Tell us a little about you <span>(optional)</span></h3>' +
       '<p class="zrnl-sub2">So we can send you what matters most to you.</p>' +
-      '<label class="zrnl-label">Where do you live?<select class="zrnl-field zrnl-country" style="margin-top:8px;"><option value="">Choose your country</option>' +
-      COUNTRIES.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select></label>' +
       '<span class="zrnl-label">What are you most curious about? <span style="color:#4A5BB0;">Pick as many as you like.</span></span>' +
       '<div class="zrnl-chips">' + TOPICS.map(function (t) { return '<button type="button" class="zrnl-chip" aria-pressed="false">' + esc(t) + '</button>'; }).join('') +
       '<button type="button" class="zrnl-chip zrnl-all" aria-pressed="false" data-all>All of it</button>' +
       '<button type="button" class="zrnl-chip" aria-pressed="false" data-other>Something else</button></div>' +
       '<div class="zrnl-otherwrap" hidden style="margin-top:10px;"><input class="zrnl-field zrnl-other" placeholder="Tell us what interests you" aria-label="Something else that interests you" maxlength="120"></div>' +
+      '<label class="zrnl-label" style="margin-top:22px;">Where do you live and work?<span style="display:block;color:#4A5BB0;margin-top:2px;">So we can invite you to live events near you.</span>' +
+      '<input class="zrnl-field zrnl-country" list="zrnl-countries-' + uid + '" placeholder="Start typing your country" autocomplete="country-name" style="margin-top:10px;"></label>' +
+      '<datalist id="zrnl-countries-' + uid + '">' + COUNTRIES.map(function (c) { return '<option value="' + esc(c) + '"></option>'; }).join('') + '</datalist>' +
       '<div class="zrnl-actions"><button type="button" class="zrnl-link zrnl-skip">No thanks</button><button type="button" class="zrnl-btn zrnl-save">Save</button></div>' +
       '</div></div>');
     var chips = [].slice.call(box.querySelectorAll('.zrnl-chip'));
@@ -129,7 +140,7 @@
     box.querySelector('.zrnl-save').addEventListener('click', function () {
       var picked = topics.filter(function (t) { return t.getAttribute('aria-pressed') === 'true'; }).map(function (t) { return t.textContent; });
       var other = otherBtn.getAttribute('aria-pressed') === 'true' ? box.querySelector('.zrnl-other').value.trim() : '';
-      var country = box.querySelector('.zrnl-country').value;
+      var country = box.querySelector('.zrnl-country').value.trim().slice(0, 60);
       if (picked.length || other || country) post({ email: email, step: 'interests', interests: picked, other: other, country: country }).catch(function () {});
       finish(true);
     });
