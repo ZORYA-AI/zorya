@@ -94,7 +94,7 @@
     [data-mc-banner-text] { font-size: 11.5px !important; line-height: 1.4; }
   }
 
-  @media (max-width: 680px) { [data-sticky-cta] { display: flex !important; } body:has([data-sticky-cta]) footer { padding-bottom: 96px !important; } }
+  @media (max-width: 680px) { [data-sticky-cta][data-show="true"] { display: flex !important; } body:has([data-sticky-cta]) footer { padding-bottom: 96px !important; } }
   summary { list-style: none; cursor: pointer; }
   summary::-webkit-details-marker { display: none; }
   details[open] [data-faq-plus] { transform: rotate(45deg); }
@@ -113,7 +113,7 @@
 <sc-if value="{{ isCircle }}">
 <div data-screen-label="Inner Circle" style="font-family: 'DM Sans', system-ui, sans-serif; color: #1B3AA0; background: #FBF9F2; overflow-x: clip; overflow-anchor: none;">
 <iframe name="wl-sink" title="Waitlist submission" style="display: none;"></iframe>
-<sc-if value="{{ true }}"><a data-sticky-cta="1" href="/inner-circle-checkout" style="display: none; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; height: 52px; align-items: center; justify-content: center; border-radius: 999px; background: #1B3AA0; color: #FBF9F2; font-size: 15px; font-weight: 500; box-shadow: 0 10px 30px rgba(20,32,92,0.25);">Become a founding member</a></sc-if>
+<sc-if value="{{ true }}"><a data-sticky-cta="1" data-show="{{ stickyShow }}" href="/inner-circle-checkout" style="display: none; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; height: 52px; align-items: center; justify-content: center; border-radius: 999px; background: #1B3AA0; color: #FBF9F2; font-size: 15px; font-weight: 500; box-shadow: 0 10px 30px rgba(20,32,92,0.25);">Become a founding member</a></sc-if>
 
     <a onClick="{{ closeMenu }}" href="/inner-circle-checkout" style="display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 10px 20px; background: #1B3AA0; color: #FBF9F2; font-size: 13px; text-align: center;" style-hover="background: #14205C;">
     <span style="font-size: 15px;"><span aria-hidden="true" style="margin-right: 8px; letter-spacing: 4px;">🎄🎁</span><strong style="font-weight: 500;">Give yourself the gift of working smarter with AI.</strong></span>
@@ -160,7 +160,7 @@
           <span style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 32px; line-height: 1;">{{ heroPrice }}</span>
           <span style="font-size: 14px; color: #DCE3F7;">{{ heroPer }}</span>
         </div>
-        <a href="{{ heroHref }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 54px; margin-top: 18px; border-radius: 999px; background: #FFD500; color: #1B3AA0; font-size: 16px; font-weight: 500;" style-hover="background: #FBF9F2;">Become a founding member <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        <a href="{{ heroHref }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 54px; margin-top: 18px; border-radius: 999px; background: #FFD500; color: #1B3AA0; transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; font-size: 16px; font-weight: 500;" style-hover="background: #F2C500; transform: translateY(-1px); box-shadow: 0 10px 22px rgba(20,32,92,0.18);">Become a founding member <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
         <div style="font-size: 15px; font-weight: 500; color: #FBF9F2; margin-top: 14px; line-height: 1.45; text-align: center;">Founding price, locked for life<br>We start on 4 January 2027</div>
       </div>
         </div>
@@ -169,7 +169,7 @@
     </div>
   </div>
     <a data-quiz-card="1" href="/quiz" style="position: absolute; z-index: 3; right: clamp(32px, 4vw, 80px); top: 110px; width: 214px; display: block; padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,0.45); border: 1px solid rgba(255,255,255,0.7); box-shadow: 0 14px 34px rgba(20,32,92,0.12); backdrop-filter: blur(14px) saturate(1.5); -webkit-backdrop-filter: blur(14px) saturate(1.5); animation: floaty 7s ease-in-out infinite; color: #1B3AA0; text-decoration: none;">
-      <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;"><span style="font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #1B3AA0;">2-minute quiz</span><span style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; padding: 3px 8px; border-radius: 999px; background: #FFD500; color: #1B3AA0;">FREE</span></div>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;"><span style="font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #1B3AA0;">2-minute quiz</span><span style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; padding: 3px 8px; border-radius: 999px; background: #FFD500; color: #1B3AA0; transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;">FREE</span></div>
       <div style="font-family: 'Newsreader', serif; font-size: 19px; line-height: 1.2; margin-top: 8px;">What is your AI level?</div>
       <div style="margin-top: 8px; font-size: 13.5px; font-weight: 500; color: #1B3AA0;">Test yourself →</div>
     </a>
@@ -398,7 +398,7 @@
             <span style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 36px; line-height: 1; color: #FBF9F2;">{{ heroPrice }}</span>
             <span style="font-size: 15px; color: #DCE3F7;">{{ heroPer }}</span>
           </div>
-          <a href="{{ heroHref }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; margin-top: 20px; border-radius: 999px; background: #FFD500; color: #1B3AA0; font-size: 17px; font-weight: 500;" style-hover="background: #FBF9F2;">Become a founding member <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+          <a href="{{ heroHref }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; margin-top: 20px; border-radius: 999px; background: #FFD500; color: #1B3AA0; transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; font-size: 17px; font-weight: 500;" style-hover="background: #F2C500; transform: translateY(-1px); box-shadow: 0 10px 22px rgba(20,32,92,0.18);">Become a founding member <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
           <div style="font-size: 15px; font-weight: 500; color: #FBF9F2; margin-top: 14px; line-height: 1.45;">Founding price, locked for life<br>We start on 4 January 2027</div>
           <p style="font-size: 11px; line-height: 1.45; margin: 18px 0 0; color: rgba(251,249,242,0.72);">* By applying you agree to receive occasional emails from Zorya AI about events and membership. Unsubscribe any time.</p>
         </div>
@@ -526,6 +526,8 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
+    this._onScrollSticky = () => { const el = document.getElementById('join-circle'); const p = el ? el.getBoundingClientRect().bottom < 0 : window.scrollY > 760; if (p !== !!this.state.pastHero) this.setState({ pastHero: p }); };
+    window.addEventListener('scroll', this._onScrollSticky, { passive: true, capture: true });
     setTimeout(() => this.initCounters(), 600);
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       this._onScrollPar = () => { const vh = window.innerHeight; document.querySelectorAll('[data-parallax]').forEach((el) => { const p = el.parentElement.getBoundingClientRect(); const d = (p.top + p.height / 2 - vh / 2) * parseFloat(el.getAttribute('data-parallax')); el.style.transform = 'translateY(' + Math.max(-48, Math.min(48, d)).toFixed(1) + 'px)'; }); };
@@ -622,6 +624,7 @@ class Component extends DCLogic {
   }
 
   componentWillUnmount() {
+    if (this._onScrollSticky) window.removeEventListener('scroll', this._onScrollSticky, true);
     window.removeEventListener('message', this._onTallyMsg);
     window.removeEventListener('hashchange', this._onHash);
     if (this._onScrollPar) window.removeEventListener('scroll', this._onScrollPar, true);
@@ -1017,7 +1020,8 @@ class Component extends DCLogic {
       heroSaveInk: m ? '#FFD500' : '#C8401A',
       heroHref: '/inner-circle-checkout?plan=' + (m ? 'monthly' : 'yearly'),
       heroPickMonthly: () => this.setState({ heroPlan: 'monthly' }),
-      heroPickYearly: () => this.setState({ heroPlan: 'yearly' })
+      heroPickYearly: () => this.setState({ heroPlan: 'yearly' }),
+      stickyShow: this.state.pastHero ? 'true' : 'false'
     };
   }
 
