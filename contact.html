@@ -138,13 +138,13 @@
     .zc-wrap { width: 100%; max-width: 1400px; margin: 0 auto; padding: 28px clamp(22px, 8vw, 112px) clamp(64px, 8vw, 104px); box-sizing: border-box; }
     .zc-wrap * { box-sizing: border-box; }
     .zc-ey { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #E8552E; }
-    .zc-ban { position: relative; border-radius: 30px; overflow: hidden; background: #1B3AA0; min-height: 500px; display: grid; grid-template-columns: 52% 48%; }
-    .zc-ph { position: relative; min-height: 500px; }
-    .zc-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 35% 18%; display: block; }
-    .zc-fade { position: absolute; inset: 0; background: linear-gradient(to right, rgba(27,58,160,0) 52%, rgba(27,58,160,.65) 80%, #1B3AA0 100%); }
-    .zc-txt { color: #FBF9F2; padding: clamp(28px,4vw,60px) clamp(24px,4vw,64px) clamp(28px,4vw,60px) clamp(8px,1.5vw,20px); display: flex; flex-direction: column; justify-content: center; gap: 18px; }
-    .zc-txt h1 { font-family: 'Newsreader', serif; font-weight: 300; letter-spacing: -.025em; line-height: 1.03; margin: 0; font-size: clamp(43px, 4.8vw, 73px); }
-    .zc-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: clamp(24px,4vw,56px); margin-top: clamp(28px,4vw,48px); align-items: start; }
+    .zc-head { max-width: 720px; display: grid; gap: 16px; padding-top: clamp(12px,3vw,36px); }
+    .zc-head h1 { font-family: 'Newsreader', serif; font-weight: 300; letter-spacing: -.025em; line-height: 1.03; margin: 0; font-size: clamp(43px, 4.8vw, 73px); color: #1B3AA0; }
+    .zc-grid { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: clamp(24px,4vw,56px); margin-top: clamp(28px,4vw,48px); align-items: stretch; }
+    .zc-ph { border-radius: 28px; overflow: hidden; min-height: 420px; height: 100%; background: #EDF1FB; position: relative; }
+    .zc-ph img { position: absolute; inset: 0; }
+    .zc-form-col .zc-card { height: 100%; }
+    .zc-ph img { width: 100%; height: 100%; object-fit: cover; object-position: 12% 20%; display: block; }
     .zc-card { background: #fff; border-radius: 28px; box-shadow: inset 0 0 0 1px rgba(27,58,160,.12); padding: clamp(24px,3.4vw,40px); }
     .zc-f { display: grid; gap: 16px; }
     .zc-f label { display: grid; gap: 7px; font-size: 14px; }
@@ -166,33 +166,33 @@
     .zc-tick { width: 58px; height: 58px; border-radius: 50%; background: #EEF1FA; display: flex; align-items: center; justify-content: center; margin: 0 auto; }
     .zc-done h2 { font-family: 'Newsreader', serif; font-weight: 300; font-size: 36px; margin: 18px 0 0; }
     .zc-done p { font-size: 16px; line-height: 1.6; margin: 10px auto 0; max-width: 420px; }
-    .zc-direct { display: grid; gap: 4px; padding: clamp(22px,3vw,32px); border-radius: 28px; background: #EEF1FA; }
-    .zc-direct .zc-ey { margin-bottom: 10px; }
+    .zc-direct { display: grid; grid-template-columns: auto 1fr 1fr; align-items: center; column-gap: clamp(24px,3vw,48px); padding: clamp(22px,3vw,32px) clamp(24px,3.4vw,40px); border-radius: 28px; background: #EDF1FB; margin-top: clamp(20px,2.4vw,28px); }
+    .zc-direct .zc-dl { border-top: none; border-left: 1px solid rgba(27,58,160,.16); padding: 6px 0 6px clamp(20px,2.4vw,32px); }
+    .zc-direct .zc-mail { margin-bottom: 0; }
+    @media (max-width: 1000px) { .zc-direct { grid-template-columns: 1fr; } .zc-direct .zc-dl { border-left: none; border-top: 1px solid rgba(27,58,160,.16); padding: 16px 0; } .zc-direct .zc-mail { margin-bottom: 14px; } }
+    .zc-direct .zc-ey { margin-bottom: 6px; }
     .zc-mail { font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(28px,2.6vw,36px); letter-spacing: -.015em; color: #1B3AA0; background: linear-gradient(#E8552E,#E8552E) 0 100%/0 1.5px no-repeat; transition: background-size .3s ease, color .2s; justify-self: start; padding-bottom: 4px; margin-bottom: 14px; overflow-wrap: anywhere; }
     .zc-mail:hover { background-size: 100% 1.5px; color: #E8552E; }
     .zc-dl { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid rgba(27,58,160,.16); color: #1B3AA0; }
     .zc-dl b { display: block; font-weight: 500; font-size: 16px; } .zc-dl small { display: block; font-size: 13.5px; color: #4A5BB0; margin-top: 2px; }
     .zc-dl i { font-style: normal; font-size: 20px; transition: transform .25s ease; } .zc-dl:hover i { transform: translate(3px,-3px); color: #E8552E; } .zc-dl:hover b { color: #E8552E; }
     @media (max-width: 900px) {
-      .zc-ban, .zc-grid { grid-template-columns: 1fr; }
-      .zc-ph { min-height: 0; aspect-ratio: 4 / 4.2; } .zc-ph img { object-position: 35% 12%; }
-      .zc-fade { background: linear-gradient(to bottom, rgba(27,58,160,0) 60%, #1B3AA0 100%); }
-      .zc-txt { padding: 4px 24px 32px; }
+      .zc-grid { grid-template-columns: 1fr; }
+      .zc-ph { aspect-ratio: 4 / 3.6; min-height: 0; height: auto; } .zc-ph img { object-position: 20% 12%; }
+      .zc-form-col { order: -1; }
     }
     @media (max-width: 700px) { .zc-two { grid-template-columns: 1fr; } .zc-send { width: 100%; } }
     @media (prefers-reduced-motion: reduce) { .zc-mail, .zc-dl i { transition: none; } }
   </style>
   <section class="zc-wrap" style="flex: 1;">
-    <div class="zc-ban">
-      <div class="zc-ph"><img src="/web/founders-banner.webp" alt="Maja and Sara, co-founders of ZORYA AI"><div class="zc-fade"></div></div>
-      <div class="zc-txt">
-        <div class="zc-ey" style="color: #FFD500;">Contact</div>
-        <h1>Let’s <em style="font-style: italic; color: #FFD500;">talk</em></h1>
-        <p style="font-size: 17px; line-height: 1.65; margin: 0; color: #DCE3F7; max-width: 470px;">Do you have a question? Would you like to collaborate? Sponsor, co-host, invest, teach, contribute…? We’d love to hear from you.</p>
-        <p style="margin: 0; font-size: 14px; color: #DCE3F7; opacity: .85;">Maja and Sara read every message themselves and reply within two working days.</p>
-      </div>
+    <div class="zc-head">
+      <div class="zc-ey">Contact</div>
+      <h1>Let’s <em style="font-style: italic; color: #E8552E;">talk</em></h1>
+      <p style="font-size: 17px; line-height: 1.6; margin: 0; max-width: 680px;">Do you have a question? Would you like to collaborate? Sponsor, co-host, invest, teach, contribute…? We’d love to hear from you. Maja and Sara read every message themselves and reply within two working days.</p>
     </div>
     <div class="zc-grid">
+      <div class="zc-ph"><img src="/web/founders-banner.webp" alt="Maja and Sara, co-founders of ZORYA AI"></div>
+      <div class="zc-form-col">
       <div class="zc-card" data-zc-form="1">
         <div class="zc-f" data-zc-fields="1">
           <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: 30px; line-height: 1.1; margin: 0;">Send us a message</h2>
@@ -211,13 +211,14 @@
           <p>Your message is with us. Maja and Sara read every message personally and will reply within two working days.</p>
         </div>
       </div>
+      </div>
+    </div>
       <div class="zc-direct">
-        <div class="zc-ey">Or reach us directly</div>
-        <a class="zc-mail" href="mailto:team@zoryaai.com">team@zoryaai.com</a>
+        <div style="display: grid;"><div class="zc-ey">Or reach us directly</div>
+        <a class="zc-mail" href="mailto:team@zoryaai.com">team@zoryaai.com</a></div>
         <a class="zc-dl" href="https://calendly.com/zoryaai/30min" target="_blank" rel="noopener"><span><b>Book a 30-minute call</b><small>A chat with Maja and Sara</small></span><i aria-hidden="true">↗</i></a>
         <a class="zc-dl" href="https://www.linkedin.com/company/zorya-ai/" target="_blank" rel="noopener"><span><b>Message us on LinkedIn</b><small>Follow ZORYA AI for news and events</small></span><i aria-hidden="true">↗</i></a>
       </div>
-    </div>
   </section>
 
   <footer style="padding: 6px clamp(56px, 8vw, 112px) 38px; max-width: 1400px; margin: 0 auto; width: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap; border-top: 1px solid rgba(27,58,160,0.14); padding-top: 40px;">

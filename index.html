@@ -109,6 +109,16 @@
    [data-hero-photo]{order:2;position:relative!important;width:100%!important;height:420px!important;-webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 18%, #000 80%, transparent 100%)!important;mask-image:linear-gradient(to bottom, transparent 0%, #000 18%, #000 80%, transparent 100%)!important}
    [data-hero-glass]{order:3;position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;width:auto!important;margin:-56px 16px 0!important}
   }
+  /* Founding member banner: one horizontal row on desktop, stacked on phones */
+  .zr-join{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center}
+  @media (max-width:1000px){ .zr-join{grid-template-columns:1fr;text-align:center;justify-items:center} .zr-join [style*="justify-content: flex-start"]{justify-content:center!important} }
+  /* Hero text: subtext as wide as the headline (zr-fit wraps to the headline's longest line) */
+  .zr-fit{width:fit-content;max-width:100%}
+  .zr-fit h1{white-space:nowrap}
+  .zr-fill{width:0;min-width:100%;max-width:none!important}
+  @media (max-width:900px){ .zr-fit{width:auto} .zr-fit h1{white-space:normal} .zr-fit h1 br{display:none} .zr-fill{width:auto} }
+  /* Home hero fills the first screen on desktop, so the partner banner starts below the fold */
+  @media (min-width:901px){ section[data-hero]{min-height:max(580px, calc(100vh - 80px))!important;min-height:max(580px, calc(100svh - 80px))!important;align-items:center!important} }
   /* Home hero (chair) */
   .zr-hero{position:relative;max-width:1280px;margin:0 auto;padding:clamp(16px,4vh,44px) 48px 64px;min-height:680px;box-sizing:border-box}
   .zr-l1{display:block;position:relative;z-index:1;white-space:nowrap;font-size:clamp(56px,min(7.6vw,12vh),116px);line-height:0.98;letter-spacing:-0.03em}
@@ -191,10 +201,10 @@
       <img src="web/hero-laptop-tall-1000.webp" srcset="web/hero-laptop-tall-1000.webp 1000w, web/hero-laptop-tall.webp 1600w" sizes="(max-width: 900px) 100vw, 62vw" alt="A woman founder smiling, working on her laptop in a cosy armchair" fetchpriority="high" style="width: 100%; height: 100%; object-fit: cover; object-position: 62% 30%; display: block; filter: saturate(0.92) contrast(0.97) brightness(1.02);">
     </div>
     <div data-hero-text="1" style="position: relative; z-index: 2; width: 100%; max-width: 1400px; margin: 0 auto; box-sizing: border-box; padding: 56px clamp(56px, 8vw, 112px) 72px;">
-      <div style="max-width: 640px;">
-        <h1 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(43px, 4.8vw, 73px); line-height: 1.06; letter-spacing: -0.025em; margin: 0; color: #1B3AA0; text-wrap: balance;">Build Your <span style="color: #E8552E; white-space: nowrap;">AI Systems</span> <span style="color: #E8552E; white-space: nowrap;">with Women</span> Who’ve Got Your Back</h1>
-        <p style="font-size: 18px; line-height: 1.6; color: #1B3AA0; max-width: 460px; margin: 22px 0 0;">The ZORYA Inner Circle is a handpicked community of purposeful women founders and leaders.</p>
-        <p style="margin: 32px 0 0;"><a href="/inner-circle" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 8px 32px; border-radius: 999px; font-size: 16px; font-weight: 500; background: #FFD500; color: #1B3AA0; transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; box-shadow: 0 10px 24px rgba(255,213,0,0.28);" style-hover="background: #F2C500; transform: translateY(-1px); box-shadow: 0 10px 22px rgba(20,32,92,0.18);">Become a founding member <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></p>
+      <div class="zr-fit">
+        <h1 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(43px, 4.8vw, 73px); line-height: 1.06; letter-spacing: -0.025em; margin: 0; color: #1B3AA0; text-wrap: balance;">Build Your <span style="color: #E8552E; white-space: nowrap;">AI Systems</span><br> <span style="color: #E8552E; white-space: nowrap;">with Women</span> Who’ve<br> Got Your Back</h1>
+        <p class="zr-fill" style="font-size: 17px; line-height: 1.6; color: #1B3AA0; max-width: 460px; margin: 22px 0 0;">The ZORYA Inner Circle is a handpicked community of purposeful women founders and leaders.</p>
+        <p style="margin: 32px 0 0;"><a href="/inner-circle-checkout?plan=monthly" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 8px 32px; border-radius: 999px; font-size: 16px; font-weight: 500; background: #1B3AA0; color: #FBF9F2; transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; box-shadow: 0 10px 24px rgba(27,58,160,0.24);" style-hover="background: #14205C; transform: translateY(-1px); box-shadow: 0 10px 22px rgba(20,32,92,0.18);">Become a founding member <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></p>
       </div>
     </div>
     <a data-hero-glass="1" href="/free-masterclass" style="position: absolute; z-index: 3; right: clamp(40px, 6vw, 120px); bottom: 56px; width: 300px; display: block; padding: 20px 22px; border-radius: 22px; background: rgba(255,255,255,0.42); border: 1px solid rgba(255,255,255,0.65); box-shadow: 0 18px 46px rgba(20,32,92,0.14); backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5); animation: floaty 7s ease-in-out infinite; color: #1B3AA0; text-decoration: none;">
@@ -287,7 +297,7 @@
       <div style="display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 64px; align-items: start;">
         <div ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px);">
           <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FFD500;">The Inner Circle</div>
-          <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(35px, 3.6vw, 51px); line-height: 1.08; letter-spacing: -0.02em; margin: 16px 0 0;">An ecosystem of female leaders</h2>
+          <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 16px 0 0;">An ecosystem of female leaders</h2>
         </div>
         <p ref="{{ revealRef }}" style="font-size: 17px; line-height: 1.65; color: rgba(251,249,242,0.82); margin: 6px 0 0; max-width: 620px; text-wrap: pretty; opacity: 0; transform: translateY(24px);">Most AI education is written for engineers or for beginners. The Inner Circle sits where our members actually work: making decisions about tools, teams and money with incomplete information. Education first, then advancement, then innovation.</p>
       </div>
@@ -325,7 +335,7 @@
 
   <section style="padding: 65px 40px 11px; max-width: 1000px; margin: 0 auto; text-align: center;">
     <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;"><br><br>Why this matters</div>
-    <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(31px, 3.4vw, 47px); line-height: 1.1; letter-spacing: -0.02em; margin: 18px 0 0; text-wrap: balance;">Women who become <em style="font-style: italic; color: #E8552E;">investors</em> in other women</h2>
+    <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -0.02em; margin: 18px 0 0; text-wrap: balance;">Women who become <em style="font-style: italic; color: #E8552E;">investors</em> in other women</h2>
     <p style="font-size: 16px; line-height: 1.65; color: #1B3AA0; margin: 22px auto 0; max-width: 620px; text-wrap: pretty;">The long game is a flywheel: founders who scale with AI, then reinvest in the next generation of women-led companies. Women lead differently, and care more about the impact on society and the planet. That is worth more today than ever.</p>
     <div style="width: 54px; height: 3px; border-radius: 2px; background: #E8552E; margin: 40px auto 0;"></div>
   </section>
@@ -338,7 +348,7 @@
     <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px;">
       <div style="max-width: 680px;">
         <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;">Events</div>
-        <h2 style="font-family: 'Newsreader', serif; font-weight: 300; letter-spacing: -0.02em; font-size: clamp(33px, 3.4vw, 49px); line-height: 1.08; margin: 14px 0 0; text-wrap: balance;">Meet us online and in person</h2>
+        <h2 style="font-family: 'Newsreader', serif; font-weight: 300; letter-spacing: -0.02em; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; margin: 14px 0 0; text-wrap: balance;">Meet us online and in person</h2>
         <p style="font-size: 16px; line-height: 1.6; color: #1B3AA0; margin: 14px 0 0;">Free online masterclasses every month, and meetups with women building with AI in a growing list of cities.</p>
       </div>
       <a href="/events" style="display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(27,58,160,0.3); color: #1B3AA0; font-size: 15px; text-decoration: none; white-space: nowrap;">All events →</a>
@@ -355,7 +365,7 @@
   </section>
 
   <section id="faq" style="padding: 11px clamp(56px, 8vw, 112px) 74px; max-width: 900px; margin: 0 auto;">
-    <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(33px, 3.4vw, 49px); letter-spacing: -0.02em; margin: 0 0 40px;">Questions</h2>
+    <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -0.02em; margin: 0 0 40px;">Questions</h2>
     <noscript><div><h3>What is Zorya AI?</h3><p>A community of leaders and builders: women who are ready to take their future into their own hands. Not a course platform. You will find peers, live events, shared tools and people who answer when you ask.</p><h3>Who is Zorya AI for?</h3><p>Women who already carry decisions: founders, CEOs, board members, managing partners, investors and solopreneurs with a working business, plus leaders driving change inside a larger company. You do not need a technical background. What matters is that you have something real to build on.</p><h3>How do I take part?</h3><p>Two ways, both fully online. Come to the free events we host, open to everyone. Or join the Inner Circle, our online membership community, from €49 a month. The Accelerator is a separate, deeper offer for a small group each cohort.</p><h3>What do I get in the Inner Circle?</h3><p>More than a place to connect. Members get the best courses available online, resources we design specifically for them, and access to opportunities: grants, funding calls, introductions to VCs backing women-led companies, and more.</p><h3>What does the Inner Circle cost?</h3><p>Founding members pay €49 a month or €490 a year, locked for life. The free events stay free either way.</p><h3>How do you choose who joins?</h3><p>Selection is a conversation, not a payment. Every member is chosen individually. We look for shared values first: generosity, integrity, keeping people at the centre of the technology. Then readiness to build.</p><h3>Is it only for women?</h3><p>The Inner Circle is built for and by women leaders. Corporate training engagements are open to whole teams.</p></div></noscript>
     <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="5">
       <div style="border-top: 1px solid rgba(27,58,160,0.16);">
@@ -372,23 +382,23 @@
   </section>
 
   <section id="join" style="padding: 11px clamp(56px, 8vw, 112px) 74px;">
-    <div style="max-width: 1400px; margin: 0 auto; border-radius: 32px; overflow: hidden; background: #1B3AA0; padding: 62px 28px 60px; text-align: center;">
-      <div style="max-width: 620px; margin: 0 auto;">
-        <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(35px, 4vw, 55px); line-height: 1.08; letter-spacing: -0.02em; color: #FBF9F2; margin: 0;">Become a <em style="font-style: italic; color: #FFD500;">founding member</em></h2>
-        <div style="max-width: 400px; margin: 32px auto 0;">
-          <div role="group" aria-label="Billing" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 4px; border-radius: 999px; background: rgba(251,249,242,0.12);">
+    <div class="zr-join" style="max-width: 1400px; margin: 0 auto; border-radius: 32px; overflow: hidden; background: #1B3AA0; padding: clamp(32px, 4vw, 48px) clamp(28px, 4vw, 56px);">
+      <div>
+        <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; color: #FBF9F2; margin: 0;">Become a <em style="font-style: italic; color: #FFD500;">founding member</em></h2>
+        <div style="font-size: 15px; color: #DCE3F7; margin-top: 12px; line-height: 1.5;">Founding price, locked for life<br>We start on 4 January 2027</div>
+      </div>
+      <div style="width: 100%; max-width: 360px;">
+        <div role="group" aria-label="Billing" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 4px; border-radius: 999px; background: rgba(251,249,242,0.12);">
             <button type="button" onClick="{{ heroPickMonthly }}" aria-pressed="{{ heroMPressed }}" style="height: 44px; border: none; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 15px; background: {{ heroMBg }}; color: {{ heroMInk }};">Monthly</button>
             <button type="button" onClick="{{ heroPickYearly }}" aria-pressed="{{ heroYPressed }}" style="height: 44px; border: none; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 15px; background: {{ heroYBg }}; color: {{ heroYInk }};">Yearly <span style="color: {{ heroSaveInk }}; font-weight: 500;">save €98</span></button>
           </div>
-          <div style="display: flex; align-items: baseline; justify-content: center; gap: 8px; margin-top: 22px;">
+        <div style="display: flex; align-items: baseline; justify-content: flex-start; gap: 8px; margin-top: 16px;">
             <sc-if value="{{ heroYearly }}" hint-placeholder-val="{{ false }}"><s style="font-size: 15px; color: #A9B6E3;">€588</s></sc-if>
             <span style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 36px; line-height: 1; color: #FBF9F2;">{{ heroPrice }}</span>
             <span style="font-size: 15px; color: #DCE3F7;">{{ heroPer }}</span>
           </div>
-          <a href="{{ heroHref }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; margin-top: 20px; border-radius: 999px; background: #FFD500; color: #1B3AA0; transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; font-size: 17px; font-weight: 500;" style-hover="background: #F2C500; transform: translateY(-1px); box-shadow: 0 10px 22px rgba(20,32,92,0.18);">Become a founding member <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-          <div style="font-size: 15px; font-weight: 500; color: #FBF9F2; margin-top: 14px; line-height: 1.45;">Founding price, locked for life<br>We start on 4 January 2027</div>
-        </div>
       </div>
+      <div class="zr-join-cta"><a href="{{ heroHref }}" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 32px; white-space: nowrap; border-radius: 999px; background: #FFD500; color: #1B3AA0; transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; font-size: 17px; font-weight: 500;" style-hover="background: #F2C500; transform: translateY(-1px); box-shadow: 0 10px 22px rgba(20,32,92,0.18);">Become a founding member <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
     </div>
   </section>
 
