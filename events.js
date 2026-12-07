@@ -29,7 +29,7 @@
     },
     {
       start: '2026-12-22T18:30:00+01:00', end: '2026-12-22T22:00:00+01:00',
-      title: 'Christmas meetup: Women in AI',
+      title: 'Christmas Meetup: Women Building with AI',
       blurb: 'Our end-of-year evening in Ljubljana: a private room, a welcome drink, a small gift and good conversation.',
       format: 'in-person', city: 'Ljubljana', place: 'Kader grad Kodeljevo',
       time: '18:30 CET', price: '€10 incl. welcome drink and a small gift',
