@@ -23,7 +23,7 @@
     }
   })();
 
-  var FADE_SIDE = 'linear-gradient(to right, #000 50%, rgba(0,0,0,0.55) 72%, transparent 100%)';
+  var FADE_SIDE = 'linear-gradient(to right, #000 66%, rgba(0,0,0,0.6) 84%, transparent 100%)';
   var FADE_DOWN = 'linear-gradient(to bottom, #000 72%, transparent 100%)';
 
   var css = [
@@ -61,12 +61,13 @@
     '.zrnl-actions { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 26px; }',
     '.zrnl-sec { max-width: 1400px; margin: 0 auto; padding: 0 clamp(22px, 8vw, 112px) 56px; container-type: inline-size; }',
     '.zrnl-card { position: relative; background: #fff; border-radius: 28px; box-shadow: inset 0 0 0 1px rgba(27,58,160,.12); overflow: hidden; display: grid; grid-template-columns: 60fr 40fr; min-height: 420px; }',
-    '.zrnl-photo { background: url(/web/newsletter-women.webp) 4% 45% / cover; -webkit-mask-image: ' + FADE_SIDE + '; mask-image: ' + FADE_SIDE + '; transition: opacity .45s ease; }',
+    '.zrnl-photo { background: url(/web/newsletter-women.webp) 40% 32% / cover; -webkit-mask-image: ' + FADE_SIDE + '; mask-image: ' + FADE_SIDE + '; transition: opacity .45s ease; }',
     '.zrnl-body { padding: 44px 44px 40px 24px; display: flex; flex-direction: column; justify-content: center; }',
     '.zrnl-card.zrnl-done { grid-template-columns: 1fr; min-height: 0; }',
     '.zrnl-slotted { padding: 0 !important; max-width: none !important; }',
     '.zrnl-card.zrnl-blue { background: #1B3AA0; color: #FBF9F2; box-shadow: none; grid-template-columns: 1fr; min-height: 0; text-align: center; }',
     '.zrnl-blue .zrnl-photo { display: none; }',
+    '.zrnl-kicker { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; font-size: 15px; background: #EEF1FA; color: #1B3AA0; margin-bottom: 22px !important; } .zrnl-blue .zrnl-kicker { background: rgba(251,249,242,.12); color: #FBF9F2; }',
     '.zrnl-lead2 { font-size: 17px; line-height: 1.6; margin-top: 14px !important; max-width: 600px; } .zrnl-blue .zrnl-lead2 { color: #DCE3F7; }',
     '.zrnl-blue .zrnl-body { padding: clamp(40px, 6vw, 64px) clamp(22px, 6vw, 72px); align-items: center; max-width: 820px; margin: 0 auto; width: 100%; }',
     '.zrnl-blue .zrnl-title { color: #FBF9F2; font-size: clamp(30px, 3.4vw, 44px); }',
@@ -80,7 +81,7 @@
     '.zrnl-card .zrnl-thanks { max-width: 620px; margin: 0 auto; padding: 56px 32px 48px; }',
     '@container (max-width: 760px) {',
     '  .zrnl-card { grid-template-columns: 1fr; min-height: 0; }',
-    '  .zrnl-photo { aspect-ratio: 16 / 10; background-image: url(/web/newsletter-women-700.webp); background-position: 8% 40%;',
+    '  .zrnl-photo { aspect-ratio: 16 / 10; background-image: url(/web/newsletter-women-700.webp); background-position: 50% 30%;',
     '    -webkit-mask-image: ' + FADE_SIDE + ', ' + FADE_DOWN + '; -webkit-mask-composite: source-in; mask-image: ' + FADE_SIDE + ', ' + FADE_DOWN + '; mask-composite: intersect; }',
     '  .zrnl-body { padding: 4px 22px 28px; }',
     '  .zrnl-row { flex-direction: column; } .zrnl-row .zrnl-btn { width: 100%; }',
@@ -191,12 +192,13 @@
     var slot = document.querySelector('[data-zrnl-slot]');
     var o = function (k) { return slot && slot.getAttribute('data-zrnl-' + k); };
     var title = o('title') ? '<h2 class="zrnl-title"><span class="zrnl-red">ZORYA Newsletter</span>' + esc(o('title')) + '</h2>' : titleHtml('h2');
+    var kicker = o('kicker') ? '<p class="zrnl-kicker"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>' + esc(o('kicker')) + '</p>' : '';
     var lead = o('lead') ? '<p class="zrnl-lead2">' + esc(o('lead')) + '</p>' : '';
     var ben = o('benefits') ? o('benefits').split('|') : BENEFITS;
     var form = o('button') ? formHtml.replace('>Subscribe</button>', '>' + esc(o('button')) + '</button>') : formHtml;
     var node = el('<section class="zrnl zrnl-sec" id="zorya-newsletter" data-zrnl="card" aria-label="ZORYA Newsletter" style="scroll-margin-top: 90px;"><div class="zrnl-card">' +
-      '<div class="zrnl-photo" role="img" aria-label="Three women laughing together at a table with a laptop"></div>' +
-      '<div class="zrnl-body">' + title + lead + '<ul class="zrnl-ben">' + ben.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' + form + '</div>' +
+      '<div class="zrnl-photo" role="img" aria-label="Two women talking and smiling at a table with a laptop"></div>' +
+      '<div class="zrnl-body">' + kicker + title + lead + '<ul class="zrnl-ben">' + ben.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' + form + '</div>' +
       '</div></section>');
     if (!slot && document.body.getAttribute('data-zrnl-style') === 'blue') node.querySelector('.zrnl-card').classList.add('zrnl-blue');
     var box = node.querySelector('.zrnl-card');
