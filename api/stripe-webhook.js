@@ -189,6 +189,8 @@ module.exports = async (req, res) => {
       const before = existing.ok ? (((await existing.json().catch(() => ({}))) || {}).attributes || {}) : {};
       // A gifted friend who adds her card before her gift ends: her first charge waits until the gift ends.
       const giftEnd = String(before.IC_GIFT_END || '').slice(0, 10);
+      // The name she typed in our checkout (saved in Brevo) wins over the name on the card or Link account.
+      const firstName = before.FIRSTNAME || first || '';
       const stillGifted = before.IC_STATUS === 'gifted' && /^\d{4}-\d{2}-\d{2}$/.test(giftEnd) && giftEnd > madridDay(event.created || Date.now() / 1000);
       await brevo(key, '/contacts', 'POST', { email, attributes, listIds: [list], updateEnabled: true });
 
@@ -216,7 +218,7 @@ module.exports = async (req, res) => {
             const g = giftDates(paidUnix, giftPlan);
             await brevo(key, '/contacts/' + encodeURIComponent(friend.email), 'PUT', {
               attributes: {
-                IC_STATUS: 'gifted', IC_PLAN: giftPlan, IC_GIFTED_BY: first || '',
+                IC_STATUS: 'gifted', IC_PLAN: giftPlan, IC_GIFTED_BY: firstName,
                 IC_GIFT_START: g.start, IC_GIFT_HALFWAY: g.halfway, IC_GIFT_END: g.end,
                 IC_GIFT_UNTIL: g.end, IC_GIFT_UNTIL_TEXT: g.endText
               }
@@ -229,7 +231,7 @@ module.exports = async (req, res) => {
               await brevo(key, '/smtp/email', 'POST', {
                 templateId: ftpl,
                 to: [{ email: friend.email, name: fa.FIRSTNAME || undefined }],
-                params: { FIRSTNAME: fa.FIRSTNAME || '', MEMBER_FIRSTNAME: first || '', PLAN: giftPlan, GIFT_UNTIL: g.end, GIFT_UNTIL_TEXT: g.endText, STARTED: started }
+                params: { FIRSTNAME: fa.FIRSTNAME || '', MEMBER_FIRSTNAME: firstName, PLAN: giftPlan, GIFT_UNTIL: g.end, GIFT_UNTIL_TEXT: g.endText, STARTED: started }
               });
             }
           }
@@ -243,7 +245,7 @@ module.exports = async (req, res) => {
         await brevo(key, '/smtp/email', 'POST', {
           templateId: tpl,
           to: [{ email, name: name || undefined }],
-          params: { FIRSTNAME: first || '', PLAN: attributes.IC_PLAN, FRIEND_NAME: friendFirst, STARTED: started }
+          params: { FIRSTNAME: firstName, PLAN: attributes.IC_PLAN, FRIEND_NAME: friendFirst, STARTED: started }
         });
       }
       return res.status(200).send('ok');
