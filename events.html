@@ -134,44 +134,67 @@
       <a onClick="{{ closeMenu }}" href="/inner-circle" style="display: inline-block; white-space: nowrap; padding: 10px 20px; border-radius: 999px; background: #1B3AA0; color: #FBF9F2; font-size: 12px; letter-spacing: 0.02em;" style-hover="background: #14205C;">Join the Circle</a>
     </nav>
   </div></header>
-
-  <section style="padding: 56px clamp(56px, 8vw, 112px) 24px; max-width: 1400px; margin: 0 auto;">
-    <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;">Events</div>
-    <h1 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(38px, 4.6vw, 62px); line-height: 1.05; letter-spacing: -0.02em; margin: 14px 0 0; max-width: 820px; text-wrap: balance;">Meet the women building with AI</h1>
-    <p style="font-size: 17px; line-height: 1.6; color: #1B3AA0; margin: 18px 0 0; max-width: 620px;">Free online masterclasses every month, and in-person meetups and partner events in a growing list of cities. Come as you are, leave with ideas and new people around you.</p>
-  </section>
-
-  <section style="padding: 16px clamp(56px, 8vw, 112px) 24px; max-width: 1400px; margin: 0 auto;">
-    <div role="group" aria-label="Filter events" data-zr-evfilter style="display: inline-grid; grid-template-columns: repeat(3, auto); padding: 4px; border-radius: 999px; background: #EEF1FA;">
-      <button type="button" data-f="" aria-pressed="true" style="cursor: pointer; height: 42px; padding: 0 20px; border-radius: 999px; border: none; font-family: inherit; font-size: 15px; background: #1B3AA0; color: #FBF9F2;">All</button>
-      <button type="button" data-f="online" aria-pressed="false" style="cursor: pointer; height: 42px; padding: 0 20px; border-radius: 999px; border: none; font-family: inherit; font-size: 15px; background: transparent; color: #1B3AA0;">Online</button>
-      <button type="button" data-f="in-person" aria-pressed="false" style="cursor: pointer; height: 42px; padding: 0 20px; border-radius: 999px; border: none; font-family: inherit; font-size: 15px; background: transparent; color: #1B3AA0;">In person</button>
-    </div>
-    <div data-zr-events="" id="zr-event-list" style="margin-top: 24px;"></div>
-  </section>
-
-  <section style="padding: 24px clamp(56px, 8vw, 112px) 56px; max-width: 1400px; margin: 0 auto;">
-    <div style="border-radius: 24px; background: #1B3AA0; color: #FBF9F2; padding: clamp(24px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;">
-      <div style="max-width: 620px;">
-        <div style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15;">Be the first to hear about new events</div>
-        <p style="font-size: 15px; line-height: 1.6; margin: 10px 0 0; color: #DCE3F7;">New cities and dates are added all the time. Join the ZORYA Newsletter and tell us where you live, so we can invite you to events near you.</p>
+<style>
+  @media (max-width: 900px) { .zr-evsplit { grid-template-columns: 1fr !important; } .zr-evmosaic { min-height: 320px !important; } }
+  @media (max-width: 700px) { .zr-evstrip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .zr-evband { min-height: 300px !important; } }
+  @media (max-width: 700px) { .zr-evgal { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+</style>
+  <div data-zr-variant="a">
+    <section style="padding: 0 clamp(22px, 8vw, 112px); max-width: 1400px; margin: 0 auto; padding-top: 56px;"><div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;">Events</div><h1 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(38px, 4.6vw, 62px); line-height: 1.05; letter-spacing: -0.02em; margin: 14px 0 0; max-width: 820px; text-wrap: balance;">Meet the women building with AI</h1><p style="font-size: 17px; line-height: 1.6; color: #1B3AA0; margin: 18px 0 0; max-width: 620px;">Free online masterclasses every month, plus meetups and partner events in a growing list of cities. Come as you are, and leave with new ideas and new people around you.</p></section>
+    <section style="padding: 0 clamp(22px, 8vw, 112px); max-width: 1400px; margin: 0 auto; padding-top: 32px;"><div role="group" aria-label="Filter events" data-zr-evfilter style="display: inline-grid; grid-template-columns: repeat(3, auto); padding: 4px; border-radius: 999px; background: #EEF1FA;"><button type="button" data-f="" aria-pressed="true" style="cursor: pointer; height: 42px; padding: 0 20px; border-radius: 999px; border: none; font-family: inherit; font-size: 15px; background: #1B3AA0; color: #FBF9F2;">All</button><button type="button" data-f="online" aria-pressed="false" style="cursor: pointer; height: 42px; padding: 0 20px; border-radius: 999px; border: none; font-family: inherit; font-size: 15px; background: transparent; color: #1B3AA0;">Online</button><button type="button" data-f="in-person" aria-pressed="false" style="cursor: pointer; height: 42px; padding: 0 20px; border-radius: 999px; border: none; font-family: inherit; font-size: 15px; background: transparent; color: #1B3AA0;">In person</button></div><div data-zr-events="" data-zr-style="ticket" data-zr-filterable style="margin-top: 24px;"></div></section>
+    <section style="padding: 0 clamp(22px, 8vw, 112px); max-width: 1400px; margin: 0 auto; padding-top: 40px;"><div style="border-radius: 24px; background: #1B3AA0; color: #FBF9F2; padding: clamp(24px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;">
+        <div style="max-width: 620px;">
+          <div style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15;">Be the first to hear about new events</div>
+          <p style="font-size: 15px; line-height: 1.6; margin: 10px 0 0; color: #DCE3F7;">New cities and dates are added all the time. Join the ZORYA Newsletter and tell us where you live, so we can invite you to events near you.</p>
+        </div>
+        <a href="#zorya-newsletter" style="display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; background: #FFD500; color: #1B3AA0; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap;">Get event invites →</a>
+      </div></section>
+    <section style="padding: 0 clamp(22px, 8vw, 112px); max-width: 1400px; margin: 0 auto; padding-top: 56px; padding-bottom: 64px;"><h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; letter-spacing: -0.02em; margin: 0;">From our meetups in Ljubljana</h2><div class="zr-evgal" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px;"><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4 / 3;"><img src="web/mission-europe-photo-1.webp" alt="A ZORYA AI workshop in Ljubljana" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4 / 3;"><img src="web/si-group.webp" alt="Women at a ZORYA AI meetup in Ljubljana" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4 / 3;"><img src="web/mission-europe-photo-5.webp" alt="A speaker at a ZORYA AI workshop" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4 / 3;"><img src="web/si-listening.webp" alt="Participants listening at a ZORYA AI meetup" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4 / 3;"><img src="web/mission-europe-photo-2.webp" alt="A full table at a ZORYA AI workshop" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4 / 3;"><img src="web/si-pair.webp" alt="Two participants working together" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div></div><div style="margin-top: 22px;"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px;"><span style="font-size: 14px; color: #4A5BB0; margin-right: 4px;">Where we meet:</span><span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(232,85,46,0.6); color: #1B3AA0;">Slovenia</span><span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(232,85,46,0.6); color: #1B3AA0;">Texas, USA</span><span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(232,85,46,0.6); color: #1B3AA0;">Ireland</span><span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(232,85,46,0.6); color: #1B3AA0;">Germany</span><span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(232,85,46,0.6); color: #1B3AA0;">Spain</span></div></div></section>
+  </div>
+  <div data-zr-variant="b">
+    <section style="padding: 0 clamp(22px, 8vw, 112px); max-width: 1400px; margin: 0 auto; padding-top: 24px;">
+      <div class="zr-evband" style="position: relative; border-radius: 32px; overflow: hidden; min-height: 440px; display: flex; align-items: flex-end; background: #1B3AA0 url(web/si-group.webp) center 40% / cover;">
+        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,32,92,0.88), rgba(20,32,92,0.1) 75%);"></div>
+        <div style="position: relative; padding: clamp(24px, 4vw, 48px); color: #FBF9F2; max-width: 760px;">
+          <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E; color: #FFD500;">Events</div>
+          <h1 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(36px, 4.4vw, 58px); line-height: 1.05; letter-spacing: -0.02em; margin: 12px 0 0;">Meet the women building with AI</h1>
+          <p style="font-size: 17px; line-height: 1.6; margin: 14px 0 0; color: #DCE3F7;">Online every month. In person in Ljubljana and a growing list of cities.</p>
+        </div>
       </div>
-      <a href="#zorya-newsletter" style="display: inline-flex; align-items: center; height: 50px; padding: 0 26px; border-radius: 999px; background: #FFD500; color: #1B3AA0; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap;">Get event invites →</a>
-    </div>
-  </section>
-
-  <section style="padding: 0 clamp(56px, 8vw, 112px) 64px; max-width: 1400px; margin: 0 auto;">
-    <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; letter-spacing: -0.02em; margin: 0;">From our past meetups</h2>
-    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px;">
-      <div style="border-radius: 22px; overflow: hidden; aspect-ratio: 4/3; background: #F6D2C3;"><img src="web/meetup-1.webp" alt="Women at a ZORYA AI meetup filming a demo on their phones" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div>
-      <div style="border-radius: 22px; overflow: hidden; aspect-ratio: 4/3; background: #F6D2C3;"><img src="web/meetup-2.webp" alt="A participant taking notes next to her laptop" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div>
-      <div style="border-radius: 22px; overflow: hidden; aspect-ratio: 4/3; background: #F6D2C3;"><img src="web/meetup-3.webp" alt="A full room at a ZORYA AI workshop" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div>
-    </div>
-    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 24px;">
-      <span style="font-size: 14px; color: #4A5BB0; margin-right: 4px;">Where we've met:</span>
-      <span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(232,85,46,0.6); color: #1B3AA0;">Slovenia</span><span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(232,85,46,0.6); color: #1B3AA0;">Texas, USA</span><span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(232,85,46,0.6); color: #1B3AA0;">Ireland</span><span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(232,85,46,0.6); color: #1B3AA0;">Germany</span><span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(232,85,46,0.6); color: #1B3AA0;">Spain</span>
-    </div>
-  </section>
+    </section>
+    <section style="padding: 0 clamp(22px, 8vw, 112px); max-width: 1400px; margin: 0 auto; padding-top: 36px;"><div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;"><h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(28px, 3vw, 40px); margin: 0;">Coming up</h2><div role="group" aria-label="Filter events" data-zr-evfilter style="display: inline-grid; grid-template-columns: repeat(3, auto); padding: 4px; border-radius: 999px; background: #EEF1FA;"><button type="button" data-f="" aria-pressed="true" style="cursor: pointer; height: 42px; padding: 0 20px; border-radius: 999px; border: none; font-family: inherit; font-size: 15px; background: #1B3AA0; color: #FBF9F2;">All</button><button type="button" data-f="online" aria-pressed="false" style="cursor: pointer; height: 42px; padding: 0 20px; border-radius: 999px; border: none; font-family: inherit; font-size: 15px; background: transparent; color: #1B3AA0;">Online</button><button type="button" data-f="in-person" aria-pressed="false" style="cursor: pointer; height: 42px; padding: 0 20px; border-radius: 999px; border: none; font-family: inherit; font-size: 15px; background: transparent; color: #1B3AA0;">In person</button></div></div><div data-zr-events="" data-zr-style="photo" data-zr-filterable style="margin-top: 24px;"></div></section>
+    <section style="padding: 0 clamp(22px, 8vw, 112px); max-width: 1400px; margin: 0 auto; padding-top: 40px;"><div style="border-radius: 24px; background: #1B3AA0; color: #FBF9F2; padding: clamp(24px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;">
+        <div style="max-width: 620px;">
+          <div style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15;">Be the first to hear about new events</div>
+          <p style="font-size: 15px; line-height: 1.6; margin: 10px 0 0; color: #DCE3F7;">New cities and dates are added all the time. Join the ZORYA Newsletter and tell us where you live, so we can invite you to events near you.</p>
+        </div>
+        <a href="#zorya-newsletter" style="display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; background: #FFD500; color: #1B3AA0; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap;">Get event invites →</a>
+      </div></section>
+    <section style="padding: 0 clamp(22px, 8vw, 112px); max-width: 1400px; margin: 0 auto; padding-top: 56px; padding-bottom: 64px;"><h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; letter-spacing: -0.02em; margin: 0;">From our meetups in Ljubljana</h2><div class="zr-evgal" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px;"><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4 / 3;"><img src="web/mission-europe-photo-1.webp" alt="A ZORYA AI workshop in Ljubljana" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4 / 3;"><img src="web/si-group.webp" alt="Women at a ZORYA AI meetup in Ljubljana" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4 / 3;"><img src="web/mission-europe-photo-5.webp" alt="A speaker at a ZORYA AI workshop" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4 / 3;"><img src="web/si-listening.webp" alt="Participants listening at a ZORYA AI meetup" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4 / 3;"><img src="web/mission-europe-photo-2.webp" alt="A full table at a ZORYA AI workshop" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4 / 3;"><img src="web/si-pair.webp" alt="Two participants working together" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div></div><div style="margin-top: 22px;"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px;"><span style="font-size: 14px; color: #4A5BB0; margin-right: 4px;">Where we meet:</span><span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(232,85,46,0.6); color: #1B3AA0;">Slovenia</span><span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(232,85,46,0.6); color: #1B3AA0;">Texas, USA</span><span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(232,85,46,0.6); color: #1B3AA0;">Ireland</span><span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(232,85,46,0.6); color: #1B3AA0;">Germany</span><span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(232,85,46,0.6); color: #1B3AA0;">Spain</span></div></div></section>
+  </div>
+  <div data-zr-variant="c">
+    <section style="padding: 0 clamp(22px, 8vw, 112px); max-width: 1400px; margin: 0 auto; padding-top: 56px;"><div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;">Events</div><h1 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(38px, 4.6vw, 62px); line-height: 1.05; letter-spacing: -0.02em; margin: 14px 0 0; max-width: 820px; text-wrap: balance;">Meet the women building with AI</h1><p style="font-size: 17px; line-height: 1.6; color: #1B3AA0; margin: 18px 0 0; max-width: 620px;">Free online masterclasses every month, plus meetups and partner events in a growing list of cities. Come as you are, and leave with new ideas and new people around you.</p></section>
+    <section style="padding: 0 clamp(22px, 8vw, 112px); max-width: 1400px; margin: 0 auto; padding-top: 36px;"><div data-zr-events="1" data-zr-style="featured"></div></section>
+    <section style="padding: 0 clamp(22px, 8vw, 112px); max-width: 1400px; margin: 0 auto; padding-top: 40px;"><h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(28px, 3vw, 40px); margin: 0 0 8px;">Also coming up</h2><div data-zr-events="" data-zr-skip="1" data-zr-style="compact"></div></section>
+    <section style="padding: 0 clamp(22px, 8vw, 112px); max-width: 1400px; margin: 0 auto; padding-top: 40px;"><div style="border-radius: 24px; background: #1B3AA0; color: #FBF9F2; padding: clamp(24px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;">
+        <div style="max-width: 620px;">
+          <div style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15;">Be the first to hear about new events</div>
+          <p style="font-size: 15px; line-height: 1.6; margin: 10px 0 0; color: #DCE3F7;">New cities and dates are added all the time. Join the ZORYA Newsletter and tell us where you live, so we can invite you to events near you.</p>
+        </div>
+        <a href="#zorya-newsletter" style="display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; background: #FFD500; color: #1B3AA0; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap;">Get event invites →</a>
+      </div></section>
+    <section style="padding: 0 clamp(22px, 8vw, 112px); max-width: 1400px; margin: 0 auto; padding-top: 56px; padding-bottom: 64px;">
+      <div class="zr-evsplit" style="display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: center;">
+        <div class="zr-evmosaic" style="display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; min-height: 460px;"><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; grid-row: 1 / span 2; position: relative;"><img src="web/mission-europe-photo-1.webp" alt="A ZORYA AI workshop in Ljubljana" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; "><img src="web/si-group.webp" alt="Women at a ZORYA AI meetup in Ljubljana" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; "><img src="web/mission-europe-photo-5.webp" alt="A speaker at a ZORYA AI workshop" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div></div>
+        <div>
+          <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;">Where we meet</div>
+          <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; margin: 12px 0 0;">Started in Ljubljana, growing across Europe and beyond</h2>
+          <p style="font-size: 16px; line-height: 1.6; color: #1B3AA0; margin: 14px 0 0;">Our community began with evenings like these in Ljubljana. Today we meet in Slovenia, Ireland, Germany, Spain and Texas, and online every month.</p>
+          <div style="margin-top: 20px;"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px;"><span style="font-size: 14px; color: #4A5BB0; margin-right: 4px;"></span><span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(232,85,46,0.6); color: #1B3AA0;">Slovenia</span><span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(232,85,46,0.6); color: #1B3AA0;">Texas, USA</span><span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(232,85,46,0.6); color: #1B3AA0;">Ireland</span><span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(232,85,46,0.6); color: #1B3AA0;">Germany</span><span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(232,85,46,0.6); color: #1B3AA0;">Spain</span></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <footer style="padding: 6px clamp(56px, 8vw, 112px) 38px; max-width: 1400px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap; border-top: 1px solid rgba(27,58,160,0.14); padding-top: 40px;">
     <div>
@@ -847,20 +870,22 @@ class Component extends DCLogic {
 <script>
 (function () {
   function wire() {
-    var g = document.querySelector('[data-zr-evfilter]'), list = document.getElementById('zr-event-list');
-    if (!g || !list || g.__wired) return false;
-    g.__wired = true;
-    g.querySelectorAll('button').forEach(function (b) {
-      b.addEventListener('click', function () {
-        g.querySelectorAll('button').forEach(function (x) { var on = x === b; x.setAttribute('aria-pressed', String(on)); x.style.background = on ? '#1B3AA0' : 'transparent'; x.style.color = on ? '#FBF9F2' : '#1B3AA0'; });
-        list.setAttribute('data-zr-filter', b.getAttribute('data-f'));
-        if (window.ZORYA_EVENTS) window.ZORYA_EVENTS.render(list);
+    var groups = document.querySelectorAll('[data-zr-evfilter]');
+    if (!groups.length) return false;
+    groups.forEach(function (g) {
+      if (g.__wired) return; g.__wired = true;
+      g.querySelectorAll('button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          g.querySelectorAll('button').forEach(function (x) { var on = x === b; x.setAttribute('aria-pressed', String(on)); x.style.background = on ? '#1B3AA0' : 'transparent'; x.style.color = on ? '#FBF9F2' : '#1B3AA0'; });
+          var list = g.parentElement.querySelector('[data-zr-filterable]') || g.closest('section').querySelector('[data-zr-filterable]');
+          if (list && window.ZORYA_EVENTS) { list.setAttribute('data-zr-filter', b.getAttribute('data-f')); window.ZORYA_EVENTS.render(list); }
+        });
       });
     });
     return true;
   }
-  var t = setInterval(function () { if (wire()) clearInterval(t); }, 150);
-  setTimeout(function () { clearInterval(t); }, 8000);
+  var t = setInterval(function () { wire(); }, 300);
+  setTimeout(function () { clearInterval(t); }, 10000);
 })();
 </script>
 </body>
