@@ -59,7 +59,7 @@
     '.zrnl-chip { height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(27,58,160,.22); background: #fff; color: #1B3AA0; font: inherit; font-size: 14px; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }',
     '.zrnl-chip:hover { border-color: #1B3AA0; } .zrnl-chip[aria-pressed=true] { background: #1B3AA0; border-color: #1B3AA0; color: #FBF9F2; } .zrnl-chip.zrnl-all { border-style: dashed; }',
     '.zrnl-actions { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 26px; }',
-    '.zrnl-sec { max-width: 1400px; margin: 0 auto; padding: 0 clamp(22px, 8vw, 112px) 56px; container-type: inline-size; }',
+    '.zrnl-sec { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 clamp(22px, 8vw, 112px) 56px; container-type: inline-size; }',
     '.zrnl-card { position: relative; background: #fff; border-radius: 28px; box-shadow: inset 0 0 0 1px rgba(27,58,160,.12); overflow: hidden; display: grid; grid-template-columns: 60fr 40fr; min-height: 420px; }',
     '.zrnl-photo { background: url(/web/newsletter-women.webp) 40% 32% / cover; -webkit-mask-image: ' + FADE_SIDE + '; mask-image: ' + FADE_SIDE + '; transition: opacity .45s ease; }',
     '.zrnl-body { padding: 44px 44px 40px 24px; display: flex; flex-direction: column; justify-content: center; }',
