@@ -203,14 +203,18 @@ module.exports = async (req, res) => {
       // 1+1: the friend was saved on the checkout page with REFERRED_BY = member email.
       // Mark her as gifted for her first month or year and send her email if a template is set.
       let friendFirst = '';
-      if (isPair(s)) {
+      // Third way to recognise 1+1, for links without the label or totals changed by a promo code:
+      // the checkout page saved this member in Brevo with IC_OFFER = "1+1" just before payment.
+      const pair = isPair(s) || before.IC_OFFER === '1+1';
+      if (pair) {
         const r = await brevo(key, '/contacts?limit=5&filter=' + encodeURIComponent('equals(REFERRED_BY,"' + email + '")'), 'GET');
         if (r.ok) {
           const d = await r.json();
           const friend = (d.contacts || []).sort((a, b) => String(b.modifiedAt || '').localeCompare(String(a.modifiedAt || '')))[0];
           if (friend) {
             friendFirst = ((friend.attributes || {}).FIRSTNAME) || '';
-            const giftPlan = giftPlanFrom(s, attributes.IC_PLAN);
+            const fPlan = (friend.attributes || {}).IC_PLAN; // the gift length the checkout page saved for her
+            const giftPlan = giftPlanFrom(s, (fPlan === 'monthly' || fPlan === 'yearly') ? fPlan : attributes.IC_PLAN);
             const g = giftDates(paidUnix, giftPlan);
             await brevo(key, '/contacts/' + encodeURIComponent(friend.email), 'PUT', {
               attributes: {
@@ -236,7 +240,7 @@ module.exports = async (req, res) => {
 
       // Member welcome: the 1+1 version (with the friend's name) when it exists, otherwise the standard one.
       const pairTpl = Number(process.env.BREVO_WELCOME_FRIEND_TEMPLATE_ID || 0);
-      const tpl = (isPair(s) && pairTpl) ? pairTpl : Number(process.env.BREVO_WELCOME_TEMPLATE_ID || 0);
+      const tpl = (pair && pairTpl) ? pairTpl : Number(process.env.BREVO_WELCOME_TEMPLATE_ID || 0);
       if (tpl) {
         await brevo(key, '/smtp/email', 'POST', {
           templateId: tpl,
