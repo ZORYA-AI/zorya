@@ -7,13 +7,14 @@
 //   BREVO_IC_LIST_ID             optional, Inner Circle list (falls back to BREVO_LIST_ID, then 3)
 //   BREVO_WELCOME_TEMPLATE_ID    optional, Brevo template id of the welcome email (no email is sent until this is set)
 //   BREVO_FRIEND_TEMPLATE_ID     optional, Brevo template id of the email to the friend in a 1+1 booking
+//   BREVO_WELCOME_FRIEND_TEMPLATE_ID optional, welcome email for a member who booked 1+1 (falls back to BREVO_WELCOME_TEMPLATE_ID)
 //   STRIPE_SECRET_KEY            needed to move the next charge to after launch (a restricted key with
 //                                "Subscriptions: write" and "Customers: read" is enough)
 // Stripe events to send: checkout.session.completed, customer.subscription.deleted
 
 const crypto = require('crypto');
 
-const FIELDS = ['IC_STATUS', 'IC_PLAN', 'IC_PAID_AT', 'STRIPE_CUSTOMER', 'IC_GIFT_UNTIL'];
+const FIELDS = ['IC_STATUS', 'IC_PLAN', 'IC_PAID_AT', 'STRIPE_CUSTOMER', 'IC_GIFT_UNTIL', 'IC_GIFT_UNTIL_TEXT', 'IC_GIFTED_BY', 'IC_GIFTED_TO'];
 
 // Launch: 4 Jan 2027, 00:00 Berlin time. Anyone who pays before launch has their first period
 // start at launch, so their next charge moves to one period after launch.
@@ -22,7 +23,49 @@ const NEXT_CHARGE = {
   monthly: Date.UTC(2027, 1, 3, 23, 0, 0), // 4 Feb 2027, 00:00 Berlin
   yearly: Date.UTC(2028, 0, 3, 23, 0, 0)   // 4 Jan 2028, 00:00 Berlin
 };
-const GIFT_UNTIL = { monthly: '2027-02-04', yearly: '2028-01-04' };
+// Gift dates are worked out per friend: the gift starts on launch day (4 Jan 2027) if it was given
+// before launch, otherwise on the day the member paid. It ends one month or one year later.
+// They are saved on the friend in Brevo as real dates, so a Brevo automation can send the
+// reminders (halfway, 1 month before for a gifted year, 1 week before, 1 day before).
+const LAUNCH_DAY = '2027-01-04';
+const DATE_FIELDS = ['IC_GIFT_START', 'IC_GIFT_HALFWAY', 'IC_GIFT_END'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function madridDay(unixSeconds) {
+  // Calendar day in Madrid/Berlin time (YYYY-MM-DD).
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(unixSeconds * 1000));
+}
+function addMonths(day, n) {
+  const [y, m, d] = day.split('-').map(Number);
+  const last = new Date(Date.UTC(y, m - 1 + n + 1, 0)).getUTCDate(); // 31 Jan + 1 month = 28/29 Feb
+  return new Date(Date.UTC(y, m - 1 + n, Math.min(d, last))).toISOString().slice(0, 10);
+}
+function addDays(day, n) {
+  const [y, m, d] = day.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
+}
+function daysBetween(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 86400000); }
+function prettyDay(day) { const [y, m, d] = day.split('-').map(Number); return d + ' ' + MONTHS[m - 1] + ' ' + y; }
+function giftDates(paidUnix, giftPlan) {
+  const paidDay = madridDay(paidUnix);
+  const start = paidDay < LAUNCH_DAY ? LAUNCH_DAY : paidDay;
+  const end = addMonths(start, giftPlan === 'yearly' ? 12 : 1);
+  const halfway = giftPlan === 'yearly' ? addMonths(start, 6) : addDays(start, Math.floor(daysBetween(start, end) / 2));
+  return { start, halfway, end, endText: prettyDay(end) };
+}
+// 1+1 is recognised by the label on the Stripe payment link, or by the total paid.
+// Each total also tells us the length of the gift:
+//   €73.50 = monthly member + gifted month    €735 = yearly member + gifted year
+//   €294   = monthly member + gifted year     €514.50 = yearly member + gifted month
+const PAIR_GIFT_BY_AMOUNT = { 7350: 'monthly', 73500: 'yearly', 29400: 'yearly', 51450: 'monthly' };
+function isPair(session) {
+  return (session.metadata || {}).offer === '1+1' || Boolean(PAIR_GIFT_BY_AMOUNT[session.amount_total || 0]);
+}
+function giftPlanFrom(session, memberPlan) {
+  const g = (session.metadata || {}).gift;
+  if (g === 'monthly' || g === 'month') return 'monthly';
+  if (g === 'yearly' || g === 'year') return 'yearly';
+  return PAIR_GIFT_BY_AMOUNT[session.amount_total || 0] || memberPlan;
+}
 let fieldsReady = false;
 
 function readRaw(req) {
@@ -55,7 +98,10 @@ async function brevo(key, path, method, body) {
 
 async function ensureFields(key) {
   if (fieldsReady) return;
-  await Promise.all(FIELDS.map(n => brevo(key, '/contacts/attributes/normal/' + n, 'POST', { type: 'text' }).catch(() => null)));
+  await Promise.all([
+    ...FIELDS.map(n => brevo(key, '/contacts/attributes/normal/' + n, 'POST', { type: 'text' }).catch(() => null)),
+    ...DATE_FIELDS.map(n => brevo(key, '/contacts/attributes/normal/' + n, 'POST', { type: 'date' }).catch(() => null))
+  ]);
   fieldsReady = true;
 }
 
@@ -88,6 +134,13 @@ async function moveNextChargeAfterLaunch(session, plan) {
     trial_end: String(Math.floor(NEXT_CHARGE[plan] / 1000)),
     proration_behavior: 'none'
   });
+}
+
+async function moveFirstChargeTo(session, whenMs) {
+  if (!(whenMs > Date.now())) return;
+  const sub = typeof session.subscription === 'string' ? session.subscription : (session.subscription && session.subscription.id);
+  if (!sub) return;
+  await stripe('/subscriptions/' + sub, { trial_end: String(Math.floor(whenMs / 1000)), proration_behavior: 'none' });
 }
 
 async function stripeCustomerEmail(customerId) {
@@ -131,42 +184,64 @@ module.exports = async (req, res) => {
       // Keep the name from the checkout page if we already have it; only fill it in for new contacts.
       const existing = await brevo(key, '/contacts/' + encodeURIComponent(email), 'GET');
       if (!existing.ok && first) Object.assign(attributes, { FIRSTNAME: first, LASTNAME: rest.join(' ') });
+      const before = existing.ok ? (((await existing.json().catch(() => ({}))) || {}).attributes || {}) : {};
+      // A gifted friend who adds her card before her gift ends: her first charge waits until the gift ends.
+      const giftEnd = String(before.IC_GIFT_END || '').slice(0, 10);
+      const stillGifted = before.IC_STATUS === 'gifted' && /^\d{4}-\d{2}-\d{2}$/.test(giftEnd) && giftEnd > madridDay(event.created || Date.now() / 1000);
       await brevo(key, '/contacts', 'POST', { email, attributes, listIds: [list], updateEnabled: true });
 
       // Move the next charge to after launch (needs STRIPE_SECRET_KEY).
-      try { await moveNextChargeAfterLaunch(s, attributes.IC_PLAN); } catch (e) {}
+      try {
+        if (stillGifted) await moveFirstChargeTo(s, Date.parse(giftEnd + 'T00:00:00+01:00'));
+        else await moveNextChargeAfterLaunch(s, attributes.IC_PLAN);
+      } catch (e) {}
+
+      // After launch the welcome emails say "you're in" instead of "save the date".
+      const paidUnix = event.created || Math.floor(Date.now() / 1000);
+      const started = paidUnix * 1000 >= LAUNCH ? 'yes' : '';
 
       // 1+1: the friend was saved on the checkout page with REFERRED_BY = member email.
       // Mark her as gifted for her first month or year and send her email if a template is set.
-      if ((s.metadata || {}).offer === '1+1') {
+      let friendFirst = '';
+      if (isPair(s)) {
         const r = await brevo(key, '/contacts?limit=5&filter=' + encodeURIComponent('equals(REFERRED_BY,"' + email + '")'), 'GET');
         if (r.ok) {
           const d = await r.json();
           const friend = (d.contacts || []).sort((a, b) => String(b.modifiedAt || '').localeCompare(String(a.modifiedAt || '')))[0];
           if (friend) {
-            const giftPlan = ((s.metadata || {}).gift === 'yearly' || (s.metadata || {}).gift === 'monthly') ? s.metadata.gift : attributes.IC_PLAN;
+            friendFirst = ((friend.attributes || {}).FIRSTNAME) || '';
+            const giftPlan = giftPlanFrom(s, attributes.IC_PLAN);
+            const g = giftDates(paidUnix, giftPlan);
             await brevo(key, '/contacts/' + encodeURIComponent(friend.email), 'PUT', {
-              attributes: { IC_STATUS: 'gifted', IC_PLAN: giftPlan, IC_GIFT_UNTIL: GIFT_UNTIL[giftPlan] || '' }
+              attributes: {
+                IC_STATUS: 'gifted', IC_PLAN: giftPlan, IC_GIFTED_BY: first || '',
+                IC_GIFT_START: g.start, IC_GIFT_HALFWAY: g.halfway, IC_GIFT_END: g.end,
+                IC_GIFT_UNTIL: g.end, IC_GIFT_UNTIL_TEXT: g.endText
+              }
             });
+            // Note on the member who she gifted, so both records show how they are connected (the friend already has REFERRED_BY).
+            await brevo(key, '/contacts/' + encodeURIComponent(email), 'PUT', { attributes: { IC_GIFTED_TO: friend.email } });
             const ftpl = Number(process.env.BREVO_FRIEND_TEMPLATE_ID || 0);
             if (ftpl) {
               const fa = friend.attributes || {};
               await brevo(key, '/smtp/email', 'POST', {
                 templateId: ftpl,
                 to: [{ email: friend.email, name: fa.FIRSTNAME || undefined }],
-                params: { FIRSTNAME: fa.FIRSTNAME || '', MEMBER_FIRSTNAME: first || '', PLAN: giftPlan, GIFT_UNTIL: GIFT_UNTIL[giftPlan] || '' }
+                params: { FIRSTNAME: fa.FIRSTNAME || '', MEMBER_FIRSTNAME: first || '', PLAN: giftPlan, GIFT_UNTIL: g.end, GIFT_UNTIL_TEXT: g.endText, STARTED: started }
               });
             }
           }
         }
       }
 
-      const tpl = Number(process.env.BREVO_WELCOME_TEMPLATE_ID || 0);
+      // Member welcome: the 1+1 version (with the friend's name) when it exists, otherwise the standard one.
+      const pairTpl = Number(process.env.BREVO_WELCOME_FRIEND_TEMPLATE_ID || 0);
+      const tpl = (isPair(s) && pairTpl) ? pairTpl : Number(process.env.BREVO_WELCOME_TEMPLATE_ID || 0);
       if (tpl) {
         await brevo(key, '/smtp/email', 'POST', {
           templateId: tpl,
           to: [{ email, name: name || undefined }],
-          params: { FIRSTNAME: first || '', PLAN: attributes.IC_PLAN }
+          params: { FIRSTNAME: first || '', PLAN: attributes.IC_PLAN, FRIEND_NAME: friendFirst, STARTED: started }
         });
       }
       return res.status(200).send('ok');
