@@ -14,8 +14,8 @@
       format: 'in-person', city: 'Ljubljana', place: 'Chamber of Commerce of Slovenia, Hall A',
       time: '13:30–17:00 CET', price: 'Registration via KCUI',
       brand: 'ZORYA AI Slovenia', partner: 'KCUI', kind: 'Partner event',
-      image: '/web/si-ljubljana.webp', imagePos: '85% 30%', // city photo, shines through the date stub
-      url: 'https://kcui.si/izobrazevanja/evolucija-ai-povezane', cta: 'Register'
+      image: '/web/si-ljubljana.webp', imagePos: '85% 30%',
+      url: 'https://kcui.si/izobrazevanja/evolucija-ai-povezane', cta: 'Save my seat'
     },
     {
       start: '2026-12-15T18:30:00+01:00', end: '2026-12-15T20:00:00+01:00',
@@ -35,7 +35,7 @@
       time: '18:30 CET', price: '€10 incl. welcome drink and a small gift',
       brand: 'ZORYA AI Slovenia', kind: 'Community meetup',
       image: '/web/si-ljubljana.webp', imagePos: '25% 70%',
-      url: 'https://luma.com/73qp4tm5', cta: 'Get a ticket'
+      url: 'https://luma.com/73qp4tm5', cta: 'Save my seat'
     }
   ];
 
@@ -61,9 +61,7 @@
     '.zrev-stub > * { position: relative; z-index: 1; }',
     '.zrev-stub::before { content: none; }',
     '.is-online .zrev-stub { background-color: #FFD500; color: #1B3AA0; }',
-    
     '.zrev-stub::after { content: none; }',
-    '.is-online .zrev-stub::after { border-color: rgba(27,58,160,.35); }',
     '.zrev-dow, .zrev-mon { font-family: "DM Mono", monospace; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; }',
     '.zrev-day { font-family: "Newsreader", Georgia, serif; font-weight: 300; font-size: 46px; line-height: 1; }',
     '.zrev-tbody { padding: 20px 24px 20px 26px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 24px; align-items: center; }',
@@ -200,8 +198,33 @@
     document.querySelectorAll('[data-zr-events]').forEach(function (el) { if (live(el) && !el.firstElementChild && el.getAttribute('data-zr-done') !== '1') render(el); });
   }
 
+  // Event details for search engines (Google reads this on the events page; the list itself is drawn by this script).
+  function schema() {
+    if (!/\/events(\.html)?\/?$/.test(location.pathname) || document.querySelector('script[data-zr-ld]')) return;
+    var items = upcoming('').map(function (e) {
+      var on = e.format === 'online';
+      var ev = {
+        '@type': 'Event', name: e.title, description: e.blurb, startDate: e.start, endDate: e.end || e.start,
+        eventStatus: 'https://schema.org/EventScheduled',
+        eventAttendanceMode: on ? 'https://schema.org/OnlineEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode',
+        location: on ? { '@type': 'VirtualLocation', url: e.url } : { '@type': 'Place', name: e.place, address: { '@type': 'PostalAddress', addressLocality: e.city, addressCountry: 'SI' } },
+        organizer: { '@type': 'Organization', name: e.partner ? e.partner : 'ZORYA AI', url: e.partner ? e.url : 'https://www.zoryaai.com' },
+        url: e.url
+      };
+      if (e.image) ev.image = location.origin + e.image;
+      var price = /free/i.test(e.price) ? '0' : ((e.price.match(/€\s*(\d+)/) || [])[1]);
+      if (price) ev.offers = { '@type': 'Offer', price: price, priceCurrency: 'EUR', url: e.url, availability: 'https://schema.org/InStock' };
+      return ev;
+    });
+    if (!items.length) return;
+    var ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.setAttribute('data-zr-ld', '1');
+    ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': items });
+    document.head.appendChild(ld);
+  }
+
   function start() {
     var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
+    schema();
     scan();
     new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
   }

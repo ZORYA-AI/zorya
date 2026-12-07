@@ -43,6 +43,10 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.zoryaai.com/events</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
     <loc>https://www.zoryaai.com/contact</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>

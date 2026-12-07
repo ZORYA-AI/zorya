@@ -32,12 +32,13 @@
   var FADE_DOWN = 'linear-gradient(to bottom, #000 72%, transparent 100%)';
 
   var css = [
-    '.zrnl-mini { width: 100%; max-width: 420px; }',
+    '.zrnl-mini { flex: 0 1 380px; width: 100%; max-width: 380px; min-width: 260px; }',
     '.zrnl-mini-label { font-size: 13px; font-weight: 500; margin-bottom: 8px !important; }',
     '.zrnl-mini .zrnl-field { height: 44px; font-size: 15px; padding: 0 18px; }',
     '.zrnl-mini .zrnl-btn { height: 44px; padding: 0 20px; font-size: 14px; background: #1B3AA0; color: #FBF9F2; }',
     '.zrnl-mini .zrnl-btn:hover { background: #14205C; }',
     '.zrnl-mini-done { font-size: 14px; line-height: 1.5; padding: 10px 0; }',
+    '@media (min-width: 721px) and (max-width: 1360px) { footer:has(.zrnl-mini) { flex-wrap: wrap; row-gap: 28px; } footer .zrnl-mini { order: 3; flex: 1 1 100%; max-width: none; } footer .zrnl-mini .zrnl-row { max-width: 440px; } }',
     '@media (max-width: 720px) { .zrnl-mini { max-width: none; } }',
     '.zrnl, .zrnl * { box-sizing: border-box; }',
     '.zrnl { font-family: "DM Sans", system-ui, sans-serif; color: #1B3AA0; }',

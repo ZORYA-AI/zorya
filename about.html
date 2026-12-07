@@ -5,29 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1B3AA0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<title>About Zorya AI: the team behind the AI community for women leaders</title>
-<meta name="description" content="Zorya AI exists to close the AI gender gap, starting with the women already building. Meet the founders and the partners behind the community.">
+<title>About ZORYA AI: the team behind the AI community for women leaders</title>
+<meta name="description" content="ZORYA AI exists to close the AI gender gap, starting with the women already building. Meet the founders and the partners behind the community.">
 <link rel="canonical" href="https://www.zoryaai.com/about">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="alternate" hreflang="en" href="https://www.zoryaai.com/">
 <link rel="alternate" hreflang="sl" href="https://www.zoryaai.com/slovenija">
 <link rel="alternate" hreflang="x-default" href="https://www.zoryaai.com/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Zorya AI">
+<meta property="og:site_name" content="ZORYA AI">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://www.zoryaai.com/about">
-<meta property="og:title" content="About Zorya AI: who runs this">
-<meta property="og:description" content="Zorya AI exists to close the AI gender gap, starting with the women already building. Meet the founders and the partners behind the community.">
+<meta property="og:title" content="About ZORYA AI: who runs this">
+<meta property="og:description" content="ZORYA AI exists to close the AI gender gap, starting with the women already building. Meet the founders and the partners behind the community.">
 <meta property="og:image" content="https://www.zoryaai.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="About Zorya AI: who runs this">
-<meta name="twitter:description" content="Zorya AI exists to close the AI gender gap, starting with the women already building. Meet the founders and the partners behind the community.">
+<meta name="twitter:title" content="About ZORYA AI: who runs this">
+<meta name="twitter:description" content="ZORYA AI exists to close the AI gender gap, starting with the women already building. Meet the founders and the partners behind the community.">
 <meta name="twitter:image" content="https://www.zoryaai.com/og.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Zorya AI","url":"https://www.zoryaai.com","logo":"https://www.zoryaai.com/og.png","description":"A community of women founders, CEOs, investors and leaders building with AI.","sameAs":["https://www.linkedin.com/company/zorya-ai/","https://maps.app.goo.gl/zHaNQvtPXBZHiKdz6"]}</script>
-<script type="application/ld+json" data-ld="founders">{"@context":"https://schema.org","@type":"Organization","name":"Zorya AI","url":"https://www.zoryaai.com","founder":[{"@type":"Person","name":"Maja Završnik"},{"@type":"Person","name":"Sara Kukovec"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Zorya AI","item":"https://www.zoryaai.com/"},{"@type":"ListItem","position":2,"name":"About","item":"https://www.zoryaai.com/about"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ZORYA AI","url":"https://www.zoryaai.com","logo":"https://www.zoryaai.com/og.png","description":"A community of women founders, CEOs, investors and leaders building with AI.","sameAs":["https://www.linkedin.com/company/zorya-ai/","https://maps.app.goo.gl/zHaNQvtPXBZHiKdz6"]}</script>
+<script type="application/ld+json" data-ld="founders">{"@context":"https://schema.org","@type":"Organization","name":"ZORYA AI","url":"https://www.zoryaai.com","founder":[{"@type":"Person","name":"Maja Završnik"},{"@type":"Person","name":"Sara Kukovec"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ZORYA AI","item":"https://www.zoryaai.com/"},{"@type":"ListItem","position":2,"name":"About","item":"https://www.zoryaai.com/about"}]}</script>
 <script data-zr>window.__ZR="about";</script>
 <script src="/zr-safe.js"></script><script src="./support.js"></script>
 </head>
@@ -65,8 +65,23 @@
     [style*="grid-template-columns: 200px 1fr"], [style*="grid-template-columns: 18px 190px 1fr"] { grid-template-columns: 1fr !important; gap: 6px !important; }
     header nav { gap: 18px !important; font-size: 12px !important; flex-wrap: wrap; justify-content: flex-end; }
   }
-  @media (max-width: 820px) {
+  header nav [data-dd] { position: relative; display: flex; align-items: center; }
+  header nav [data-dd-top]::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 0 4px 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform .2s; vertical-align: middle; }
+  header nav [data-dd]:hover [data-dd-top]::after, header nav [data-dd]:focus-within [data-dd-top]::after { transform: translateY(3px) rotate(225deg); }
+  header nav [data-dd-menu] { position: absolute; top: 100%; left: -16px; padding-top: 14px; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .18s, transform .18s, visibility .18s; z-index: 60; }
+  header nav [data-dd]:hover [data-dd-menu], header nav [data-dd]:focus-within [data-dd-menu] { opacity: 1; visibility: visible; transform: none; }
+  header nav [data-dd-panel] { display: grid; min-width: 210px; padding: 8px; background: #fff; border-radius: 18px; box-shadow: inset 0 0 0 1px rgba(27,58,160,.10), 0 18px 40px rgba(20,32,92,.14); }
+  header nav [data-dd-panel] a { display: block; padding: 10px 14px; border-radius: 12px; font-size: 15px; color: #1B3AA0; }
+  header nav [data-dd-panel] a:hover { background: #EDF1FB; color: #E8552E; }
+  @media (min-width: 1241px) and (max-width: 1360px) { header nav[data-nav] { gap: 24px !important; } }
+  @media (max-width: 1240px) {
     [data-burger] { display: flex !important; }
+    header nav[data-nav][data-open="true"] [data-dd] { display: block; text-align: center; border-bottom: 1px solid rgba(27,58,160,0.16); }
+    header nav[data-nav][data-open="true"] [data-dd-top] { display: block; padding: 16px 0 4px; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #E8552E; pointer-events: none; }
+    header nav[data-nav][data-open="true"] [data-dd-top]::after { display: none; }
+    header nav[data-nav][data-open="true"] [data-dd-menu] { position: static; opacity: 1; visibility: visible; transform: none; padding: 0 0 8px; }
+    header nav[data-nav][data-open="true"] [data-dd-panel] { min-width: 0; padding: 0; background: none; box-shadow: none; }
+    header nav[data-nav][data-open="true"] [data-dd-panel] a { padding: 11px 0; font-size: 16px; border-radius: 0; }
     header nav[data-nav] { display: none !important; }
     header nav[data-nav][data-open="true"] { display: flex !important; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0 !important; padding: 8px 4px 20px; background: rgba(252,250,246,0.97); backdrop-filter: blur(26px) saturate(1.6); -webkit-backdrop-filter: blur(26px) saturate(1.6); border-bottom: 1px solid rgba(255,255,255,0.7); box-shadow: 0 18px 40px rgba(20,32,92,0.10); }
     header nav[data-nav][data-open="true"] > a { padding: 15px 0; font-size: 16px; border-bottom: 1px solid rgba(27,58,160,0.16); }
@@ -125,13 +140,11 @@
       <span style="display: block; width: 18px; height: 1.5px; background: #14205C;"></span>
     </button>
     <nav data-nav="1" data-open="{{ navOpen }}" style="display: flex; align-items: center; gap: 36px; font-size: 16px; letter-spacing: 0.01em; white-space: nowrap;">
-      <a onClick="{{ closeMenu }}" href="/about">About</a>
-      <a onClick="{{ closeMenu }}" href="/mission-europe">Mission Europe</a>
+      <div data-dd="1"><a onClick="{{ closeMenu }}" href="/about" data-dd-top="1" aria-haspopup="true">About</a><div data-dd-menu="1"><div data-dd-panel="1"><a onClick="{{ closeMenu }}" href="/about">Our story</a><a onClick="{{ closeMenu }}" href="/mission-europe">Mission Europe</a><a onClick="{{ closeMenu }}" href="/contact">Contact</a></div></div></div>
       <a onClick="{{ closeMenu }}" href="/inner-circle">Inner Circle</a>
       <a onClick="{{ closeMenu }}" href="/accelerator">AI Accelerator</a>
       <a onClick="{{ closeMenu }}" href="/events">Events</a>
-      <a onClick="{{ closeMenu }}" href="/contact">Contact</a>
-      <a onClick="{{ closeMenu }}" href="/inner-circle" style="display: inline-block; white-space: nowrap; padding: 10px 20px; border-radius: 999px; background: #1B3AA0; color: #FBF9F2; font-size: 12px; letter-spacing: 0.02em;" style-hover="background: #14205C;">Join the Circle</a>
+      <a onClick="{{ closeMenu }}" href="/inner-circle-checkout?plan=monthly" style="display: inline-block; white-space: nowrap; padding: 10px 22px; border-radius: 999px; background: #1B3AA0; color: #FBF9F2; font-size: 16px; letter-spacing: 0.01em;" style-hover="background: #14205C;">Become a founding member</a>
     </nav>
   </div></header>
 
@@ -289,6 +302,7 @@
         <a onClick="{{ closeMenu }}" href="/organizations" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Organizations</a>
         <a href="/privacy" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Privacy</a>
         <a href="/terms" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Terms</a>
+        <a href="/contact" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Contact</a>
         <a href="/imprint" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Imprint</a>
       </div>
     </div>
