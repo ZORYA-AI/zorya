@@ -176,7 +176,12 @@
     }
   };
 
+  // Never touch the raw page template (inside <x-dc>): the page runtime reads it and hands it to React.
+  // Writing into it makes React own our nodes and crash later ("removeChild ... not a child"), seen in Safari.
+  function live(el) { return el && !(el.closest && el.closest('x-dc')); }
+
   function render(el) {
+    if (!live(el)) return;
     var n = Number(el.getAttribute('data-zr-events')) || 0;
     var style = el.getAttribute('data-zr-style') || 'ticket';
     var list = upcoming(el.getAttribute('data-zr-filter') || '');
@@ -192,7 +197,7 @@
   }
 
   function scan() {
-    document.querySelectorAll('[data-zr-events]').forEach(function (el) { if (!el.firstElementChild && el.getAttribute('data-zr-done') !== '1') render(el); });
+    document.querySelectorAll('[data-zr-events]').forEach(function (el) { if (live(el) && !el.firstElementChild && el.getAttribute('data-zr-done') !== '1') render(el); });
   }
 
   function start() {

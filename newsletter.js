@@ -108,6 +108,9 @@
     '@media (prefers-reduced-motion: reduce) { .zrnl-float, .zrnl-photo { transition: none; } .zrnl-thanks { animation: none; } }'
   ].join('\n');
 
+  // First match outside the raw page template (<x-dc>). The page runtime turns that template into React;
+  // anything we put inside it would end up owned by React and crash it later (seen in Safari).
+  function q(sel) { var all = document.querySelectorAll(sel); for (var i = 0; i < all.length; i++) { if (!all[i].closest('x-dc')) return all[i]; } return null; }
   function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function hideFloatFor(days) { try { localStorage.setItem(KEY_HIDE, String(Date.now() + days * 864e5)); } catch (e) {} }
@@ -193,7 +196,7 @@
 
   function buildCard() {
     // a page can give the card its own words: <div data-zrnl-slot="blue" data-zrnl-title="…" data-zrnl-lead="…" data-zrnl-benefits="a|b|c" data-zrnl-button="…">
-    var slot = document.querySelector('[data-zrnl-slot]');
+    var slot = q('[data-zrnl-slot]');
     var o = function (k) { return slot && slot.getAttribute('data-zrnl-' + k); };
     var title = o('title') ? '<h2 class="zrnl-title"><span class="zrnl-red">ZORYA Newsletter</span>' + esc(o('title')) + '</h2>' : titleHtml('h2');
     var kicker = o('kicker') ? '<p class="zrnl-kicker"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>' + esc(o('kicker')) + '</p>' : '';
@@ -230,8 +233,8 @@
   }
 
   function placeCard() {
-    var footer = document.querySelector('footer');
-    var slot0 = document.querySelector('[data-zrnl-slot]');
+    var footer = q('footer');
+    var slot0 = q('[data-zrnl-slot]');
     if (card && slot0 && !card._slotBuilt && !card.querySelector('.zrnl-thanks')) { card.remove(); card = null; } // the page drew its own spot later: rebuild with its words
     if (!card) {
       card = buildCard(); card._slotBuilt = !!slot0;
@@ -241,7 +244,7 @@
         floatEl.classList.toggle('zrnl-show', !cardVisible); // never show both at once
       }).observe(card);
     }
-    var slot = document.querySelector('[data-zrnl-slot]');
+    var slot = q('[data-zrnl-slot]');
     if (slot) { // a page can host the card in its own place, e.g. the events page (blue, no photo)
       if (card.parentNode !== slot) {
         card.classList.add('zrnl-slotted');
@@ -275,8 +278,8 @@
     setTimeout(function () {
       placeCard();
       new MutationObserver(function () {
-        var f = document.querySelector('footer');
-        var sl = document.querySelector('[data-zrnl-slot]');
+        var f = q('footer');
+        var sl = q('[data-zrnl-slot]');
         if (sl ? (card.parentNode !== sl || !card._slotBuilt) : (f && card.nextElementSibling !== f)) placeCard();
       }).observe(document.body, { childList: true, subtree: true });
     }, 300);
