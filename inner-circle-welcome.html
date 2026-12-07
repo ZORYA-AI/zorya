@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1B3AA0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Welcome to the Inner Circle · Zorya AI</title>
+<meta name="description" content="You're in. Welcome to the ZORYA AI Inner Circle.">
+<link rel="canonical" href="https://www.zoryaai.com/inner-circle-welcome">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body { margin: 0; background: #FBF9F2; color: #1B3AA0; font-family: 'DM Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: #1B3AA0; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #E8552E; outline-offset: 3px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px); }
+  header { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(20px, 5vw, 48px); border-bottom: 1px solid rgba(20,32,92,0.10); }
+  header img { height: 56px; width: auto; display: block; }
+  .eyebrow { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E; }
+  .serif { font-family: 'Newsreader', serif; font-weight: 400; letter-spacing: -0.02em; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; padding: clamp(40px, 7vh, 80px) 0 clamp(36px, 6vh, 64px); }
+  .tick { width: 52px; height: 52px; border-radius: 50%; background: #FFD500; display: flex; align-items: center; justify-content: center; margin-bottom: 22px; }
+  h1 { font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(40px, 5.6vw, 64px); line-height: 1.04; letter-spacing: -0.025em; margin: 14px 0 0; }
+  h1 em { font-style: italic; color: #E8552E; }
+  .lead { font-size: 18px; line-height: 1.62; margin: 22px 0 0; max-width: 520px; text-wrap: pretty; }
+  .hero-img { width: 100%; height: auto; display: block; border-radius: 24px; aspect-ratio: 16 / 11; object-fit: cover; }
+  .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+  .step { background: #fff; border-radius: 20px; padding: 28px; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.10); }
+  .num { width: 36px; height: 36px; border-radius: 50%; background: #1B3AA0; color: #FBF9F2; font-family: 'DM Mono', monospace; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  .step h3 { font-family: 'Newsreader', serif; font-weight: 400; font-size: 26px; line-height: 1.2; letter-spacing: -0.015em; margin: 18px 0 0; }
+  .step p { font-size: 16px; line-height: 1.6; margin: 10px 0 0; text-wrap: pretty; }
+  section { padding: clamp(28px, 5vh, 48px) 0; }
+  h2 { font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(30px, 3.6vw, 40px); letter-spacing: -0.02em; margin: 10px 0 0; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+  .card { background: #EDF1FB; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; }
+  .card h3 { font-family: 'Newsreader', serif; font-weight: 400; font-size: 23px; line-height: 1.2; margin: 14px 0 0; }
+  .card p { font-size: 15px; line-height: 1.6; margin: 8px 0 0; }
+  .card .go { margin-top: auto; padding-top: 18px; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; }
+  .btn-blue { background: #1B3AA0; color: #FBF9F2; } .btn-blue:hover { background: #14205C; color: #FBF9F2; }
+  .btn-line { box-shadow: inset 0 0 0 1.5px #1B3AA0; color: #1B3AA0; } .btn-line:hover { background: #fff; color: #1B3AA0; }
+  .icon { width: 44px; height: 44px; border-radius: 12px; background: #fff; display: flex; align-items: center; justify-content: center; }
+  .note { background: #1B3AA0; color: #FBF9F2; border-radius: 20px; padding: clamp(24px, 4vw, 36px); display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .note p { margin: 0; font-size: 17px; line-height: 1.6; max-width: 620px; }
+  .note a { color: #FFD500; }
+  footer { border-top: 1px solid rgba(20,32,92,0.10); margin-top: clamp(32px, 6vh, 56px); padding: 28px 0 40px; font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .friend-only { display: none; }
+  body.is-friend .friend-only { display: inline; }
+  body.is-friend .solo-only { display: none; }
+  .after-launch { display: none; }
+  body.launched .after-launch { display: block; }
+  body.launched .before-launch { display: none; }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-img { aspect-ratio: 16 / 10; }
+    .cards { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) { .steps { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<script>
+  // ?friend=1 (set on the 1+1 payment links) shows the "you and your friend" version.
+  // From launch day (4 January 2027, Madrid time) step 2 says the login is on its way.
+  (function () {
+    var b = document.body;
+    try { if (/[?&]friend=1\b/.test(location.search)) b.classList.add('is-friend'); } catch (e) {}
+    if (Date.now() >= Date.parse('2027-01-04T00:00:00+01:00')) b.classList.add('launched');
+  })();
+</script>
+
+<header>
+  <a href="/" aria-label="Zorya AI home"><img src="/web/logo.webp" alt="Zorya AI"></a>
+  <a href="mailto:team@zoryaai.com" style="font-size: 14px;">team@zoryaai.com</a>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="tick" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14205C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <div class="eyebrow">Payment confirmed</div>
+      <h1><span class="solo-only">You're in. Welcome to the <em>Inner Circle</em>.</span><span class="friend-only">You're in, and so is <em>your friend</em>.</span></h1>
+      <p class="lead">You're now a founding member of ZORYA AI, a sisterhood of women learning to build with AI, one small step every week.<span class="friend-only"> And thank you for bringing a friend along: her place is your gift.</span> We're so happy you're here.</p>
+    </div>
+    <img class="hero-img" src="/web/email-community.jpg" width="1200" height="675" alt="A big, smiling group of women from the ZORYA AI community at one of our events">
+  </div>
+
+  <section style="padding-top: 0;">
+    <div class="eyebrow">What happens next</div>
+    <div class="steps">
+      <div class="step">
+        <div class="num" aria-hidden="true">1</div>
+        <h3>Check your inbox</h3>
+        <p>Your welcome email from Maja and Sara is on its way, with your receipt.<span class="friend-only"> Your friend gets her own welcome email from us too.</span> Can't find it? Have a look in your spam or promotions folder.</p>
+      </div>
+      <div class="step">
+        <div class="num" aria-hidden="true">2</div>
+        <div class="before-launch">
+          <h3>Doors open Monday 4 January, 11 am CET</h3>
+          <p>That's when your login details arrive, so you can step right in<span class="friend-only"> and start together</span>.</p>
+        </div>
+        <div class="after-launch">
+          <h3>Your login details are on their way</h3>
+          <p>Look out for a separate email with everything you need to step right in<span class="friend-only"> and start together</span>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">While you wait</div>
+    <h2>Get a head start</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B3AA0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6"/></svg></div>
+        <h3>Your free e-book</h3>
+        <p>Build an AI-native company: a blueprint for building an agent-powered organisation.</p>
+        <div class="go"><a class="btn btn-blue" href="https://drive.google.com/file/d/1op5_PG8hJJ7Tve-4jKsx59q_vukKy2oy/view?usp=sharing" target="_blank" rel="noopener">Download the e-book</a></div>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B3AA0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg></div>
+        <h3>Our WhatsApp community</h3>
+        <p>Meet the women in the community, ask questions and hear about events first.</p>
+        <div class="go"><a class="btn btn-line" href="https://chat.whatsapp.com/F0nPKKhGYNyFMrWsr1NlHG?mode=gi_t" target="_blank" rel="noopener">Join on WhatsApp</a></div>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#1B3AA0" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.53-1 1.84-2.05 3.78-2.05 4.04 0 4.79 2.66 4.79 6.12V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"/></svg></div>
+        <h3>Follow us on LinkedIn</h3>
+        <p>Stories, tips and news from ZORYA AI and the women building with us.</p>
+        <div class="go"><a class="btn btn-line" href="https://www.linkedin.com/company/zorya-ai/" target="_blank" rel="noopener">Follow ZORYA AI</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="note">
+      <p><strong>Your founding member price is yours for as long as you stay a member.</strong> Questions about anything at all? Write to us at <a href="mailto:team@zoryaai.com">team@zoryaai.com</a>, we read every message.</p>
+      <a class="btn" style="background: #FFD500; color: #14205C;" href="/inner-circle">Explore the Inner Circle</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© ZORYA AI</span>
+    <span><a href="https://www.linkedin.com/company/zorya-ai/">LinkedIn</a> &nbsp;|&nbsp; <a href="/privacy">Privacy policy</a> &nbsp;|&nbsp; <a href="/terms">Terms</a> &nbsp;|&nbsp; <a href="/imprint">Imprint</a></span>
+  </div>
+</footer>
+</body>
+</html>
