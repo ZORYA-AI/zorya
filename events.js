@@ -24,7 +24,7 @@
       format: 'online', city: 'Online', place: 'Google Meet',
       time: '18:30 CET · 90 min', price: 'Free',
       brand: 'ZORYA AI', kind: 'Free masterclass',
-      image: 'https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=800,height=420/event-social/5y/97f09905-de9a-4f51-807c-cd67e452183e.png', imagePos: 'center', more: '/free-masterclass',
+      image: '/web/mc-second-brain.webp', imagePos: '50% 30%', more: '/free-masterclass',
       url: 'https://luma.com/6fe948r5', cta: 'Save my seat'
     },
     {
