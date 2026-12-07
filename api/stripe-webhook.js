@@ -57,14 +57,16 @@ function giftDates(paidUnix, giftPlan) {
 //   €73.50 = monthly member + gifted month    €735 = yearly member + gifted year
 //   €294   = monthly member + gifted year     €514.50 = yearly member + gifted month
 const PAIR_GIFT_BY_AMOUNT = { 7350: 'monthly', 73500: 'yearly', 29400: 'yearly', 51450: 'monthly' };
-function isPair(session) {
-  return (session.metadata || {}).offer === '1+1' || Boolean(PAIR_GIFT_BY_AMOUNT[session.amount_total || 0]);
+// It is also recognised when the checkout page saved the member in Brevo with IC_OFFER = "1+1".
+function isPair(session, before) {
+  return (session.metadata || {}).offer === '1+1' || Boolean(PAIR_GIFT_BY_AMOUNT[session.amount_total || 0]) || (before || {}).IC_OFFER === '1+1';
 }
-function giftPlanFrom(session, memberPlan) {
+// Gift length: from the payment link, else from the amount paid, else the plan the checkout page saved for the friend, else the member's plan.
+function giftPlanFrom(session, memberPlan, friendPlan) {
   const g = (session.metadata || {}).gift;
   if (g === 'monthly' || g === 'month') return 'monthly';
   if (g === 'yearly' || g === 'year') return 'yearly';
-  return PAIR_GIFT_BY_AMOUNT[session.amount_total || 0] || memberPlan;
+  return PAIR_GIFT_BY_AMOUNT[session.amount_total || 0] || ((friendPlan === 'monthly' || friendPlan === 'yearly') ? friendPlan : memberPlan);
 }
 let fieldsReady = false;
 
@@ -203,14 +205,14 @@ module.exports = async (req, res) => {
       // 1+1: the friend was saved on the checkout page with REFERRED_BY = member email.
       // Mark her as gifted for her first month or year and send her email if a template is set.
       let friendFirst = '';
-      if (isPair(s)) {
+      if (isPair(s, before)) {
         const r = await brevo(key, '/contacts?limit=5&filter=' + encodeURIComponent('equals(REFERRED_BY,"' + email + '")'), 'GET');
         if (r.ok) {
           const d = await r.json();
           const friend = (d.contacts || []).sort((a, b) => String(b.modifiedAt || '').localeCompare(String(a.modifiedAt || '')))[0];
           if (friend) {
             friendFirst = ((friend.attributes || {}).FIRSTNAME) || '';
-            const giftPlan = giftPlanFrom(s, attributes.IC_PLAN);
+            const giftPlan = giftPlanFrom(s, attributes.IC_PLAN, (friend.attributes || {}).IC_PLAN);
             const g = giftDates(paidUnix, giftPlan);
             await brevo(key, '/contacts/' + encodeURIComponent(friend.email), 'PUT', {
               attributes: {
@@ -236,7 +238,7 @@ module.exports = async (req, res) => {
 
       // Member welcome: the 1+1 version (with the friend's name) when it exists, otherwise the standard one.
       const pairTpl = Number(process.env.BREVO_WELCOME_FRIEND_TEMPLATE_ID || 0);
-      const tpl = (isPair(s) && pairTpl) ? pairTpl : Number(process.env.BREVO_WELCOME_TEMPLATE_ID || 0);
+      const tpl = (isPair(s, before) && pairTpl) ? pairTpl : Number(process.env.BREVO_WELCOME_TEMPLATE_ID || 0);
       if (tpl) {
         await brevo(key, '/smtp/email', 'POST', {
           templateId: tpl,
