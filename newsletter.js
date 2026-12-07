@@ -24,6 +24,7 @@
   })();
 
   var FADE_SIDE = 'linear-gradient(to right, #000 66%, rgba(0,0,0,0.6) 84%, transparent 100%)';
+  var FADE_IN = 'linear-gradient(to left, #000 90%, transparent 100%)';
   var FADE_DOWN = 'linear-gradient(to bottom, #000 72%, transparent 100%)';
 
   var css = [
@@ -60,9 +61,10 @@
     '.zrnl-chip:hover { border-color: #1B3AA0; } .zrnl-chip[aria-pressed=true] { background: #1B3AA0; border-color: #1B3AA0; color: #FBF9F2; } .zrnl-chip.zrnl-all { border-style: dashed; }',
     '.zrnl-actions { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 26px; }',
     '.zrnl-sec { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 clamp(22px, 8vw, 112px) 56px; container-type: inline-size; }',
-    '.zrnl-card { position: relative; background: #fff; border-radius: 28px; box-shadow: inset 0 0 0 1px rgba(27,58,160,.12); overflow: hidden; display: grid; grid-template-columns: 60fr 40fr; min-height: 420px; }',
-    '.zrnl-photo { background: url(/web/newsletter-women.webp) 40% 32% / cover; -webkit-mask-image: ' + FADE_SIDE + '; mask-image: ' + FADE_SIDE + '; transition: opacity .45s ease; }',
-    '.zrnl-body { padding: 44px 44px 40px 24px; display: flex; flex-direction: column; justify-content: center; }',
+    '.zrnl-card { position: relative; background: #fff; border-radius: 28px; box-shadow: inset 0 0 0 1px rgba(27,58,160,.12); overflow: hidden; display: grid; grid-template-columns: 54fr 46fr; min-height: 380px; }',
+    '.zrnl-photo { order: 2; background: url(/web/newsletter-women.webp) 46% 30% / cover; -webkit-mask-image: ' + FADE_IN + '; mask-image: ' + FADE_IN + '; transition: opacity .45s ease; }', // text first, photo on the right fading in
+    '.zrnl-body { padding: clamp(32px, 4.4vw, 56px) 24px clamp(32px, 4vw, 48px) clamp(32px, 4.4vw, 56px); display: flex; flex-direction: column; justify-content: center; }',
+    '.zrnl-card:not(.zrnl-blue) .zrnl-title { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.08; }',
     '.zrnl-card.zrnl-done { grid-template-columns: 1fr; min-height: 0; }',
     '.zrnl-slotted { padding: 0 !important; max-width: none !important; }',
     '.zrnl-card.zrnl-blue { background: #1B3AA0; color: #FBF9F2; box-shadow: none; grid-template-columns: 1fr; min-height: 0; text-align: center; }',
@@ -81,6 +83,8 @@
     '.zrnl-card .zrnl-thanks { max-width: 620px; margin: 0 auto; padding: 56px 32px 48px; }',
     '@container (max-width: 760px) {',
     '  .zrnl-card { grid-template-columns: 1fr; min-height: 0; }',
+    '  .zrnl-photo { order: 0; }',
+    '  .zrnl-card:not(.zrnl-blue) .zrnl-title { font-size: clamp(26px, 7vw, 32px); }',
     '  .zrnl-photo { aspect-ratio: 16 / 10; background-image: url(/web/newsletter-women-700.webp); background-position: 50% 30%;',
     '    -webkit-mask-image: ' + FADE_SIDE + ', ' + FADE_DOWN + '; -webkit-mask-composite: source-in; mask-image: ' + FADE_SIDE + ', ' + FADE_DOWN + '; mask-composite: intersect; }',
     '  .zrnl-body { padding: 4px 22px 28px; }',
