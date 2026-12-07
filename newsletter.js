@@ -67,6 +67,7 @@
     '.zrnl-slotted { padding: 0 !important; max-width: none !important; }',
     '.zrnl-card.zrnl-blue { background: #1B3AA0; color: #FBF9F2; box-shadow: none; grid-template-columns: 1fr; min-height: 0; text-align: center; }',
     '.zrnl-blue .zrnl-photo { display: none; }',
+    '.zrnl-lead2 { font-size: 17px; line-height: 1.6; margin-top: 14px !important; max-width: 600px; } .zrnl-blue .zrnl-lead2 { color: #DCE3F7; }',
     '.zrnl-blue .zrnl-body { padding: clamp(40px, 6vw, 64px) clamp(22px, 6vw, 72px); align-items: center; max-width: 820px; margin: 0 auto; width: 100%; }',
     '.zrnl-blue .zrnl-title { color: #FBF9F2; font-size: clamp(30px, 3.4vw, 44px); }',
     '.zrnl-blue .zrnl-title .zrnl-red { color: #FFD500; font-family: "DM Mono", monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 14px; }',
@@ -186,10 +187,18 @@
   var card = null, floatEl = null, cardVisible = false;
 
   function buildCard() {
+    // a page can give the card its own words: <div data-zrnl-slot="blue" data-zrnl-title="…" data-zrnl-lead="…" data-zrnl-benefits="a|b|c" data-zrnl-button="…">
+    var slot = document.querySelector('[data-zrnl-slot]');
+    var o = function (k) { return slot && slot.getAttribute('data-zrnl-' + k); };
+    var title = o('title') ? '<h2 class="zrnl-title"><span class="zrnl-red">ZORYA Newsletter</span>' + esc(o('title')) + '</h2>' : titleHtml('h2');
+    var lead = o('lead') ? '<p class="zrnl-lead2">' + esc(o('lead')) + '</p>' : '';
+    var ben = o('benefits') ? o('benefits').split('|') : BENEFITS;
+    var form = o('button') ? formHtml.replace('>Subscribe</button>', '>' + esc(o('button')) + '</button>') : formHtml;
     var node = el('<section class="zrnl zrnl-sec" id="zorya-newsletter" data-zrnl="card" aria-label="ZORYA Newsletter" style="scroll-margin-top: 90px;"><div class="zrnl-card">' +
       '<div class="zrnl-photo" role="img" aria-label="Three women laughing together at a table with a laptop"></div>' +
-      '<div class="zrnl-body">' + titleHtml('h2') + '<ul class="zrnl-ben">' + BENEFITS.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' + formHtml + '</div>' +
+      '<div class="zrnl-body">' + title + lead + '<ul class="zrnl-ben">' + ben.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' + form + '</div>' +
       '</div></section>');
+    if (!slot && document.body.getAttribute('data-zrnl-style') === 'blue') node.querySelector('.zrnl-card').classList.add('zrnl-blue');
     var box = node.querySelector('.zrnl-card');
     wire(node, 'website-footer-card', function (email) {
       box.classList.add('zrnl-done'); box.classList.remove('zrnl-blue');
@@ -216,8 +225,10 @@
 
   function placeCard() {
     var footer = document.querySelector('footer');
+    var slot0 = document.querySelector('[data-zrnl-slot]');
+    if (card && slot0 && !card._slotBuilt && !card.querySelector('.zrnl-thanks')) { card.remove(); card = null; } // the page drew its own spot later: rebuild with its words
     if (!card) {
-      card = buildCard();
+      card = buildCard(); card._slotBuilt = !!slot0;
       if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
         cardVisible = es[0].isIntersecting;
         if (!floatEl || floatEl.querySelector('.zrnl-thanks') || !floatEl.isConnected) return;
@@ -259,7 +270,8 @@
       placeCard();
       new MutationObserver(function () {
         var f = document.querySelector('footer');
-        if (document.querySelector('[data-zrnl-slot]') ? card.parentNode !== document.querySelector('[data-zrnl-slot]') : (f && card.nextElementSibling !== f)) placeCard();
+        var sl = document.querySelector('[data-zrnl-slot]');
+        if (sl ? (card.parentNode !== sl || !card._slotBuilt) : (f && card.nextElementSibling !== f)) placeCard();
       }).observe(document.body, { childList: true, subtree: true });
     }, 300);
     document.addEventListener('scroll', maybeFloat, { passive: true, capture: true });
