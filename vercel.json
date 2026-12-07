@@ -2,6 +2,20 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/event", "destination": "/free-masterclass", "permanent": true }
+    {
+      "source": "/event",
+      "destination": "/free-masterclass",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/events/online",
+      "destination": "/events"
+    },
+    {
+      "source": "/events/in-person",
+      "destination": "/events"
+    }
   ]
 }

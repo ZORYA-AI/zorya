@@ -180,6 +180,7 @@
       <a onClick="{{ closeMenu }}" href="/mission-europe">Mission Europe</a>
       <a onClick="{{ closeMenu }}" href="/inner-circle">Inner Circle</a>
       <a onClick="{{ closeMenu }}" href="/accelerator">AI Accelerator</a>
+      <a onClick="{{ closeMenu }}" href="/events">Events</a>
       <a onClick="{{ closeMenu }}" href="/contact">Contact</a>
       <a onClick="{{ closeMenu }}" href="/inner-circle" style="display: inline-block; white-space: nowrap; padding: 10px 20px; border-radius: 999px; background: #1B3AA0; color: #FBF9F2; font-size: 12px; letter-spacing: 0.02em;" style-hover="background: #14205C;">Join the Circle</a>
     </nav>
@@ -330,11 +331,26 @@
   </section>
 
   <section id="events" style="padding: 61px clamp(56px, 8vw, 112px) 72px; max-width: 1400px; margin: 0 auto;">
-    <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;">Events</div>
-    <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(33px, 3.4vw, 49px); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 0; max-width: 760px; text-wrap: balance;">Online every month, in person in a growing list of cities</h2>
-    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px;"><div style="border-radius: 24px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4/3;"><img src="web/meetup-1.webp" alt="Zorya AI in-person event" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div style="border-radius: 24px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4/3;"><img src="web/meetup-2.webp" alt="Zorya AI in-person event" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div style="border-radius: 24px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4/3;"><img src="web/meetup-3.webp" alt="Zorya AI in-person event" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div></div>
-    <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px;"><span style="display: inline-flex; align-items: center; padding: 10px 20px; border-radius: 999px; font-size: 15px; border: 1px solid #E8552E; color: #1B3AA0;">Slovenia</span><span style="display: inline-flex; align-items: center; padding: 10px 20px; border-radius: 999px; font-size: 15px; border: 1px solid #E8552E; color: #1B3AA0;">Texas, USA</span><span style="display: inline-flex; align-items: center; padding: 10px 20px; border-radius: 999px; font-size: 15px; border: 1px solid #E8552E; color: #1B3AA0;">Ireland</span><span style="display: inline-flex; align-items: center; padding: 10px 20px; border-radius: 999px; font-size: 15px; border: 1px solid #E8552E; color: #1B3AA0;">Germany</span><span style="display: inline-flex; align-items: center; padding: 10px 20px; border-radius: 999px; font-size: 15px; border: 1px solid #E8552E; color: #1B3AA0;">Spain</span></div>
-    <p style="margin: 36px 0 0;"><a href="/free-masterclass" style="display: inline-flex; align-items: center; height: 52px; padding: 0 28px; border-radius: 999px; background: #1B3AA0; color: #FBF9F2; font-size: 15px; font-weight: 500; text-decoration: none;" style-hover="background: #14205C;">See the next event →</a></p>
+    <style>
+  @media (max-width: 700px) { .zr-evgal { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .zr-evband { min-height: 340px !important; } .zr-mc { grid-template-columns: 1fr !important; } }
+</style>
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px;">
+      <div style="max-width: 680px;">
+        <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;">Events</div>
+        <h2 style="font-family: 'Newsreader', serif; font-weight: 300; letter-spacing: -0.02em; font-size: clamp(33px, 3.4vw, 49px); line-height: 1.08; margin: 14px 0 0; text-wrap: balance;">Meet us online and in person</h2>
+        <p style="font-size: 16px; line-height: 1.6; color: #1B3AA0; margin: 14px 0 0;">Free online masterclasses every month, and meetups with women building with AI in a growing list of cities.</p>
+      </div>
+      <a href="/events" style="display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(27,58,160,0.3); color: #1B3AA0; font-size: 15px; text-decoration: none; white-space: nowrap;">All events →</a>
+    </div>
+    <div data-zr-events="3" data-zr-style="ticket" style="margin-top: 32px;"></div>
+    <div style="margin-top: 28px;"><div class="zr-evband" style="position: relative; border-radius: 28px; overflow: hidden; min-height: 320px; display: flex; align-items: flex-end; background: #1B3AA0 url(web/si-jasna.webp) center 55% / cover;">
+        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,32,92,0.88), rgba(20,32,92,0.25) 60%, rgba(20,32,92,0.05));"></div>
+        <div style="position: relative; padding: clamp(22px, 3.4vw, 40px); display: grid; gap: 16px; max-width: 760px;">
+          <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E; color: #FFD500;">Where we meet</div>
+          <div style="font-family: 'Newsreader', serif; font-weight: 300; letter-spacing: -0.02em; font-size: clamp(26px, 3vw, 40px); line-height: 1.1; color: #FBF9F2;">Started in Slovenia, growing across Europe and beyond</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;"><span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(251,249,242,0.55); color: #FBF9F2; background: rgba(20,32,92,0.25);">Slovenia</span><span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(251,249,242,0.55); color: #FBF9F2; background: rgba(20,32,92,0.25);">Germany</span><span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(251,249,242,0.55); color: #FBF9F2; background: rgba(20,32,92,0.25);">Spain</span><span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(251,249,242,0.55); color: #FBF9F2; background: rgba(20,32,92,0.25);">Ireland</span><span style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-size: 14px; border: 1px solid rgba(251,249,242,0.55); color: #FBF9F2; background: rgba(20,32,92,0.25);">Texas, USA</span></div>
+        </div>
+      </div></div>
   </section>
 
   <section id="faq" style="padding: 11px clamp(56px, 8vw, 112px) 74px; max-width: 900px; margin: 0 auto;">
@@ -1063,5 +1079,6 @@ class Component extends DCLogic {
 }
 </script>
 <script src="/newsletter.js" defer></script>
+<script src="/events.js" defer></script>
 </body>
 </html>

@@ -83,7 +83,10 @@
     '.zrnl-float .zrnl-row { flex-direction: column; } .zrnl-float .zrnl-btn { width: 100%; height: 46px; } .zrnl-float .zrnl-field { height: 46px; }',
     '.zrnl-float .zrnl-thanks { padding: 6px 0 0; } .zrnl-float .zrnl-big { font-size: 28px; } .zrnl-float .zrnl-divider { margin: 20px 0 18px; }',
     '.zrnl-float .zrnl-actions { flex-direction: column-reverse; gap: 4px; } .zrnl-float .zrnl-actions .zrnl-btn { width: 100%; }',
-    '@media (max-width: 600px) { .zrnl-float { left: 12px; right: 12px; bottom: 12px; width: auto; padding: 18px; max-height: calc(100vh - 24px); } }',
+    '@media (max-width: 600px) { .zrnl-float { left: 12px; right: 12px; bottom: 12px; width: auto; padding: 14px 16px 12px; max-height: calc(100vh - 24px); border-radius: 18px; }',
+    '  .zrnl-float .zrnl-fbody .zrnl-title { font-size: 18px; } .zrnl-float .zrnl-fbody .zrnl-title .zrnl-red { display: inline; } .zrnl-float .zrnl-fbody .zrnl-title .zrnl-red::after { content: " · "; }',
+    '  .zrnl-float .zrnl-fbody > p { display: none; } .zrnl-float .zrnl-fbody .zrnl-row { flex-direction: row; margin-top: 10px; } .zrnl-float .zrnl-fbody .zrnl-btn { width: auto; padding: 0 18px; }',
+    '  .zrnl-float .zrnl-fbody .zrnl-fine { display: none; } .zrnl-x { top: 4px; right: 4px; } }',
     '@media (prefers-reduced-motion: reduce) { .zrnl-float, .zrnl-photo { transition: none; } .zrnl-thanks { animation: none; } }'
   ].join('\n');
 
@@ -171,7 +174,7 @@
   var card = null, floatEl = null, cardVisible = false;
 
   function buildCard() {
-    var node = el('<section class="zrnl zrnl-sec" data-zrnl="card" aria-label="ZORYA Newsletter"><div class="zrnl-card">' +
+    var node = el('<section class="zrnl zrnl-sec" id="zorya-newsletter" data-zrnl="card" aria-label="ZORYA Newsletter" style="scroll-margin-top: 90px;"><div class="zrnl-card">' +
       '<div class="zrnl-photo" role="img" aria-label="Three women laughing together at a table with a laptop"></div>' +
       '<div class="zrnl-body">' + titleHtml('h2') + '<ul class="zrnl-ben">' + BENEFITS.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' + formHtml + '</div>' +
       '</div></section>');
