@@ -1,5 +1,5 @@
 /* ZORYA Newsletter
-   1) A sign-up card above the footer on every content page.
+   1) A sign-up card above the footer on every content page (or inside [data-zrnl-slot] if a page has one; data-zrnl-slot="blue" = blue, centred, no photo).
    2) A small floating card that appears once after scrolling down a bit.
    After subscribing, the card turns calm and white: "You're in!" plus optional questions
    (country, interests). Sign-ups go to /api/subscribe (double opt-in via Brevo, list "Newsletter – Website"). */
@@ -64,6 +64,17 @@
     '.zrnl-photo { background: url(/web/newsletter-women.webp) 4% 45% / cover; -webkit-mask-image: ' + FADE_SIDE + '; mask-image: ' + FADE_SIDE + '; transition: opacity .45s ease; }',
     '.zrnl-body { padding: 44px 44px 40px 24px; display: flex; flex-direction: column; justify-content: center; }',
     '.zrnl-card.zrnl-done { grid-template-columns: 1fr; min-height: 0; }',
+    '.zrnl-slotted { padding: 0 !important; max-width: none !important; }',
+    '.zrnl-card.zrnl-blue { background: #1B3AA0; color: #FBF9F2; box-shadow: none; grid-template-columns: 1fr; min-height: 0; text-align: center; }',
+    '.zrnl-blue .zrnl-photo { display: none; }',
+    '.zrnl-blue .zrnl-body { padding: clamp(40px, 6vw, 64px) clamp(22px, 6vw, 72px); align-items: center; max-width: 820px; margin: 0 auto; width: 100%; }',
+    '.zrnl-blue .zrnl-title { color: #FBF9F2; font-size: clamp(30px, 3.4vw, 44px); }',
+    '.zrnl-blue .zrnl-title .zrnl-red { color: #FFD500; font-family: "DM Mono", monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 14px; }',
+    '.zrnl-blue .zrnl-ben { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; color: #DCE3F7; margin: 20px 0 28px; }',
+    '.zrnl-blue .zrnl-ben li { margin-top: 0; } .zrnl-blue .zrnl-ben li::before { color: #FFD500; }',
+    '.zrnl-blue .zrnl-row { width: 100%; max-width: 540px; } .zrnl-blue .zrnl-field { border-color: transparent; }',
+    '.zrnl-blue .zrnl-fine { color: #DCE3F7; } .zrnl-blue .zrnl-fine a { color: #FBF9F2; } .zrnl-blue .zrnl-err { color: #FFC2AE; }',
+    '.zrnl-blue .zrnl-field:focus, .zrnl-blue button:focus-visible { outline-color: #FFD500; }',
     '.zrnl-card.zrnl-done .zrnl-photo { position: absolute; inset: 0; opacity: 0; pointer-events: none; }',
     '.zrnl-card .zrnl-thanks { max-width: 620px; margin: 0 auto; padding: 56px 32px 48px; }',
     '@container (max-width: 760px) {',
@@ -74,6 +85,7 @@
     '  .zrnl-row { flex-direction: column; } .zrnl-row .zrnl-btn { width: 100%; }',
     '  .zrnl-card .zrnl-thanks { padding: 40px 22px 32px; }',
     '  .zrnl-actions { flex-direction: column-reverse; gap: 6px; } .zrnl-actions .zrnl-btn { width: 100%; }',
+    '  .zrnl-blue .zrnl-ben { display: grid; justify-content: center; text-align: left; gap: 8px; }',
     '}',
     '.zrnl-float { position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 380px; max-width: calc(100vw - 24px); max-height: calc(100vh - 48px); overflow-y: auto; background: #FBF9F2; border-radius: 22px; padding: 22px; box-shadow: 0 18px 48px rgba(20,32,92,.22), inset 0 0 0 1px rgba(27,58,160,.10); transform: translateY(24px); opacity: 0; transition: transform .35s ease, opacity .35s ease; }',
     '.zrnl-float.zrnl-show { transform: none; opacity: 1; }',
@@ -180,7 +192,7 @@
       '</div></section>');
     var box = node.querySelector('.zrnl-card');
     wire(node, 'website-footer-card', function (email) {
-      box.classList.add('zrnl-done');
+      box.classList.add('zrnl-done'); box.classList.remove('zrnl-blue');
       node.querySelector('.zrnl-body').replaceWith(thanksView(email));
       if (floatEl) floatEl.remove();
     });
@@ -212,6 +224,15 @@
         floatEl.classList.toggle('zrnl-show', !cardVisible); // never show both at once
       }).observe(card);
     }
+    var slot = document.querySelector('[data-zrnl-slot]');
+    if (slot) { // a page can host the card in its own place, e.g. the events page (blue, no photo)
+      if (card.parentNode !== slot) {
+        card.classList.add('zrnl-slotted');
+        if (slot.getAttribute('data-zrnl-slot') === 'blue' && !card.querySelector('.zrnl-thanks')) card.querySelector('.zrnl-card').classList.add('zrnl-blue');
+        slot.appendChild(card);
+      }
+      return;
+    }
     if (footer && footer.parentNode) {
       if (card.nextElementSibling !== footer) footer.parentNode.insertBefore(card, footer);
     } else if (!card.isConnected && document.body) {
@@ -238,7 +259,7 @@
       placeCard();
       new MutationObserver(function () {
         var f = document.querySelector('footer');
-        if (f && card.nextElementSibling !== f) placeCard();
+        if (document.querySelector('[data-zrnl-slot]') ? card.parentNode !== document.querySelector('[data-zrnl-slot]') : (f && card.nextElementSibling !== f)) placeCard();
       }).observe(document.body, { childList: true, subtree: true });
     }, 300);
     document.addEventListener('scroll', maybeFloat, { passive: true, capture: true });
