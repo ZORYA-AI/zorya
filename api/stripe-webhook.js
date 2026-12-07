@@ -14,7 +14,7 @@
 
 const crypto = require('crypto');
 
-const FIELDS = ['IC_STATUS', 'IC_PLAN', 'IC_PAID_AT', 'STRIPE_CUSTOMER', 'IC_GIFT_UNTIL', 'IC_GIFT_UNTIL_TEXT', 'IC_GIFTED_BY', 'IC_GIFTED_TO'];
+const FIELDS = ['IC_STATUS', 'IC_PLAN', 'IC_PAID_AT', 'STRIPE_CUSTOMER', 'IC_GIFT_UNTIL', 'IC_GIFT_UNTIL_TEXT', 'IC_GIFTED_BY', 'IC_GIFTED_TO', 'NL_SOURCE'];
 
 // Launch: 4 Jan 2027, 00:00 Berlin time. Anyone who pays before launch has their first period
 // start at launch, so their next charge moves to one period after launch.
@@ -145,6 +145,31 @@ async function moveFirstChargeTo(session, whenMs) {
   await stripe('/subscriptions/' + sub, { trial_end: String(Math.floor(whenMs / 1000)), proration_behavior: 'none' });
 }
 
+// New members also join the ZORYA Newsletter: the same Brevo list the website's newsletter sign-ups go to.
+let nlListId = 0;
+const NL_LIST_NAME = 'Newsletter – Website';
+async function newsletterList(key) {
+  if (nlListId) return nlListId;
+  if (Number(process.env.BREVO_NEWSLETTER_LIST_ID || 0)) return (nlListId = Number(process.env.BREVO_NEWSLETTER_LIST_ID));
+  const h = { 'api-key': key, 'content-type': 'application/json', accept: 'application/json' };
+  try {
+    let folderId = 1;
+    for (let offset = 0; offset < 500; offset += 50) {
+      const r = await fetch('https://api.brevo.com/v3/contacts/lists?limit=50&offset=' + offset, { headers: h });
+      if (!r.ok) break;
+      const d = await r.json();
+      const lists = d.lists || [];
+      const hit = lists.find(l => l.name === NL_LIST_NAME);
+      if (hit) return (nlListId = hit.id);
+      if (lists[0] && lists[0].folderId) folderId = lists[0].folderId;
+      if (lists.length < 50) break;
+    }
+    const c = await fetch('https://api.brevo.com/v3/contacts/lists', { method: 'POST', headers: h, body: JSON.stringify({ name: NL_LIST_NAME, folderId }) });
+    if (c.ok) { const d = await c.json(); return (nlListId = d.id || 0); }
+  } catch (e) {}
+  return 0;
+}
+
 async function stripeCustomerEmail(customerId) {
   // Only used if the cancellation event carries no email. Needs STRIPE_SECRET_KEY, which is optional.
   const sk = process.env.STRIPE_SECRET_KEY;
@@ -192,7 +217,9 @@ module.exports = async (req, res) => {
       // The name she typed in our checkout (saved in Brevo) wins over the name on the card or Link account.
       const firstName = before.FIRSTNAME || first || '';
       const stillGifted = before.IC_STATUS === 'gifted' && /^\d{4}-\d{2}-\d{2}$/.test(giftEnd) && giftEnd > madridDay(event.created || Date.now() / 1000);
-      await brevo(key, '/contacts', 'POST', { email, attributes, listIds: [list], updateEnabled: true });
+      const nl = await newsletterList(key).catch(() => 0);
+      if (nl) attributes.NL_SOURCE = 'Inner Circle member';
+      await brevo(key, '/contacts', 'POST', { email, attributes, listIds: nl ? [list, nl] : [list], updateEnabled: true });
 
       // Move the next charge to after launch (needs STRIPE_SECRET_KEY).
       try {
