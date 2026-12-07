@@ -1,5 +1,5 @@
 /* ZORYA Newsletter
-   1) A sign-up card above the footer on every content page.
+   1) A sign-up card above the footer on every content page (or inside [data-zrnl-slot] if a page has one; data-zrnl-slot="blue" = blue, centred, no photo).
    2) A small floating card that appears once after scrolling down a bit.
    After subscribing, the card turns calm and white: "You're in!" plus optional questions
    (country, interests). Sign-ups go to /api/subscribe (double opt-in via Brevo, list "Newsletter – Website"). */
@@ -64,6 +64,18 @@
     '.zrnl-photo { background: url(/web/newsletter-women.webp) 4% 45% / cover; -webkit-mask-image: ' + FADE_SIDE + '; mask-image: ' + FADE_SIDE + '; transition: opacity .45s ease; }',
     '.zrnl-body { padding: 44px 44px 40px 24px; display: flex; flex-direction: column; justify-content: center; }',
     '.zrnl-card.zrnl-done { grid-template-columns: 1fr; min-height: 0; }',
+    '.zrnl-slotted { padding: 0 !important; max-width: none !important; }',
+    '.zrnl-card.zrnl-blue { background: #1B3AA0; color: #FBF9F2; box-shadow: none; grid-template-columns: 1fr; min-height: 0; text-align: center; }',
+    '.zrnl-blue .zrnl-photo { display: none; }',
+    '.zrnl-lead2 { font-size: 17px; line-height: 1.6; margin-top: 14px !important; max-width: 600px; } .zrnl-blue .zrnl-lead2 { color: #DCE3F7; }',
+    '.zrnl-blue .zrnl-body { padding: clamp(40px, 6vw, 64px) clamp(22px, 6vw, 72px); align-items: center; max-width: 820px; margin: 0 auto; width: 100%; }',
+    '.zrnl-blue .zrnl-title { color: #FBF9F2; font-size: clamp(30px, 3.4vw, 44px); }',
+    '.zrnl-blue .zrnl-title .zrnl-red { color: #FFD500; font-family: "DM Mono", monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 14px; }',
+    '.zrnl-blue .zrnl-ben { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; color: #DCE3F7; margin: 20px 0 28px; }',
+    '.zrnl-blue .zrnl-ben li { margin-top: 0; } .zrnl-blue .zrnl-ben li::before { color: #FFD500; }',
+    '.zrnl-blue .zrnl-row { width: 100%; max-width: 540px; } .zrnl-blue .zrnl-field { border-color: transparent; }',
+    '.zrnl-blue .zrnl-fine { color: #DCE3F7; } .zrnl-blue .zrnl-fine a { color: #FBF9F2; } .zrnl-blue .zrnl-err { color: #FFC2AE; }',
+    '.zrnl-blue .zrnl-field:focus, .zrnl-blue button:focus-visible { outline-color: #FFD500; }',
     '.zrnl-card.zrnl-done .zrnl-photo { position: absolute; inset: 0; opacity: 0; pointer-events: none; }',
     '.zrnl-card .zrnl-thanks { max-width: 620px; margin: 0 auto; padding: 56px 32px 48px; }',
     '@container (max-width: 760px) {',
@@ -74,6 +86,7 @@
     '  .zrnl-row { flex-direction: column; } .zrnl-row .zrnl-btn { width: 100%; }',
     '  .zrnl-card .zrnl-thanks { padding: 40px 22px 32px; }',
     '  .zrnl-actions { flex-direction: column-reverse; gap: 6px; } .zrnl-actions .zrnl-btn { width: 100%; }',
+    '  .zrnl-blue .zrnl-ben { display: grid; justify-content: center; text-align: left; gap: 8px; }',
     '}',
     '.zrnl-float { position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 380px; max-width: calc(100vw - 24px); max-height: calc(100vh - 48px); overflow-y: auto; background: #FBF9F2; border-radius: 22px; padding: 22px; box-shadow: 0 18px 48px rgba(20,32,92,.22), inset 0 0 0 1px rgba(27,58,160,.10); transform: translateY(24px); opacity: 0; transition: transform .35s ease, opacity .35s ease; }',
     '.zrnl-float.zrnl-show { transform: none; opacity: 1; }',
@@ -174,13 +187,21 @@
   var card = null, floatEl = null, cardVisible = false;
 
   function buildCard() {
+    // a page can give the card its own words: <div data-zrnl-slot="blue" data-zrnl-title="…" data-zrnl-lead="…" data-zrnl-benefits="a|b|c" data-zrnl-button="…">
+    var slot = document.querySelector('[data-zrnl-slot]');
+    var o = function (k) { return slot && slot.getAttribute('data-zrnl-' + k); };
+    var title = o('title') ? '<h2 class="zrnl-title"><span class="zrnl-red">ZORYA Newsletter</span>' + esc(o('title')) + '</h2>' : titleHtml('h2');
+    var lead = o('lead') ? '<p class="zrnl-lead2">' + esc(o('lead')) + '</p>' : '';
+    var ben = o('benefits') ? o('benefits').split('|') : BENEFITS;
+    var form = o('button') ? formHtml.replace('>Subscribe</button>', '>' + esc(o('button')) + '</button>') : formHtml;
     var node = el('<section class="zrnl zrnl-sec" id="zorya-newsletter" data-zrnl="card" aria-label="ZORYA Newsletter" style="scroll-margin-top: 90px;"><div class="zrnl-card">' +
       '<div class="zrnl-photo" role="img" aria-label="Three women laughing together at a table with a laptop"></div>' +
-      '<div class="zrnl-body">' + titleHtml('h2') + '<ul class="zrnl-ben">' + BENEFITS.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' + formHtml + '</div>' +
+      '<div class="zrnl-body">' + title + lead + '<ul class="zrnl-ben">' + ben.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' + form + '</div>' +
       '</div></section>');
+    if (!slot && document.body.getAttribute('data-zrnl-style') === 'blue') node.querySelector('.zrnl-card').classList.add('zrnl-blue');
     var box = node.querySelector('.zrnl-card');
     wire(node, 'website-footer-card', function (email) {
-      box.classList.add('zrnl-done');
+      box.classList.add('zrnl-done'); box.classList.remove('zrnl-blue');
       node.querySelector('.zrnl-body').replaceWith(thanksView(email));
       if (floatEl) floatEl.remove();
     });
@@ -204,13 +225,24 @@
 
   function placeCard() {
     var footer = document.querySelector('footer');
+    var slot0 = document.querySelector('[data-zrnl-slot]');
+    if (card && slot0 && !card._slotBuilt && !card.querySelector('.zrnl-thanks')) { card.remove(); card = null; } // the page drew its own spot later: rebuild with its words
     if (!card) {
-      card = buildCard();
+      card = buildCard(); card._slotBuilt = !!slot0;
       if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
         cardVisible = es[0].isIntersecting;
         if (!floatEl || floatEl.querySelector('.zrnl-thanks') || !floatEl.isConnected) return;
         floatEl.classList.toggle('zrnl-show', !cardVisible); // never show both at once
       }).observe(card);
+    }
+    var slot = document.querySelector('[data-zrnl-slot]');
+    if (slot) { // a page can host the card in its own place, e.g. the events page (blue, no photo)
+      if (card.parentNode !== slot) {
+        card.classList.add('zrnl-slotted');
+        if (slot.getAttribute('data-zrnl-slot') === 'blue' && !card.querySelector('.zrnl-thanks')) card.querySelector('.zrnl-card').classList.add('zrnl-blue');
+        slot.appendChild(card);
+      }
+      return;
     }
     if (footer && footer.parentNode) {
       if (card.nextElementSibling !== footer) footer.parentNode.insertBefore(card, footer);
@@ -238,7 +270,8 @@
       placeCard();
       new MutationObserver(function () {
         var f = document.querySelector('footer');
-        if (f && card.nextElementSibling !== f) placeCard();
+        var sl = document.querySelector('[data-zrnl-slot]');
+        if (sl ? (card.parentNode !== sl || !card._slotBuilt) : (f && card.nextElementSibling !== f)) placeCard();
       }).observe(document.body, { childList: true, subtree: true });
     }, 300);
     document.addEventListener('scroll', maybeFloat, { passive: true, capture: true });
