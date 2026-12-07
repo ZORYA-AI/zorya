@@ -14,7 +14,7 @@
       format: 'in-person', city: 'Ljubljana', place: 'Chamber of Commerce of Slovenia, Hall A',
       time: '13:30–17:00 CET', price: 'Registration via KCUI',
       brand: 'ZORYA AI Slovenia', partner: 'KCUI', kind: 'Partner event',
-      image: '/web/si-ljubljana.webp', imagePos: '85% 30%', // city photo for in-person events
+      image: '/web/si-ljubljana.webp', imagePos: '85% 30%', // city photo, shines through the date stub
       url: 'https://kcui.si/izobrazevanja/evolucija-ai-povezane', cta: 'Register'
     },
     {
@@ -24,7 +24,7 @@
       format: 'online', city: 'Online', place: 'Google Meet',
       time: '18:30 CET · 90 min', price: 'Free',
       brand: 'ZORYA AI', kind: 'Free masterclass',
-      image: '/web/event-zoom-call.webp',
+      image: 'https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=800,height=420/event-social/5y/97f09905-de9a-4f51-807c-cd67e452183e.png', imagePos: 'center', more: '/free-masterclass',
       url: 'https://luma.com/6fe948r5', cta: 'Save my seat'
     },
     {
@@ -55,10 +55,13 @@
     '.zrev-cta.is-yellow { background: #FFD500; color: #1B3AA0 !important; }',
     '.zrev-cta:hover { filter: brightness(1.12); }',
     '.zrev-empty { background: #fff; border-radius: 24px; box-shadow: inset 0 0 0 1px rgba(27,58,160,.12); padding: 28px; font-size: 15px; line-height: 1.6; }',
-    '.zrev-ticket { display: grid; grid-template-columns: 112px minmax(0, 1fr); background: #fff; border-radius: 24px; box-shadow: inset 0 0 0 1px rgba(27,58,160,.12); overflow: hidden; transition: transform .2s, box-shadow .2s; }',
+    '.zrev-ticket { display: grid; grid-template-columns: 132px minmax(0, 1fr); background: #fff; border-radius: 24px; box-shadow: inset 0 0 0 1px rgba(27,58,160,.12); overflow: hidden; transition: transform .2s, box-shadow .2s; }',
     '.zrev-ticket:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgba(27,58,160,.18), 0 14px 34px rgba(20,32,92,.10); }',
-    '.zrev-stub { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 18px 8px; background: #1B3AA0; color: #FBF9F2; text-align: center; }',
-    '.is-online .zrev-stub { background: #FFD500; color: #1B3AA0; }',
+    '.zrev-stub { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 18px 8px; background-color: #1B3AA0; background-size: cover; background-position: center; color: #FBF9F2; text-align: center; }',
+    '.zrev-stub > * { position: relative; z-index: 1; }',
+    '.zrev-stub::before { content: ""; position: absolute; inset: 0; background: rgba(27,58,160,.78); }',
+    '.is-online .zrev-stub { background-color: #FFD500; color: #1B3AA0; }',
+    '.is-online .zrev-stub::before { background: rgba(255,213,0,.80); }',
     '.zrev-stub::after { content: ""; position: absolute; right: -1px; top: 12px; bottom: 12px; border-right: 2px dashed rgba(255,255,255,.55); }',
     '.is-online .zrev-stub::after { border-color: rgba(27,58,160,.35); }',
     '.zrev-dow, .zrev-mon { font-family: "DM Mono", monospace; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; }',
@@ -66,6 +69,8 @@
     '.zrev-tbody { padding: 20px 24px 20px 26px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 24px; align-items: center; }',
     '.zrev-tbody > .zrev-tags { grid-column: 1 / -1; }',
     '.zrev-tbody .zrev-text { display: grid; gap: 6px; }',
+    '.zrev-actions { display: grid; gap: 8px; justify-items: center; align-self: center; }',
+    '.zrev-more { font-size: 13.5px; color: #1B3AA0 !important; text-decoration: underline !important; text-underline-offset: 3px; }',
     '.zrev.is-compact { gap: 0; }',
     '.zrev-row { display: grid; grid-template-columns: 70px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 18px 0; border-top: 1px solid rgba(27,58,160,.14); }',
     '.zrev-row:last-child { border-bottom: 1px solid rgba(27,58,160,.14); }',
@@ -95,19 +100,17 @@
     '  .zrev-ticket { grid-template-columns: 1fr; border-radius: 20px; }',
     '  .zrev-stub { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 12px 18px; }',
     '  .zrev-stub::after { display: none; }',
+    '  .zrev-stub { min-height: 64px; }',
     '  .zrev-stub .zrev-day { font-size: 26px; }',
     '  .zrev-tbody { grid-template-columns: 1fr; padding: 16px 16px 18px 18px; }',
     '  .zrev-tbody .zrev-cta { justify-self: start; }',
+    '  .zrev-actions { justify-items: start; grid-auto-flow: column; align-items: center; gap: 16px; justify-content: start; }',
     '  .zrev-title { font-size: 20px; }',
     '  .zrev-row { grid-template-columns: 56px minmax(0, 1fr); }',
     '  .zrev-row .zrev-arrow { grid-column: 2; justify-self: start; width: auto; height: 40px; padding: 0 16px; border-radius: 999px; font-size: 14px; }',
     '  .zrev-row .zrev-arrow::before { content: attr(data-label); margin-right: 6px; }',
     '  .zrev-feat { grid-template-columns: 1fr; min-height: 0; border-radius: 22px; } .zrev-feat .zrev-fimg { aspect-ratio: 16 / 10; }',
-    '}',
-    '.zrv-bar { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 100; display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px; background: #14205C; box-shadow: 0 10px 30px rgba(20,32,92,.3); font-family: "DM Sans", system-ui, sans-serif; }',
-    '.zrv-bar span { color: #DCE3F7; font-size: 13px; padding: 0 8px 0 10px; }',
-    '.zrv-bar a { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 999px; color: #FBF9F2; font-size: 13.5px; text-decoration: none; }',
-    '.zrv-bar a.on { background: #FFD500; color: #14205C; }'
+    '}'
   ].join('\n');
 
   var PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
@@ -145,9 +148,10 @@
     ticket: function (e) {
       var d = dateParts(e), on = e.format === 'online';
       return '<article class="zrev-ticket' + (on ? ' is-online' : '') + '">' +
-        '<div class="zrev-stub" aria-hidden="true"><span class="zrev-dow">' + esc(d.dow) + '</span><span class="zrev-day">' + esc(d.day) + '</span><span class="zrev-mon">' + esc(d.mon) + '</span></div>' +
+        '<div class="zrev-stub" aria-hidden="true" style="background-image:url(' + esc(e.image) + ');background-position:' + esc(e.imagePos || 'center') + '"><span class="zrev-dow">' + esc(d.dow) + '</span><span class="zrev-day">' + esc(d.day) + '</span><span class="zrev-mon">' + esc(d.mon) + '</span></div>' +
         '<div class="zrev-tbody">' + tags(e) + '<div class="zrev-text"><h3 class="zrev-title">' + esc(e.title) + '</h3><p class="zrev-blurb">' + esc(e.blurb) + '</p>' + meta(e) + '</div>' +
-        link(e, 'zrev-cta' + (on ? ' is-yellow' : '')) + esc(e.cta) + ' <span aria-hidden="true">→</span></a></div></article>';
+        '<div class="zrev-actions">' + link(e, 'zrev-cta' + (on ? ' is-yellow' : '')) + esc(e.cta) + ' <span aria-hidden="true">→</span></a>' +
+        (e.more ? '<a class="zrev-more" href="' + esc(e.more) + '">What you\'ll learn</a>' : '') + '</div></div></article>';
     },
     compact: function (e) {
       var d = dateParts(e), on = e.format === 'online';
@@ -187,29 +191,8 @@
     el.setAttribute('data-zr-done', '1');
   }
 
-  /* preview variants: ?v=a|b|c, switcher only on preview links */
-  var params = new URLSearchParams(location.search);
-  var variant = (params.get('v') || 'a').toLowerCase();
-  var isPreview = /vercel\.app$/.test(location.hostname) || params.has('v') || location.hostname === '127.0.0.1';
-  function applyVariants() {
-    var blocks = document.querySelectorAll('[data-zr-variant]');
-    if (!blocks.length) return;
-    var has = [].some.call(blocks, function (b) { return b.getAttribute('data-zr-variant') === variant; });
-    var v = has ? variant : 'a';
-    blocks.forEach(function (b) { var want = b.getAttribute('data-zr-variant') === v ? '' : 'none'; if (b.style.display !== want) b.style.display = want; });
-    if (isPreview && !document.querySelector('.zrv-bar')) {
-      var bar = document.createElement('div'); bar.className = 'zrv-bar';
-      bar.innerHTML = '<span>Preview</span>' + ['a', 'b', 'c'].map(function (x) {
-        var p = new URLSearchParams(location.search); p.set('v', x);
-        return '<a class="' + (x === v ? 'on' : '') + '" href="?' + p.toString() + location.hash + '">Variant ' + x.toUpperCase() + '</a>';
-      }).join('');
-      document.body.appendChild(bar);
-    }
-  }
-
   function scan() {
     document.querySelectorAll('[data-zr-events]').forEach(function (el) { if (!el.firstElementChild && el.getAttribute('data-zr-done') !== '1') render(el); });
-    applyVariants();
   }
 
   function start() {
