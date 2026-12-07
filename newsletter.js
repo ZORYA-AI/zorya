@@ -1,5 +1,6 @@
 /* ZORYA Newsletter
-   1) A sign-up card above the footer on every content page (or inside [data-zrnl-slot] if a page has one; data-zrnl-slot="blue" = blue, centred, no photo).
+   0) A short email form in the footer of every page.
+   1) A sign-up card above the footer on the home and contact pages (or inside [data-zrnl-slot] if a page has one; data-zrnl-slot="blue" = blue, centred, no photo).
    2) A small floating card that appears once after scrolling down a bit.
    After subscribing, the card turns calm and white: "You're in!" plus optional questions
    (country, interests). Sign-ups go to /api/subscribe (double opt-in via Brevo, list "Newsletter – Website"). */
@@ -10,6 +11,9 @@
   var KEY_HIDE = 'zr_nl_hidden_until';
   var path = location.pathname.replace(/\/$/, '') || '/';
   var isInnerCircle = /\/inner-circle(\.html)?$/.test(path);
+  // The big sign-up card and the floating card only on the home and contact pages; a short form sits in the footer everywhere.
+  var isCardPage = path === '/' || /\/(index|contact)(\.html)?$/.test(path);
+  var isHome = path === '/' || /\/index(\.html)?$/.test(path); // the small pop-up only shows on the home page
 
   var BENEFITS = ['Practical tips and knowledge worth your time', 'Events, masterclasses and networking', 'Inspiring women founders building with AI'];
   var TOPICS = ['Practical AI tips', 'AI news and trends', 'AI for my business', 'Events in my country', 'Online events', 'Grants and funding', 'Inspiring founder stories'];
@@ -28,6 +32,13 @@
   var FADE_DOWN = 'linear-gradient(to bottom, #000 72%, transparent 100%)';
 
   var css = [
+    '.zrnl-mini { width: 100%; max-width: 420px; }',
+    '.zrnl-mini-label { font-size: 13px; font-weight: 500; margin-bottom: 8px !important; }',
+    '.zrnl-mini .zrnl-field { height: 44px; font-size: 15px; padding: 0 18px; }',
+    '.zrnl-mini .zrnl-btn { height: 44px; padding: 0 20px; font-size: 14px; background: #1B3AA0; color: #FBF9F2; }',
+    '.zrnl-mini .zrnl-btn:hover { background: #14205C; }',
+    '.zrnl-mini-done { font-size: 14px; line-height: 1.5; padding: 10px 0; }',
+    '@media (max-width: 720px) { .zrnl-mini { max-width: none; } }',
     '.zrnl, .zrnl * { box-sizing: border-box; }',
     '.zrnl { font-family: "DM Sans", system-ui, sans-serif; color: #1B3AA0; }',
     '.zrnl h2, .zrnl h3, .zrnl p { margin: 0; }',
@@ -260,15 +271,29 @@
     }
   }
 
+  function placeMini() {
+    var footer = q('footer');
+    if (!footer || footer.querySelector('.zrnl-mini')) return;
+    var node = el('<div class="zrnl zrnl-mini" data-zrnl="mini"><p class="zrnl-mini-label">Get the ZORYA Newsletter</p>' +
+      '<div class="zrnl-row"><input type="email" class="zrnl-field" placeholder="Your email" aria-label="Your email" autocomplete="email">' +
+      '<input type="text" class="zrnl-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
+      '<button type="button" class="zrnl-btn zrnl-go">Subscribe</button></div><div class="zrnl-err" role="alert" hidden></div></div>');
+    wire(node, 'website-footer-form', function () {
+      node.innerHTML = '<p class="zrnl-mini-done"><strong>Almost there!</strong> Check your inbox and confirm your email.</p>';
+    });
+    var right = footer.lastElementChild;
+    if (right && footer.children.length > 1) footer.insertBefore(node, right); else footer.appendChild(node);
+  }
+
   function scrollInfo() {
     var de = document.documentElement, bd = document.body;
     return { top: Math.max(window.scrollY || 0, de.scrollTop || 0, bd.scrollTop || 0), height: Math.max(de.scrollHeight, bd.scrollHeight, 1) };
   }
   function maybeFloat() {
-    if (floatEl || floatHidden() || cardVisible) return;
+    if (!isHome || floatEl || floatHidden() || cardVisible) return;
     if (isInnerCircle && window.innerWidth < 600) return; // the founding-member bar lives there on phones
     var s = scrollInfo();
-    if (s.top < 600 || (s.top + window.innerHeight) / s.height < 0.4) return; // only after scrolling down a good bit
+    if (s.top < 600 || (s.top + window.innerHeight) / s.height < 0.5) return; // only once she is about halfway down
     floatEl = buildFloat(); document.body.appendChild(floatEl);
     requestAnimationFrame(function () { requestAnimationFrame(function () { if (!cardVisible) floatEl.classList.add('zrnl-show'); }); });
   }
@@ -276,9 +301,12 @@
   function start() {
     var style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
     setTimeout(function () {
-      placeCard();
+      if (isCardPage) placeCard();
+      placeMini();
       new MutationObserver(function () {
         var f = q('footer');
+        if (f && !f.querySelector('.zrnl-mini')) placeMini();
+        if (!isCardPage) return;
         var sl = q('[data-zrnl-slot]');
         if (sl ? (card.parentNode !== sl || !card._slotBuilt) : (f && card.nextElementSibling !== f)) placeCard();
       }).observe(document.body, { childList: true, subtree: true });

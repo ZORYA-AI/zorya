@@ -59,10 +59,10 @@
     '.zrev-ticket:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgba(27,58,160,.18), 0 14px 34px rgba(20,32,92,.10); }',
     '.zrev-stub { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 18px 8px; background-color: #1B3AA0; background-size: cover; background-position: center; color: #FBF9F2; text-align: center; }',
     '.zrev-stub > * { position: relative; z-index: 1; }',
-    '.zrev-stub::before { content: ""; position: absolute; inset: 0; background: rgba(27,58,160,.78); }',
+    '.zrev-stub::before { content: none; }',
     '.is-online .zrev-stub { background-color: #FFD500; color: #1B3AA0; }',
-    '.is-online .zrev-stub::before { background: rgba(255,213,0,.80); }',
-    '.zrev-stub::after { content: ""; position: absolute; right: -1px; top: 12px; bottom: 12px; border-right: 2px dashed rgba(255,255,255,.55); }',
+    
+    '.zrev-stub::after { content: none; }',
     '.is-online .zrev-stub::after { border-color: rgba(27,58,160,.35); }',
     '.zrev-dow, .zrev-mon { font-family: "DM Mono", monospace; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; }',
     '.zrev-day { font-family: "Newsreader", Georgia, serif; font-weight: 300; font-size: 46px; line-height: 1; }',
@@ -148,7 +148,7 @@
     ticket: function (e) {
       var d = dateParts(e), on = e.format === 'online';
       return '<article class="zrev-ticket' + (on ? ' is-online' : '') + '">' +
-        '<div class="zrev-stub" aria-hidden="true" style="background-image:url(' + esc(e.image) + ');background-position:' + esc(e.imagePos || 'center') + '"><span class="zrev-dow">' + esc(d.dow) + '</span><span class="zrev-day">' + esc(d.day) + '</span><span class="zrev-mon">' + esc(d.mon) + '</span></div>' +
+        '<div class="zrev-stub" aria-hidden="true"><span class="zrev-dow">' + esc(d.dow) + '</span><span class="zrev-day">' + esc(d.day) + '</span><span class="zrev-mon">' + esc(d.mon) + '</span></div>' +
         '<div class="zrev-tbody">' + tags(e) + '<div class="zrev-text"><h3 class="zrev-title">' + esc(e.title) + '</h3><p class="zrev-blurb">' + esc(e.blurb) + '</p>' + meta(e) + '</div>' +
         '<div class="zrev-actions">' + link(e, 'zrev-cta' + (on ? ' is-yellow' : '')) + esc(e.cta) + ' <span aria-hidden="true">→</span></a>' +
         (e.more ? '<a class="zrev-more" href="' + esc(e.more) + '">What you\'ll learn</a>' : '') + '</div></div></article>';
