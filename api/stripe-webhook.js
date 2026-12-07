@@ -130,6 +130,7 @@ module.exports = async (req, res) => {
       };
       // Keep the name from the checkout page if we already have it; only fill it in for new contacts.
       const existing = await brevo(key, '/contacts/' + encodeURIComponent(email), 'GET');
+      const before = existing.ok ? await existing.json().catch(() => ({})) : {};
       if (!existing.ok && first) Object.assign(attributes, { FIRSTNAME: first, LASTNAME: rest.join(' ') });
       await brevo(key, '/contacts', 'POST', { email, attributes, listIds: [list], updateEnabled: true });
 
@@ -138,13 +139,20 @@ module.exports = async (req, res) => {
 
       // 1+1: the friend was saved on the checkout page with REFERRED_BY = member email.
       // Mark her as gifted for her first month or year and send her email if a template is set.
-      if ((s.metadata || {}).offer === '1+1') {
+      // A 1+1 is recognised in two independent ways, so it never depends on one label alone:
+      //   1. the Stripe payment link carries metadata offer = "1+1" (all four 1+1 links do), or
+      //   2. the checkout page saved this member in Brevo with IC_OFFER = "1+1" just before payment.
+      const isPair = (s.metadata || {}).offer === '1+1' || ((before.attributes || {}).IC_OFFER === '1+1');
+      if (isPair) {
         const r = await brevo(key, '/contacts?limit=5&filter=' + encodeURIComponent('equals(REFERRED_BY,"' + email + '")'), 'GET');
         if (r.ok) {
           const d = await r.json();
           const friend = (d.contacts || []).sort((a, b) => String(b.modifiedAt || '').localeCompare(String(a.modifiedAt || '')))[0];
           if (friend) {
-            const giftPlan = ((s.metadata || {}).gift === 'yearly' || (s.metadata || {}).gift === 'monthly') ? s.metadata.gift : attributes.IC_PLAN;
+            // Gift length: from the payment link, else from what the checkout page saved for the friend, else the member's plan.
+            const fPlan = (friend.attributes || {}).IC_PLAN;
+            const giftPlan = ((s.metadata || {}).gift === 'yearly' || (s.metadata || {}).gift === 'monthly') ? s.metadata.gift
+              : (fPlan === 'yearly' || fPlan === 'monthly') ? fPlan : attributes.IC_PLAN;
             await brevo(key, '/contacts/' + encodeURIComponent(friend.email), 'PUT', {
               attributes: { IC_STATUS: 'gifted', IC_PLAN: giftPlan, IC_GIFT_UNTIL: GIFT_UNTIL[giftPlan] || '' }
             });
