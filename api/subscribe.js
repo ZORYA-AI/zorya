@@ -5,7 +5,7 @@
 //   BREVO_CONFIRM_TEMPLATE_ID optional (default 1): Brevo template with a button linking to {{ params.CONFIRM_URL }}
 //   Brevo contact attributes needed for the welcome step: FIRSTNAME, LOCATION, ROLE (text)
 //   SITE_URL               optional, default https://www.zoryaai.com
-//   Newsletter (source = website-footer-card | website-floating-card | website-quiz):
+//   Newsletter (source = website-footer-card | website-floating-card | website-footer-form | website-quiz):
 //   BREVO_NEWSLETTER_LIST_ID           optional; if not set, the list "Newsletter – Website" is found or created automatically
 //   BREVO_NEWSLETTER_CONFIRM_TEMPLATE_ID optional, confirmation email for newsletter sign-ups (falls back to BREVO_CONFIRM_TEMPLATE_ID)
 //   Attributes written (created automatically if missing): NL_SOURCE, INTERESTS, COUNTRY
@@ -82,7 +82,7 @@ module.exports = async (req, res) => {
     } catch (e) { return res.status(502).json({ error: 'network' }); }
   }
   const site = process.env.SITE_URL || 'https://www.zoryaai.com';
-  const isNewsletter = /^website-((footer|floating)-card|quiz)$/.test(String(body.source || ''));
+  const isNewsletter = /^website-((footer|floating)-card|footer-form|quiz)$/.test(String(body.source || ''));
   const tpl = Number((isNewsletter && process.env.BREVO_NEWSLETTER_CONFIRM_TEMPLATE_ID) || process.env.BREVO_CONFIRM_TEMPLATE_ID || 1);
   // Newsletter confirmation links never expire; waitlist links stay valid for 7 days.
   const token = isNewsletter ? { e: email } : { e: email, x: Date.now() + 7 * 24 * 3600 * 1000 };

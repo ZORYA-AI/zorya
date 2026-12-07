@@ -243,13 +243,15 @@ module.exports = async (req, res) => {
             friendFirst = ((friend.attributes || {}).FIRSTNAME) || '';
             const giftPlan = giftPlanFrom(s, attributes.IC_PLAN, (friend.attributes || {}).IC_PLAN);
             const g = giftDates(paidUnix, giftPlan);
-            await brevo(key, '/contacts/' + encodeURIComponent(friend.email), 'PUT', {
-              attributes: {
-                IC_STATUS: 'gifted', IC_PLAN: giftPlan, IC_GIFTED_BY: firstName,
-                IC_GIFT_START: g.start, IC_GIFT_HALFWAY: g.halfway, IC_GIFT_END: g.end,
-                IC_GIFT_UNTIL: g.end, IC_GIFT_UNTIL_TEXT: g.endText
-              }
-            });
+            const friendAttrs = {
+              IC_STATUS: 'gifted', IC_PLAN: giftPlan, IC_GIFTED_BY: firstName,
+              IC_GIFT_START: g.start, IC_GIFT_HALFWAY: g.halfway, IC_GIFT_END: g.end,
+              IC_GIFT_UNTIL: g.end, IC_GIFT_UNTIL_TEXT: g.endText
+            };
+            // Gifted friends join the newsletter too (keeping her original source if she had already signed up).
+            const fnl = await newsletterList(key).catch(() => 0);
+            if (fnl && !(friend.attributes || {}).NL_SOURCE) friendAttrs.NL_SOURCE = 'Gifted friend';
+            await brevo(key, '/contacts/' + encodeURIComponent(friend.email), 'PUT', fnl ? { attributes: friendAttrs, listIds: [fnl] } : { attributes: friendAttrs });
             // Note on the member who she gifted, so both records show how they are connected (the friend already has REFERRED_BY).
             await brevo(key, '/contacts/' + encodeURIComponent(email), 'PUT', { attributes: { IC_GIFTED_TO: friend.email } });
             const ftpl = Number(process.env.BREVO_FRIEND_TEMPLATE_ID || 0);
