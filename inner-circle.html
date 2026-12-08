@@ -2,6 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Google Tag Manager, with Consent Mode: nothing is tracked until the visitor accepts cookies -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){var c=null;try{c=localStorage.getItem('zr_consent');}catch(e){}var g=c==='granted'?'granted':'denied';
+  gtag('consent','default',{ad_storage:g,analytics_storage:g,ad_user_data:g,ad_personalization:g,functionality_storage:'granted',security_storage:'granted',wait_for_update:500});})();
+  gtag('js', new Date());
+  dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TBC8VBRJ"></script>
+<script defer src="/cookie-consent.js"></script>
+<!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1B3AA0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -125,6 +137,35 @@
   .zf-legal a { margin-left: 18px; color: rgba(251,249,242,.75) !important; }
   @media (max-width: 1100px) { .zf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .zf-brand, .zf-nl { grid-column: 1 / -1; } }
   @media (max-width: 560px) { .zf { padding-top: 48px; } .zf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; } .zf-legal a { margin: 0 18px 0 0; } .zf-bar { flex-direction: column-reverse; } }
+  /* Six values with what's included */
+  .zr-vals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
+  .zr-val { display: flex; flex-direction: column; padding: 28px; border-radius: 20px; background: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(27,58,160,.10); color: #1B3AA0; }
+  .zr-val-n { font-family: 'Newsreader', serif; font-size: 18px; color: #E8552E; }
+  .zr-val h3 { font-family: 'Newsreader', serif; font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 8px 0 16px; }
+  .zr-val ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+  .zr-val li { position: relative; padding-left: 26px; font-size: 15.5px; line-height: 1.5; }
+  .zr-val li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 18px; height: 18px; border-radius: 50%; background: #EDF1FB; color: #1B3AA0; font-size: 11px; display: flex; align-items: center; justify-content: center; }
+  .zr-val p { margin: auto 0 0; padding-top: 18px; margin-top: 20px; border-top: 1px solid rgba(27,58,160,.10); font-family: 'Newsreader', serif; font-style: italic; font-size: 17px; line-height: 1.4; color: #1B3AA0; }
+  @media (max-width: 1000px) { .zr-vals { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .zr-vals { grid-template-columns: 1fr; } }
+  /* Values as pills */
+  .zr-pills { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  .zr-pill { display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 999px; background: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(27,58,160,.16); color: #1B3AA0; font-size: 16px; white-space: nowrap; }
+  @media (max-width: 560px) { .zr-pill { height: 42px; padding: 0 18px; font-size: 15px; white-space: normal; } }
+  /* The program in detail */
+  .zr-prog { padding: clamp(56px, 7vw, 88px) clamp(22px, 8vw, 112px); }
+  .zr-prog-in { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+  .zr-prog-head h2 { font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 0; color: #1B3AA0; }
+  .zr-prog-head h2 em { font-style: italic; color: #E8552E; }
+  .zr-prog-head p { margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: #1B3AA0; max-width: 380px; }
+  .zr-prog-head { position: sticky; top: 110px; }
+  .zr-prog-list { background: #FFFFFF; border-radius: 24px; box-shadow: inset 0 0 0 1px rgba(27,58,160,.10); padding: 8px 28px; }
+  .zr-prog-row { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-top: 1px solid rgba(27,58,160,.10); }
+  .zr-prog-row:first-child { border-top: 0; }
+  .zr-prog-k { font-weight: 600; font-size: 15.5px; color: #1B3AA0; }
+  .zr-prog-v { font-size: 15.5px; line-height: 1.6; color: #1B3AA0; }
+  @media (max-width: 900px) { .zr-prog-in { grid-template-columns: 1fr; } .zr-prog-head { position: static; } }
+  @media (max-width: 560px) { .zr-prog-row { grid-template-columns: 1fr; gap: 6px; } .zr-prog-list { padding: 4px 20px; } }
   /* Section headings a touch bigger on phones */
   @media (max-width: 760px) { h2:not(.zr-tools-title) { font-size: 32px !important; line-height: 1.1 !important; } }
   @media (max-width: 1240px) {
@@ -181,6 +222,80 @@
   .zr-fit h1{white-space:nowrap}
   .zr-fill{width:0;min-width:100%;max-width:none!important}
   @media (max-width:900px){ .zr-fit{width:auto} .zr-fit h1{white-space:normal} .zr-fit h1 br{display:none} .zr-fill{width:auto} }
+
+
+.zr-prog .zr-prog-in{grid-template-columns:1fr !important;max-width:1180px}
+.zr-prog .zr-prog-head{position:static !important;text-align:center}
+.zr-prog .zr-prog-head p{margin-left:auto;margin-right:auto}
+.zr-prog .zr-prog-list{background:none;box-shadow:none;padding:0 !important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.zr-prog-col{background:#fff;border-radius:24px;box-shadow:inset 0 0 0 1px rgba(27,58,160,.10);padding:4px 26px}
+.zr-prog .zr-prog-row{display:block !important;padding:0 !important;border-top:1px solid rgba(27,58,160,.10)}
+.zr-prog .zr-prog-row:first-child{border-top:0}
+.zr-prog-row summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
+.zr-prog-row summary::-webkit-details-marker{display:none}
+.zr-prog .zr-prog-k{font-family:'Newsreader',serif;font-weight:400;font-size:21px;line-height:1.25;color:#1B3AA0}
+.zr-prog-x{width:30px;height:30px;border-radius:50%;background:#EDF1FB;position:relative;flex:none;transition:background .2s}
+.zr-prog-x::before,.zr-prog-x::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.6px;background:#1B3AA0;transform:translate(-50%,-50%);transition:transform .25s}
+.zr-prog-x::after{transform:translate(-50%,-50%) rotate(90deg)}
+.zr-prog-row summary:hover .zr-prog-x{background:#dde4f7}
+.zr-prog-row[open] .zr-prog-x{background:#1B3AA0}
+.zr-prog-row[open] .zr-prog-x::before,.zr-prog-row[open] .zr-prog-x::after{background:#fff}
+.zr-prog-row[open] .zr-prog-x::after{transform:translate(-50%,-50%) rotate(0deg)}
+.zr-prog .zr-prog-v{padding:0 46px 20px 0;animation:zrProgIn .3s ease}
+@keyframes zrProgIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.zr-prog .zr-prog-list{grid-template-columns:1fr}.zr-prog-col{padding:2px 20px}.zr-prog .zr-prog-v{padding-right:0}}
+
+.zr-fit-forbox{margin-top:20px !important;justify-content:space-between !important;background:#EDF1FB;border-radius:28px;padding:clamp(26px,3vw,36px) clamp(28px,3.4vw,44px);color:#1B3AA0}
+.zr-fit-fortxt{flex:1 1 420px;display:grid;grid-template-columns:1fr;gap:8px 32px;align-items:center}
+.zr-fit-fortxt h3{margin:0;font-family:'Newsreader',serif;font-weight:300;font-size:clamp(26px,2.6vw,34px);line-height:1.1;letter-spacing:-0.02em;white-space:nowrap}
+.zr-fit-fortxt h3 em{font-style:italic;color:#E8552E}
+.zr-fit-fortxt p{margin:0;font-size:18px;line-height:1.6;max-width:760px}
+@media (max-width:760px){.zr-fit-fortxt{grid-template-columns:1fr}.zr-fit-forbox .zr-fit-cta{width:100%;justify-content:center}}
+
+
+.zr-gift-sec{padding:24px clamp(56px,8vw,112px)}
+.zr-gift{position:relative;overflow:hidden;max-width:1400px;margin:0 auto;border-radius:24px;background:radial-gradient(120% 160% at 90% 0%,#3456C8 0%,#1B3AA0 55%,#14205C 100%);color:#FBF9F2;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center;padding:36px 40px}
+.zr-gift>*:not(.zr-gift-snow){position:relative;z-index:1}
+.zr-gift-ic{position:relative;width:64px;height:64px}
+.zr-box{position:absolute;left:4px;bottom:2px;width:56px;animation:zrBob 4s ease-in-out infinite}
+.zr-box-body{height:0;padding-bottom:78%;border-radius:5px;background:#E8552E;background-image:linear-gradient(90deg,transparent 42%,#FFD500 42%,#FFD500 58%,transparent 58%)}
+.zr-box-lid{height:11px;margin:0 -4px 2px;border-radius:4px;background:#C8401A;background-image:linear-gradient(90deg,transparent 42%,#FFD500 42%,#FFD500 58%,transparent 58%)}
+.zr-box-bow{position:absolute;left:50%;top:-11px;transform:translateX(-50%);width:26px;height:13px}
+.zr-box-bow i{position:absolute;top:0;width:12px;height:11px;border:3px solid #FFD500;border-radius:50%/60% 60% 40% 40%}
+.zr-box-bow i:first-child{left:0;transform:rotate(-18deg)}
+.zr-box-bow i:last-child{right:0;transform:rotate(18deg)}
+.zr-spark{position:absolute;right:-4px;top:-2px;color:#FFD500;font-size:14px;animation:zrTwinkle 2.6s ease-in-out infinite}
+.zr-gift-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:rgba(251,249,242,.14);box-shadow:inset 0 0 0 1px rgba(251,249,242,.26);font-size:12px;font-weight:500}
+.zr-gift h2{font-family:'Newsreader',serif;font-weight:300;font-size:clamp(24px,2.2vw,30px);line-height:1.1;letter-spacing:-0.02em;margin:0;color:#FBF9F2}
+.zr-gift h2 em{font-style:italic;color:#FFD500}
+.zr-gift p{margin:10px 0 0;font-size:15px;line-height:1.5;color:rgba(251,249,242,.88);max-width:560px}
+.zr-gift-prices{display:flex;align-items:center;gap:10px}
+.zr-gift-tag{display:flex;flex-direction:column;padding:9px 14px;border-radius:14px;background:rgba(251,249,242,.12);box-shadow:inset 0 0 0 1px rgba(251,249,242,.24);line-height:1.15}
+.zr-gift-tag span{font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;opacity:.85}
+.zr-gift-tag strong{font-family:'Newsreader',serif;font-weight:400;font-size:24px}
+.zr-gift-tag small{font-size:12px;opacity:.85}
+.zr-gift-tag-her{background:#FBF9F2;color:#1B3AA0;box-shadow:none}
+.zr-gift-tag-her span,.zr-gift-tag-her small{opacity:1}
+.zr-gift-plus{font-family:'Newsreader',serif;font-size:22px;color:#FFD500}
+.zr-gift-cta{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;background:#FFD500;color:#1B3AA0 !important;font-size:15px;font-weight:600;white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.zr-gift-cta:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.zr-gift-snow{position:absolute;inset:0;pointer-events:none;z-index:0}
+.zr-gift-snow i{position:absolute;top:-8px;width:4px;height:4px;border-radius:50%;background:rgba(251,249,242,.5);animation:zrSnow linear infinite}
+.zr-gift-snow i:nth-child(1){left:6%;animation-duration:7s}
+.zr-gift-snow i:nth-child(2){left:16%;animation-duration:9s;animation-delay:-3s;width:3px;height:3px}
+.zr-gift-snow i:nth-child(3){left:27%;animation-duration:8s;animation-delay:-5s}
+.zr-gift-snow i:nth-child(4){left:38%;animation-duration:10s;animation-delay:-2s;width:3px;height:3px}
+.zr-gift-snow i:nth-child(5){left:49%;animation-duration:8.5s;animation-delay:-6s;width:5px;height:5px}
+.zr-gift-snow i:nth-child(6){left:58%;animation-duration:9.5s;animation-delay:-1s}
+.zr-gift-snow i:nth-child(7){left:67%;animation-duration:7.5s;animation-delay:-4s;width:3px;height:3px}
+.zr-gift-snow i:nth-child(8){left:76%;animation-duration:11s;animation-delay:-7s}
+.zr-gift-snow i:nth-child(9){left:86%;animation-duration:8s;animation-delay:-2.5s;width:5px;height:5px}
+.zr-gift-snow i:nth-child(10){left:95%;animation-duration:10s;animation-delay:-5.5s;width:3px;height:3px}
+@keyframes zrSnow{from{transform:translateY(0)}to{transform:translateY(240px)}}
+@keyframes zrBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}
+@keyframes zrTwinkle{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.zr-gift-snow i,.zr-box,.zr-spark{animation:none}}
+@media (max-width:760px){.zr-gift-sec{padding:20px}.zr-gift{grid-template-columns:auto 1fr;gap:16px 18px;padding:28px 24px}.zr-gift-ic{width:52px;height:52px;align-self:start}.zr-box{width:46px}.zr-gift-cta{grid-column:1/-1;justify-content:center}}
 </style>
 <script async="" src="https://tally.so/widgets/embed.js"></script>
 </helmet>
@@ -190,7 +305,7 @@
 <iframe name="wl-sink" title="Waitlist submission" style="display: none;"></iframe>
 <sc-if value="{{ true }}"><a data-sticky-cta="1" data-show="{{ stickyShow }}" href="/inner-circle-checkout" style="display: none; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; height: 52px; align-items: center; justify-content: center; border-radius: 999px; background: #1B3AA0; color: #FBF9F2; font-size: 15px; font-weight: 500; box-shadow: 0 10px 30px rgba(20,32,92,0.25);">Become a founding member</a></sc-if>
 
-    <a onClick="{{ closeMenu }}" href="/inner-circle-checkout" style="display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 10px 20px; background: #1B3AA0; color: #FBF9F2; font-size: 13px; text-align: center;" style-hover="background: #14205C;">
+    <a onClick="{{ closeMenu }}" href="/inner-circle" style="display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 10px 20px; background: #1B3AA0; color: #FBF9F2; font-size: 13px; text-align: center;" style-hover="background: #14205C;">
     <span style="font-size: 15px;"><span aria-hidden="true" style="margin-right: 8px; letter-spacing: 4px;">🎄🎁</span><strong style="font-weight: 500;">Give yourself the gift of working smarter with AI.</strong></span>
     <span style="color: #FFD500; font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap;">Become a founding member →</span>
   </a>
@@ -235,7 +350,7 @@
           <span style="font-size: 14px; color: #DCE3F7;">{{ heroPer }}</span>
         </div>
         <a href="{{ heroHref }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 54px; margin-top: 18px; border-radius: 999px; background: #FFD500; color: #1B3AA0; transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; font-size: 16px; font-weight: 500;" style-hover="background: #F2C500; transform: translateY(-1px); box-shadow: 0 10px 22px rgba(20,32,92,0.18);">Become a founding member <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-        <div style="font-size: 15px; font-weight: 500; color: #FBF9F2; margin-top: 14px; line-height: 1.45; text-align: center;">Founding price, locked for life<br>We start on 4 January 2027</div>
+        <div style="font-size: 15px; font-weight: 500; color: #FBF9F2; margin-top: 14px; line-height: 1.45; text-align: center;">Founding price, locked for life<br>We start on Monday 4 January 2027</div>
       </div>
         </div>
       </div>
@@ -249,91 +364,55 @@
     </a>
 </section>
 
-  <section id="inside" style="padding: 96px clamp(56px, 8vw, 112px); max-width: 1400px; margin: 0 auto;">
+    <section id="inside" style="padding: 96px clamp(56px, 8vw, 112px); max-width: 1400px; margin: 0 auto;">
     <div ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px); display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: end;">
       <div>
         <h2 ref="{{ revealRef }}" style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 0; text-wrap: balance; opacity: 0; transform: translateY(24px);">Everything you need to build with AI, <em style="font-style: italic; color: #E8552E;">together</em></h2>
       </div>
-      <p style="font-size: 17px; line-height: 1.62; color: #1B3AA0; margin: 0; text-wrap: pretty; max-width: 600px;">The Inner Circle is a monthly membership with one thread running through everything: your Second Brain. Every topic, agent and challenge adds to it. After a few months you have one system that runs your day and grows with your business.</p>
+      <p style="font-size: 17px; line-height: 1.62; color: #1B3AA0; margin: 0; text-wrap: pretty; max-width: 600px;">The Inner Circle is a membership with one thread running through everything: your Second Brain. Every topic, agent and challenge adds to it. After a few months you have one system that runs your day and grows with your business.</p>
     </div>
-    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; align-items: stretch;">
-      <div ref="{{ revealRef }}" data-delay="0" style="opacity: 0; transform: translateY(24px); display: flex;">
-      <div style="flex: 1; display: flex; flex-direction: column; padding: 28px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);">
-        <div style="display: flex; align-items: center; gap: 10px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #E8552E;"></span><span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #1B3AA0;">01</span></div>
-        <h3 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; margin-top: 18px;">Learn weekly in small groups</h3>
-        <p style="font-size: 15px; line-height: 1.6; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 10px; flex: 1;">Join a live session every week. Each topic runs over two weeks: the founders teach, then a guest expert takes you deeper. You work in small groups, with a buddy at your side and a hands-on challenge to close each topic.</p>
-        
-      </div>
-      </div>
-      <div ref="{{ revealRef }}" data-delay="90" style="opacity: 0; transform: translateY(24px); display: flex;">
-      <div style="flex: 1; display: flex; flex-direction: column; padding: 28px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);">
-        <div style="display: flex; align-items: center; gap: 10px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #E8552E;"></span><span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #1B3AA0;">02</span></div>
-        <h3 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; margin-top: 18px;">Build agents that work for you</h3>
-        <p style="font-size: 15px; line-height: 1.6; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 10px; flex: 1;">Learn how agents are built, not just which buttons to press. Each topic comes with a working agent and the architecture behind it, so your skills keep working when the tools change. Step by step, you learn to make agents work together.</p>
-        
-      </div>
-      </div>
-      <div ref="{{ revealRef }}" data-delay="180" style="opacity: 0; transform: translateY(24px); display: flex;">
-      <div style="flex: 1; display: flex; flex-direction: column; padding: 28px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);">
-        <div style="display: flex; align-items: center; gap: 10px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #E8552E;"></span><span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #1B3AA0;">03</span></div>
-        <h3 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; margin-top: 18px;">Use AI responsibly</h3>
-        <p style="font-size: 15px; line-height: 1.6; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 10px; flex: 1;">Receive a draft AI policy that you can adapt to your own organization, plus the EU AI Act explained in plain language. You work with European, privacy-first tools alongside the big names, so your clients and team can trust how you use AI.</p>
-        
-      </div>
-      </div>
-      <div ref="{{ revealRef }}" data-delay="0" style="opacity: 0; transform: translateY(24px); display: flex;">
-      <div style="flex: 1; display: flex; flex-direction: column; padding: 28px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);">
-        <div style="display: flex; align-items: center; gap: 10px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #E8552E;"></span><span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #1B3AA0;">04</span></div>
-        <h3 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; margin-top: 18px;">Resources worth your time</h3>
-        <p style="font-size: 15px; line-height: 1.6; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 10px; flex: 1;">Stop losing hours to research. We gather vetted courses, tested tools and articles filtered for women building and leading businesses, plus a growing library of agent skills and templates. Everything is checked before it reaches you.</p>
-        
-      </div>
-      </div>
-      <div ref="{{ revealRef }}" data-delay="90" style="opacity: 0; transform: translateY(24px); display: flex;">
-      <div style="flex: 1; display: flex; flex-direction: column; padding: 28px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);">
-        <div style="display: flex; align-items: center; gap: 10px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #E8552E;"></span><span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #1B3AA0;">05</span></div>
-        <h3 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; margin-top: 18px;">Grants matched to you</h3>
-        <p style="font-size: 15px; line-height: 1.6; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 10px; flex: 1;">Stop hunting for funding calls one website at a time. Our grant platform lets you filter open calls by country, stage and topic, and a monthly roundup brings the most relevant ones to you, so good opportunities don't slip past.</p>
-        
-      </div>
-      </div>
-      <div ref="{{ revealRef }}" data-delay="180" style="opacity: 0; transform: translateY(24px); display: flex;">
-      <div style="flex: 1; display: flex; flex-direction: column; padding: 28px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);">
-        <div style="display: flex; align-items: center; gap: 10px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #E8552E;"></span><span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #1B3AA0;">06</span></div>
-        <h3 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; margin-top: 18px;">Investors in the room</h3>
-        <p style="font-size: 15px; line-height: 1.6; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 10px; flex: 1;">Get in front of people who can fund your next step. You get access to our network of VCs and angel investors, and you join pitch sessions where you practise and get honest feedback before the conversations that count.</p>
-        
-      </div>
-      </div>
-    </div>
+    <div class="zr-vals"><div class="zr-val" ref="{{ revealRef }}" data-delay="0" style="opacity: 0; transform: translateY(24px);"><div class="zr-val-n">01</div><h3>Learn weekly in small groups</h3><ul><li>Weekly live sessions, all recorded</li><li>Small groups, so everyone gets to speak</li><li>A buddy and regular check-ins</li><li>A hands-on challenge, shared for feedback</li></ul></div><div class="zr-val" ref="{{ revealRef }}" data-delay="90" style="opacity: 0; transform: translateY(24px);"><div class="zr-val-n">02</div><h3>Build agents that work for you</h3><ul><li>The principles behind how agents are built</li><li>A working agent example with every topic</li><li>How to make agents work together</li><li>Skills that transfer to any problem</li></ul></div><div class="zr-val" ref="{{ revealRef }}" data-delay="180" style="opacity: 0; transform: translateY(24px);"><div class="zr-val-n">03</div><h3>Use AI responsibly</h3><ul><li>A draft AI policy for your organization</li><li>The EU AI Act in plain language</li><li>Privacy-first European tools, plus the big names</li><li>Ways of working your team can trust</li></ul></div><div class="zr-val" ref="{{ revealRef }}" data-delay="0" style="opacity: 0; transform: translateY(24px);"><div class="zr-val-n">04</div><h3>Resources worth your time</h3><ul><li>Vetted courses and tested tools</li><li>Articles picked for women leading businesses</li><li>A growing library of agent skills</li><li>Everything checked before it reaches you</li></ul></div><div class="zr-val" ref="{{ revealRef }}" data-delay="90" style="opacity: 0; transform: translateY(24px);"><div class="zr-val-n">05</div><h3>Grants matched to you</h3><ul><li>Filter open calls by country, stage and topic</li><li>A monthly roundup of the best calls</li><li>Funding that fits your company</li><li>No more hunting site by site</li></ul></div><div class="zr-val" ref="{{ revealRef }}" data-delay="180" style="opacity: 0; transform: translateY(24px);"><div class="zr-val-n">06</div><h3>Investors in the room</h3><ul><li>Our network of VCs and angel investors</li><li>Pitch sessions to practise your story</li><li>Honest feedback on your pitch, before it really counts</li><li>A step closer to people who can fund you</li></ul></div></div>
   </section>
 
+  <section class="zr-gift-sec" aria-label="Holiday gift: bring a friend at half price">
+    <div class="zr-gift" ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px);">
+      <div class="zr-gift-snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="zr-gift-ic" aria-hidden="true"><div class="zr-box"><div class="zr-box-lid"></div><div class="zr-box-body"></div><div class="zr-box-bow"><i></i><i></i></div></div><span class="zr-spark">✦</span></div>
+      <div class="zr-gift-copy">
+        <h2>Give yourself and a friend <em>the gift of AI</em></h2>
+        <p>Join the Inner Circle and give a friend her first month or year at half price. A one-time gift, no subscription for her.</p>
+      </div>
+      <a class="zr-gift-cta" href="/inner-circle-checkout?offer=pair">Join with a friend <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
   <section class="zr-fit-sec" aria-label="Is the Inner Circle for you">
     <div class="zr-fit-in">
       <div class="zr-fit-card zr-fit-pain" ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px);">
         <h2>Sound <em>familiar?</em></h2>
-        <ul class="zr-fit-list"><li><span class="zr-fit-ic" aria-hidden="true">✕</span><span>You’ve saved a hundred AI posts and watched hours of YouTube videos, but seen very little progress</span></li><li><span class="zr-fit-ic" aria-hidden="true">✕</span><span>You use ChatGPT for emails, but your business still runs on you</span></li><li><span class="zr-fit-ic" aria-hidden="true">✕</span><span>You’re not sure which tools are worth paying for, or whether your team uses AI safely</span></li><li><span class="zr-fit-ic" aria-hidden="true">✕</span><span>You’re figuring it out alone, with nobody to ask</span></li></ul>
+        <ul class="zr-fit-list"><li><span class="zr-fit-ic" aria-hidden="true">✕</span><span>You’ve saved a hundred AI posts and watched hours of YouTube videos, but seen very little progress</span></li><li><span class="zr-fit-ic" aria-hidden="true">✕</span><span>You use ChatGPT for emails, but your business still runs on you</span></li><li><span class="zr-fit-ic" aria-hidden="true">✕</span><span>You’ve tried a few platforms, but they only offer pre-recorded videos, with no chance to ask questions or build live together</span></li><li><span class="zr-fit-ic" aria-hidden="true">✕</span><span>You’re figuring it out alone, with nobody to ask</span></li></ul>
         <p class="zr-fit-nod">If you nodded even once, <em>this is for you</em></p>
-        <p class="zr-fit-whoin"><strong style="font-weight: 600;">Who it’s for:</strong> women founders, CEOs and leaders who want AI to give them back time and grow their business, wherever they’re based. No technical background needed.</p>
       </div>
       <div class="zr-fit-card zr-fit-inside" ref="{{ revealRef }}" data-delay="140" style="opacity: 0; transform: translateY(24px);">
-        <h2>What’s <em>inside</em></h2>
-        <ul class="zr-fit-list"><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>A live session every week in small groups, building alongside the ZORYA founders, Maja and Sara. Every session is recorded</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>A new bottleneck every two weeks, picked from what our members actually need solved: inbox triage, lead follow-up, proposals, reporting</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>Practical workflows you build for your own business, with guest experts when a topic needs one</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>A monthly challenge and a buddy who checks you actually shipped it</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>Your own AI Second Brain and first agents within 90 days</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>A draft AI policy you can adapt for your team</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>Grants and funding calls matched to your company, and investors in the room</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>A vetted library of courses, templates and tools, so you stop losing hours to research</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>The tools you already know, Claude, ChatGPT and Gemini, plus European open-source models</span></li></ul>
+        <h2>Why the <em>Inner Circle</em></h2>
+        <ul class="zr-fit-list"><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>Hours back every week, because the repetitive work runs without you</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>The confidence to lead AI decisions in your business, instead of nodding along</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>Systems you built yourself and understand, not tools you’re afraid to touch</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>A sisterhood of women who answer when you’re stuck and cheer when you ship</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>Funding doors that used to feel closed: grants matched to you and investors in the room</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>A business that keeps moving, even on the days you step away</span></li></ul>
       </div>
     </div>
-    <div class="zr-fit-who">
+    <div class="zr-fit-who zr-fit-forbox" ref="{{ revealRef }}" data-delay="220" style="opacity: 0; transform: translateY(24px);">
+      <div class="zr-fit-fortxt"><p>The Inner Circle was built for women founders, CEOs and leaders who want AI to give them back time and grow their business, wherever they’re based. No technical background needed.</p></div>
       <a class="zr-fit-cta" href="#apply">Become a founding member <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
   <section style="background: #EDF1FB; padding: 96px clamp(56px, 8vw, 112px);">
     <div style="max-width: 1400px; margin: 0 auto;">
-      <h2 ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px); font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 0; text-wrap: balance;">A steady <em style="font-style: italic; color: #E8552E;">rhythm</em></h2>
-      <div data-thread="1" style="position: relative; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 48px;">
+      <h2 ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px); font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 0; text-wrap: balance;">From AI-curious to <em style="font-style: italic; color: #E8552E;">AI expert</em></h2>
+      <p ref="{{ revealRef }}" data-delay="80" style="opacity: 0; transform: translateY(24px); font-size: 17px; line-height: 1.6; color: #1B3AA0; margin: 16px 0 0; max-width: 620px;">Where you start, and the journey we take you on</p>
+      <div data-thread="1" style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 48px;">
         <div data-thread-line="1" style="position: absolute; left: 0; right: 0; top: 6px; height: 1px; background: #E8552E;"></div>
-        <div data-thread-item="1" ref="{{ revealRef }}" data-delay="0" style="opacity: 0; transform: translateY(24px); position: relative; display: flex; flex-direction: column; gap: 18px;"><span style="flex: none; width: 13px; height: 13px; border-radius: 50%; background: #E8552E; box-shadow: 0 0 0 5px #F4F0E2;"></span><div style="flex: 1; padding: 24px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);"><div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #E8552E;">Every week</div><h3 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; font-size: 22px; margin-top: 12px;">Live sessions</h3><p style="font-size: 15px; line-height: 1.6; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 8px;">Learn together live, with breakout groups and a safe space to experiment and ask questions. Our open office hours to help you if you get stuck.</p></div></div>
-        <div data-thread-item="1" ref="{{ revealRef }}" data-delay="110" style="opacity: 0; transform: translateY(24px); position: relative; display: flex; flex-direction: column; gap: 18px;"><span style="flex: none; width: 13px; height: 13px; border-radius: 50%; background: #E8552E; box-shadow: 0 0 0 5px #F4F0E2;"></span><div style="flex: 1; padding: 24px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);"><div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #E8552E;">Every two weeks</div><h3 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; font-size: 22px; margin-top: 12px;">New topics</h3><p style="font-size: 15px; line-height: 1.6; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 8px;">Biggest business bottlenecks tackled with AI. Taught by the founders of Zorya AI, with expert guests.&nbsp;</p></div></div>
-        <div data-thread-item="1" ref="{{ revealRef }}" data-delay="220" style="opacity: 0; transform: translateY(24px); position: relative; display: flex; flex-direction: column; gap: 18px;"><span style="flex: none; width: 13px; height: 13px; border-radius: 50%; background: #E8552E; box-shadow: 0 0 0 5px #F4F0E2;"></span><div style="flex: 1; padding: 24px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);"><div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #E8552E;">Every month</div><h3 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; font-size: 22px; margin-top: 12px;">Challenges</h3><p style="font-size: 15px; line-height: 1.6; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 8px;">A hands-on challenge to put what you learned into practice. Your buddy is there to lean on as you figure it out.</p></div></div>
+        <div data-thread-item="1" ref="{{ revealRef }}" data-delay="0" style="opacity: 0; transform: translateY(24px); position: relative; display: flex; flex-direction: column; gap: 18px;"><span style="flex: none; width: 13px; height: 13px; border-radius: 50%; background: #E8552E; box-shadow: 0 0 0 5px #EDF1FB;"></span><div style="flex: 1; padding: 24px; border-radius: 16px; background: #fff; color: #1B3AA0; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);"><div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #E8552E;">Day one</div><h3 style="font-family: 'Newsreader', serif; font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; margin: 0; font-size: 22px; margin-top: 12px;">Where you start</h3><p style="font-size: 15px; line-height: 1.6; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 8px;">You use ChatGPT here and there, but your business still runs on you. No technical background needed, just curiosity.</p></div></div>
+        <div data-thread-item="1" ref="{{ revealRef }}" data-delay="110" style="opacity: 0; transform: translateY(24px); position: relative; display: flex; flex-direction: column; gap: 18px;"><span style="flex: none; width: 13px; height: 13px; border-radius: 50%; background: #E8552E; box-shadow: 0 0 0 5px #EDF1FB;"></span><div style="flex: 1; padding: 24px; border-radius: 16px; background: #fff; color: #1B3AA0; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);"><div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #E8552E;">Your first weeks</div><h3 style="font-family: 'Newsreader', serif; font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; margin: 0; font-size: 22px; margin-top: 12px;">Find your footing</h3><p style="font-size: 15px; line-height: 1.6; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 8px;">You meet your buddy and your group, draft your company AI policy and pick the first bottleneck you want AI to take off your plate.</p></div></div>
+        <div data-thread-item="1" ref="{{ revealRef }}" data-delay="220" style="opacity: 0; transform: translateY(24px); position: relative; display: flex; flex-direction: column; gap: 18px;"><span style="flex: none; width: 13px; height: 13px; border-radius: 50%; background: #E8552E; box-shadow: 0 0 0 5px #EDF1FB;"></span><div style="flex: 1; padding: 24px; border-radius: 16px; background: #fff; color: #1B3AA0; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);"><div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #E8552E;">Every week after</div><h3 style="font-family: 'Newsreader', serif; font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; margin: 0; font-size: 22px; margin-top: 12px;">Build your systems</h3><p style="font-size: 15px; line-height: 1.6; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 8px;">You build live with the founders of ZORYA and guest experts. Agents take over repetitive work, your Second Brain ties it together, and challenges help it stick.</p></div></div>
+        <div data-thread-item="1" ref="{{ revealRef }}" data-delay="330" style="opacity: 0; transform: translateY(24px); position: relative; display: flex; flex-direction: column; gap: 18px;"><span style="flex: none; width: 13px; height: 13px; border-radius: 50%; background: #E8552E; box-shadow: 0 0 0 5px #EDF1FB;"></span><div style="flex: 1; padding: 24px; border-radius: 16px; background: #1B3AA0; color: #FBF9F2; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);"><div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #FFD500;">Where you're headed</div><h3 style="font-family: 'Newsreader', serif; font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; margin: 0; font-size: 22px; margin-top: 12px;">Lead with AI</h3><p style="font-size: 15px; line-height: 1.6; color: #FBF9F2; margin: 0; text-wrap: pretty; margin-top: 8px;">You understand the systems you built, lead AI decisions with confidence and solve new problems with AI on your own. You're the AI expert in the room.</p></div></div>
       </div>
     </div>
   </section>
@@ -344,20 +423,13 @@
     </div>
   </section>
 
-  <section style="padding: 56px clamp(56px, 8vw, 112px); max-width: 1400px; margin: 0 auto;">
-    <div style="max-width: 760px;">
-      <h2 ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px); font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 0; text-wrap: balance;">Not another <em style="font-style: italic; color: #E8552E;">course</em></h2>
-      <p ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px); font-size: 17px; line-height: 1.62; color: #1B3AA0; margin: 16px 0 0;">Compared with other learning platforms and communities.</p>
-    </div>
-    <div ref="{{ revealRef }}" style="margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); opacity: 0; transform: translateY(24px);">
-      <div style="padding: 12px 20px; background: #EDF1FB; color: #1B3AA0; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;">Zorya Inner Circle</div><div style="padding: 12px 20px; color: #1B3AA0; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;">Other courses and communities</div>
-      <div style="padding: 10px 20px; background: #EDF1FB; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty; transition: background 160ms;" style-hover="background: #DDE4F6;"><strong style="font-weight: 500;">Format.</strong> A monthly membership with a live session every week and a new topic every two weeks, so your skills keep up as the tools change.</div><div style="padding: 10px 20px; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty;">A fixed programme of 6 to 12 weeks. When it ends, the teaching and the community end with it.</div>
-      <div style="padding: 10px 20px; background: #EDF1FB; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty; transition: background 160ms;" style-hover="background: #DDE4F6;"><strong style="font-weight: 500;">Skills.</strong> You learn the principles behind agents, so you can build your own for any task and keep them working when models change.</div><div style="padding: 10px 20px; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty;">You receive prompt libraries and templates, and you depend on someone updating them for you.</div>
-      <div style="padding: 10px 20px; background: #EDF1FB; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty; transition: background 160ms;" style-hover="background: #DDE4F6;"><strong style="font-weight: 500;">AI policy.</strong> In week 1 you draft a company AI policy, and it stays part of how you work every day.</div><div style="padding: 10px 20px; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty;">Governance is one optional module, usually covered once near the end.</div>
-      <div style="padding: 10px 20px; background: #EDF1FB; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty; transition: background 160ms;" style-hover="background: #DDE4F6;"><strong style="font-weight: 500;">Employer.</strong> We give you a business case and talking points to ask your employer to fund your seat.</div><div style="padding: 10px 20px; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty;">No help with asking your employer to pay, so the full cost falls on you.</div>
-      <div style="padding: 10px 20px; background: #EDF1FB; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty; transition: background 160ms;" style-hover="background: #DDE4F6;"><strong style="font-weight: 500;">Second Brain.</strong> You build a working dashboard of your tasks, goals and milestones that your agents read from, and you can share it with your team.</div><div style="padding: 10px 20px; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty;">A folder of notes or a generic workspace that you set up alone, if it exists at all.</div>
-      <div style="padding: 10px 20px; background: #EDF1FB; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty; transition: background 160ms;" style-hover="background: #DDE4F6;"><strong style="font-weight: 500;">Network.</strong> You learn beside leaders who face the same problems. They become your advisory board, with investors in the room.</div><div style="padding: 10px 20px; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty;">A cohort that disbands when the course ends.</div>
-      <div style="padding: 10px 20px; background: #EDF1FB; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty; transition: background 160ms;" style-hover="background: #DDE4F6;"><strong style="font-weight: 500;">Models.</strong> You work with the most common tools, like Claude, ChatGPT and Gemini, and explore European open-source models, so what you build is not tied to one vendor.</div><div style="padding: 10px 20px; border-top: 1px solid rgba(20,32,92,0.1); font-size: 14px; line-height: 1.45; color: #1B3AA0; text-wrap: pretty;">Mostly taught on ChatGPT, so your skills are tied to one tool.</div>
+  <section class="zr-prog" aria-label="The program in detail">
+    <div class="zr-prog-in">
+      <div class="zr-prog-head">
+        <h2 ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px);">The program, <em>in detail</em></h2>
+        <p ref="{{ revealRef }}" data-delay="100" style="opacity: 0; transform: translateY(24px);">Everything you can expect as a member, from your first week onwards.</p>
+      </div>
+      <div class="zr-prog-list"><div class="zr-prog-col" ref="{{ revealRef }}" data-delay="160" style="opacity: 0; transform: translateY(24px);"><details class="zr-prog-row"><summary><span class="zr-prog-k">Weekly live session</span><span class="zr-prog-x" aria-hidden="true"></span></summary><div class="zr-prog-v">A live session every week on a hands-on topic. You build alongside us and ask questions as you go, so you leave with something that works. You also get a buddy to keep you on track, and a challenge every two weeks to put what you learned into practice.</div></details><details class="zr-prog-row"><summary><span class="zr-prog-k">Learn from experts</span><span class="zr-prog-x" aria-hidden="true"></span></summary><div class="zr-prog-v">Learn from the founders of ZORYA, Maja and Sara, and impressive guest experts who run AI-native companies themselves. You get what works in practice, not theory. Every session is recorded.</div></details><details class="zr-prog-row"><summary><span class="zr-prog-k">Solve your bottlenecks</span><span class="zr-prog-x" aria-hidden="true"></span></summary><div class="zr-prog-v">Topics come from what members need solved, like inbox triage, lead follow-up, proposals and reporting. You build for your own business, not generic exercises.</div></details><details class="zr-prog-row"><summary><span class="zr-prog-k">Implement agents</span><span class="zr-prog-x" aria-hidden="true"></span></summary><div class="zr-prog-v">The principles behind how agents work, so you can build your own for any task and keep them working when models change.</div></details><details class="zr-prog-row"><summary><span class="zr-prog-k">Second Brain</span><span class="zr-prog-x" aria-hidden="true"></span></summary><div class="zr-prog-v">A dashboard of your tasks, goals and milestones that your agents read from, and that your team can use too.</div></details></div><div class="zr-prog-col" ref="{{ revealRef }}" data-delay="250" style="opacity: 0; transform: translateY(24px);"><details class="zr-prog-row"><summary><span class="zr-prog-k">AI ethics &amp; policy</span><span class="zr-prog-x" aria-hidden="true"></span></summary><div class="zr-prog-v">You learn to use AI ethically and draft an AI policy for your company in your first week, so everyone knows how to use it safely from the start.</div></details><details class="zr-prog-row"><summary><span class="zr-prog-k">Get funding</span><span class="zr-prog-x" aria-hidden="true"></span></summary><div class="zr-prog-v">Grants matched to your company, plus pitch sessions with our network of VCs and angel investors.</div></details><details class="zr-prog-row"><summary><span class="zr-prog-k">Your employer</span><span class="zr-prog-x" aria-hidden="true"></span></summary><div class="zr-prog-v">A ready-made business case and talking points to ask your employer to fund your seat.</div></details><details class="zr-prog-row"><summary><span class="zr-prog-k">Exclusive network</span><span class="zr-prog-x" aria-hidden="true"></span></summary><div class="zr-prog-v">Leaders who face the same problems as you, and who become your advisory board.</div></details><details class="zr-prog-row"><summary><span class="zr-prog-k">Proven solutions</span><span class="zr-prog-x" aria-hidden="true"></span></summary><div class="zr-prog-v">We work with Claude, ChatGPT and Gemini, plus European open-source models, and teach you systems thinking, so you can solve any problem with AI going forward.</div></details></div></div>
     </div>
   </section>
 
@@ -388,7 +460,8 @@
   <section id="pricing" style="background: #EDF1FB; padding: 96px clamp(56px, 8vw, 112px);">
     <div style="max-width: 1400px; margin: 0 auto;">
       <h2 ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px); font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 0; text-wrap: balance;">Founding price, <em style="font-style: italic; color: #E8552E;">locked for life</em></h2>
-      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px;">
+      <p ref="{{ revealRef }}" data-delay="80" style="opacity: 0; transform: translateY(24px); font-size: 18px; line-height: 1.6; color: #1B3AA0; margin: 14px 0 0;">We start on <strong style="font-weight: 600;">Monday 4 January 2027</strong>. Join now and you're in from day one.</p>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px;">
         <div style="display: flex; flex-direction: column; padding: 28px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);">
           <div style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #E8552E;">Monthly · Founding price</div>
           <div style="font-family: 'Newsreader', serif; font-weight: 300; font-size: 60px; line-height: 1; letter-spacing: -0.025em; margin-top: 20px;">€49<span style="font-family: 'DM Sans', sans-serif; font-size: 16px; letter-spacing: 0; color: #1B3AA0;"> / month</span></div>
@@ -408,10 +481,10 @@
           <p style="margin: 24px 0 0;"><a href="/accelerator" style="font-size: 15px; color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #E8552E;">See the Accelerator →</a></p>
         </div>
       </div>
-      <!-- 1+1 holiday box: hidden until the 1+1 offer is ready. Change false to true to show it again. -->
-      <sc-if value="{{ false }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 16px; padding: 26px 30px; border-radius: 16px; background: #C8401A;">
+      <!-- 1+1 holiday box: shown while the offer runs (until 31 Dec). Change true to false to hide it. -->
+      <sc-if value="{{ true }}" hint-placeholder-val="{{ true }}"><div style="margin-top: 16px; padding: 26px 30px; border-radius: 16px; background: radial-gradient(120% 160% at 90% 0%, #3456C8 0%, #1B3AA0 55%, #14205C 100%);">
         <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FBF9F2;"><span aria-hidden="true">🎄🎁</span> Holiday gift</div>
-        <p style="font-size: 16px; line-height: 1.6; color: #FBF9F2; margin: 10px 0 0; text-wrap: pretty;"><strong style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 24px; line-height: 1.25; display: block; margin-bottom: 6px;">Give yourself and a friend the gift of working smarter with AI.</strong>Join the Inner Circle and bring a friend at half price. You pay €49 a month and she pays €24.50, or €490 and €245 for a year. <a href="/inner-circle-checkout?offer=pair" style="color: #FBF9F2; font-weight: 500; border-bottom: 1px solid rgba(251,249,242,0.7);" style-hover="border-color: #FBF9F2;">Join with a friend →</a></p>
+        <p style="font-size: 16px; line-height: 1.6; color: #FBF9F2; margin: 10px 0 0; text-wrap: pretty;"><strong style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 24px; line-height: 1.25; display: block; margin-bottom: 6px;">Give yourself and a friend the gift of working smarter with AI</strong>Join the Inner Circle and bring a friend at half price. You pay €49 a month and she pays €24.50, or €490 and €245 for a year. <a href="/inner-circle-checkout?offer=pair" style="color: #FBF9F2; font-weight: 500; border-bottom: 1px solid rgba(251,249,242,0.7);" style-hover="border-color: #FBF9F2;">Join with a friend →</a></p>
       </div></sc-if>
     </div>
   </section>
@@ -456,7 +529,7 @@
     <div class="zr-join" style="max-width: 1400px; margin: 0 auto; border-radius: 32px; overflow: hidden; background: #1B3AA0; padding: clamp(32px, 4vw, 48px) clamp(28px, 4vw, 56px);">
       <div>
         <h2 ref="{{ revealRef }}" style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; color: #FBF9F2; margin: 0; opacity: 0; transform: translateY(24px);">Become a <em style="font-style: italic; color: #FFD500;">founding member</em></h2>
-        <div style="font-size: 15px; color: #DCE3F7; margin-top: 12px; line-height: 1.5;">Founding price, locked for life<br>We start on 4 January 2027</div>
+        <div style="font-size: 15px; color: #DCE3F7; margin-top: 12px; line-height: 1.5;">Founding price, locked for life<br>We start on Monday 4 January 2027</div>
       </div>
       <div style="width: 100%; max-width: 360px;">
         <div role="group" aria-label="Billing" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 4px; border-radius: 999px; background: rgba(251,249,242,0.12);">
@@ -491,7 +564,7 @@
           <p>Tips, events and stories in your inbox. No spam.</p>
         </div>
       </div>
-      <div class="zf-bar"><span>© 2026 ZORYA AI</span><span class="zf-legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/imprint">Imprint</a></span></div>
+      <div class="zf-bar"><span>© 2026 ZORYA AI</span><span class="zf-legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/imprint">Imprint</a><a href="#cookie-settings">Cookie settings</a></span></div>
     </div>
   </footer>
 </div>

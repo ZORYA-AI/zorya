@@ -274,6 +274,7 @@
   }
 
   function placeMini() {
+    ensureStyle();
     var footer = q('footer');
     if (!footer || footer.querySelector('.zrnl-mini')) return;
     var slot = footer.querySelector('[data-zrnl-foot]');
@@ -302,8 +303,14 @@
     requestAnimationFrame(function () { requestAnimationFrame(function () { if (!cardVisible) floatEl.classList.add('zrnl-show'); }); });
   }
 
+  // Some pages rebuild the whole document after loading (bundled pages), which drops our styles; put them back when needed.
+  function ensureStyle() {
+    if (document.getElementById('zrnl-style')) return;
+    var style = document.createElement('style'); style.id = 'zrnl-style'; style.textContent = css; (document.head || document.documentElement).appendChild(style);
+  }
+
   function start() {
-    var style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
+    ensureStyle();
     setTimeout(function () {
       if (isCardPage) placeCard();
       placeMini();

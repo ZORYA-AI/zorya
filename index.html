@@ -2,6 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Google Tag Manager, with Consent Mode: nothing is tracked until the visitor accepts cookies -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){var c=null;try{c=localStorage.getItem('zr_consent');}catch(e){}var g=c==='granted'?'granted':'denied';
+  gtag('consent','default',{ad_storage:g,analytics_storage:g,ad_user_data:g,ad_personalization:g,functionality_storage:'granted',security_storage:'granted',wait_for_update:500});})();
+  gtag('js', new Date());
+  dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TBC8VBRJ"></script>
+<script defer src="/cookie-consent.js"></script>
+<!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1B3AA0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -260,6 +272,51 @@
    .zr-body{max-width:400px}
    .zr-glass{position:absolute;right:60px;bottom:auto;top:500px;width:300px;margin:0}
   }
+
+
+.zr-gift-sec{padding:24px clamp(56px,8vw,112px)}
+.zr-gift{position:relative;overflow:hidden;max-width:1400px;margin:0 auto;border-radius:24px;background:radial-gradient(120% 160% at 90% 0%,#3456C8 0%,#1B3AA0 55%,#14205C 100%);color:#FBF9F2;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center;padding:36px 40px}
+.zr-gift>*:not(.zr-gift-snow){position:relative;z-index:1}
+.zr-gift-ic{position:relative;width:64px;height:64px}
+.zr-box{position:absolute;left:4px;bottom:2px;width:56px;animation:zrBob 4s ease-in-out infinite}
+.zr-box-body{height:0;padding-bottom:78%;border-radius:5px;background:#E8552E;background-image:linear-gradient(90deg,transparent 42%,#FFD500 42%,#FFD500 58%,transparent 58%)}
+.zr-box-lid{height:11px;margin:0 -4px 2px;border-radius:4px;background:#C8401A;background-image:linear-gradient(90deg,transparent 42%,#FFD500 42%,#FFD500 58%,transparent 58%)}
+.zr-box-bow{position:absolute;left:50%;top:-11px;transform:translateX(-50%);width:26px;height:13px}
+.zr-box-bow i{position:absolute;top:0;width:12px;height:11px;border:3px solid #FFD500;border-radius:50%/60% 60% 40% 40%}
+.zr-box-bow i:first-child{left:0;transform:rotate(-18deg)}
+.zr-box-bow i:last-child{right:0;transform:rotate(18deg)}
+.zr-spark{position:absolute;right:-4px;top:-2px;color:#FFD500;font-size:14px;animation:zrTwinkle 2.6s ease-in-out infinite}
+.zr-gift-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:rgba(251,249,242,.14);box-shadow:inset 0 0 0 1px rgba(251,249,242,.26);font-size:12px;font-weight:500}
+.zr-gift h2{font-family:'Newsreader',serif;font-weight:300;font-size:clamp(24px,2.2vw,30px);line-height:1.1;letter-spacing:-0.02em;margin:0;color:#FBF9F2}
+.zr-gift h2 em{font-style:italic;color:#FFD500}
+.zr-gift p{margin:10px 0 0;font-size:15px;line-height:1.5;color:rgba(251,249,242,.88);max-width:560px}
+.zr-gift-prices{display:flex;align-items:center;gap:10px}
+.zr-gift-tag{display:flex;flex-direction:column;padding:9px 14px;border-radius:14px;background:rgba(251,249,242,.12);box-shadow:inset 0 0 0 1px rgba(251,249,242,.24);line-height:1.15}
+.zr-gift-tag span{font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;opacity:.85}
+.zr-gift-tag strong{font-family:'Newsreader',serif;font-weight:400;font-size:24px}
+.zr-gift-tag small{font-size:12px;opacity:.85}
+.zr-gift-tag-her{background:#FBF9F2;color:#1B3AA0;box-shadow:none}
+.zr-gift-tag-her span,.zr-gift-tag-her small{opacity:1}
+.zr-gift-plus{font-family:'Newsreader',serif;font-size:22px;color:#FFD500}
+.zr-gift-cta{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;background:#FFD500;color:#1B3AA0 !important;font-size:15px;font-weight:600;white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.zr-gift-cta:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.zr-gift-snow{position:absolute;inset:0;pointer-events:none;z-index:0}
+.zr-gift-snow i{position:absolute;top:-8px;width:4px;height:4px;border-radius:50%;background:rgba(251,249,242,.5);animation:zrSnow linear infinite}
+.zr-gift-snow i:nth-child(1){left:6%;animation-duration:7s}
+.zr-gift-snow i:nth-child(2){left:16%;animation-duration:9s;animation-delay:-3s;width:3px;height:3px}
+.zr-gift-snow i:nth-child(3){left:27%;animation-duration:8s;animation-delay:-5s}
+.zr-gift-snow i:nth-child(4){left:38%;animation-duration:10s;animation-delay:-2s;width:3px;height:3px}
+.zr-gift-snow i:nth-child(5){left:49%;animation-duration:8.5s;animation-delay:-6s;width:5px;height:5px}
+.zr-gift-snow i:nth-child(6){left:58%;animation-duration:9.5s;animation-delay:-1s}
+.zr-gift-snow i:nth-child(7){left:67%;animation-duration:7.5s;animation-delay:-4s;width:3px;height:3px}
+.zr-gift-snow i:nth-child(8){left:76%;animation-duration:11s;animation-delay:-7s}
+.zr-gift-snow i:nth-child(9){left:86%;animation-duration:8s;animation-delay:-2.5s;width:5px;height:5px}
+.zr-gift-snow i:nth-child(10){left:95%;animation-duration:10s;animation-delay:-5.5s;width:3px;height:3px}
+@keyframes zrSnow{from{transform:translateY(0)}to{transform:translateY(240px)}}
+@keyframes zrBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}
+@keyframes zrTwinkle{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.zr-gift-snow i,.zr-box,.zr-spark{animation:none}}
+@media (max-width:760px){.zr-gift-sec{padding:20px}.zr-gift{grid-template-columns:auto 1fr;gap:16px 18px;padding:28px 24px}.zr-gift-ic{width:52px;height:52px;align-self:start}.zr-box{width:46px}.zr-gift-cta{grid-column:1/-1;justify-content:center}}
 </style>
 <script async="" src="https://tally.so/widgets/embed.js"></script>
 </helmet>
@@ -269,7 +326,7 @@
 <iframe name="wl-sink" title="Waitlist submission" style="display: none;"></iframe>
 <sc-if value="{{ true }}"><a data-sticky-cta="1" data-show="{{ stickyShow }}" href="/inner-circle-checkout" style="display: none; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; height: 52px; align-items: center; justify-content: center; border-radius: 999px; background: #1B3AA0; color: #FBF9F2; font-size: 15px; font-weight: 500; box-shadow: 0 10px 30px rgba(20,32,92,0.25);">Become a founding member</a></sc-if>
 
-    <a onClick="{{ closeMenu }}" href="/inner-circle-checkout" style="display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 10px 20px; background: #1B3AA0; color: #FBF9F2; font-size: 13px; text-align: center;" style-hover="background: #14205C;">
+    <a onClick="{{ closeMenu }}" href="/inner-circle" style="display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 10px 20px; background: #1B3AA0; color: #FBF9F2; font-size: 13px; text-align: center;" style-hover="background: #14205C;">
     <span style="font-size: 15px;"><span aria-hidden="true" style="margin-right: 8px; letter-spacing: 4px;">🎄🎁</span><strong style="font-weight: 500;">Give yourself the gift of working smarter with AI.</strong></span>
     <span style="color: #FFD500; font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap;">Become a founding member →</span>
   </a>
@@ -314,7 +371,7 @@
     </a>
   </section>
 
-  <section class="zr-partners" style="padding: 11px clamp(56px, 8vw, 112px) 59px; max-width: 1400px; margin: 0 auto;">
+    <section class="zr-partners" style="padding: 11px clamp(56px, 8vw, 112px) 59px; max-width: 1400px; margin: 0 auto;">
     <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E; text-align: center;">Partners</div>
     <div style="margin-top: 26px; padding-bottom: 40px; margin-bottom: -40px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);">
       <div style="display: flex; gap: 14px; width: max-content; animation: marquee 34s linear infinite;">
@@ -448,6 +505,17 @@
       <a class="zr-fit-cta" href="/inner-circle">See everything inside <span aria-hidden="true">→</span></a>
     </div>
   </section>
+  <section class="zr-gift-sec" aria-label="Holiday gift: bring a friend at half price">
+    <div class="zr-gift" ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px);">
+      <div class="zr-gift-snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="zr-gift-ic" aria-hidden="true"><div class="zr-box"><div class="zr-box-lid"></div><div class="zr-box-body"></div><div class="zr-box-bow"><i></i><i></i></div></div><span class="zr-spark">✦</span></div>
+      <div class="zr-gift-copy">
+        <h2>Give yourself and a friend <em>the gift of AI</em></h2>
+        <p>Join the Inner Circle and give a friend her first month or year at half price. A one-time gift, no subscription for her.</p>
+      </div>
+      <a class="zr-gift-cta" href="/inner-circle-checkout?offer=pair">Join with a friend <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
   <section aria-label="Member voices" style="padding: 72px clamp(56px, 8vw, 112px) 24px; max-width: 1400px; margin: 0 auto;">
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 32px;">
       <sc-for list="{{ voices }}" as="v" hint-placeholder-count="3">
@@ -512,7 +580,7 @@
     <div class="zr-join" style="max-width: 1400px; margin: 0 auto; border-radius: 32px; overflow: hidden; background: #1B3AA0; padding: clamp(32px, 4vw, 48px) clamp(28px, 4vw, 56px);">
       <div>
         <h2 ref="{{ revealRef }}" style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; color: #FBF9F2; margin: 0; opacity: 0; transform: translateY(24px);">Become a <em style="font-style: italic; color: #FFD500;">founding member</em></h2>
-        <div style="font-size: 15px; color: #DCE3F7; margin-top: 12px; line-height: 1.5;">Founding price, locked for life<br>We start on 4 January 2027</div>
+        <div style="font-size: 15px; color: #DCE3F7; margin-top: 12px; line-height: 1.5;">Founding price, locked for life<br>We start on Monday 4 January 2027</div>
       </div>
       <div style="width: 100%; max-width: 360px;">
         <div role="group" aria-label="Billing" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 4px; border-radius: 999px; background: rgba(251,249,242,0.12);">
@@ -546,7 +614,7 @@
           <p>Tips, events and stories in your inbox. No spam.</p>
         </div>
       </div>
-      <div class="zf-bar"><span>© 2026 ZORYA AI</span><span class="zf-legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/imprint">Imprint</a></span></div>
+      <div class="zf-bar"><span>© 2026 ZORYA AI</span><span class="zf-legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/imprint">Imprint</a><a href="#cookie-settings">Cookie settings</a></span></div>
     </div>
   </footer>
 </div>
