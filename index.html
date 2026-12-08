@@ -73,19 +73,104 @@
   header nav [data-dd-panel] { display: grid; min-width: 210px; padding: 8px; background: #fff; border-radius: 18px; box-shadow: inset 0 0 0 1px rgba(27,58,160,.10), 0 18px 40px rgba(20,32,92,.14); }
   header nav [data-dd-panel] a { display: block; padding: 10px 14px; border-radius: 12px; font-size: 15px; color: #1B3AA0; }
   header nav [data-dd-panel] a:hover { background: #EDF1FB; color: #E8552E; }
+  /* Problem band on the home page (Mission Europe layout, light) */
+  .zr-gap { background: var(--gap-bg, #FBF9F2); color: #1B3AA0; padding: clamp(64px, 8vw, 96px) clamp(22px, 8vw, 112px); }
+  .zr-gap-in { max-width: 1400px; margin: 0 auto; }
+  .zr-gap h2 { font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(31px, 3.4vw, 47px); line-height: 1.08; letter-spacing: -0.02em; margin: 0; text-wrap: balance; color: #1B3AA0; max-width: 880px; }
+  .zr-gap h2 em { font-style: italic; color: #E8552E; }
+  .zr-gap-lead { font-size: 17px; line-height: 1.6; color: #1B3AA0; margin: 18px 0 0; max-width: 720px; }
+  .zr-gap-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 56px; }
+  .zr-gap-stat { padding-top: 20px; border-top: 1px solid rgba(27,58,160,0.22); }
+  .zr-gap-num { font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(56px, 6vw, 84px); line-height: 1; letter-spacing: -0.03em; color: #E8552E; white-space: nowrap; }
+  .zr-gap-label { font-size: 17px; line-height: 1.5; color: #1B3AA0; margin: 14px 0 0; max-width: 28ch; text-wrap: pretty; }
+  @media (max-width: 760px) { .zr-gap-stats { grid-template-columns: 1fr; gap: 24px; margin-top: 36px; } }
+  /* Partners as a blue band */
+  .zr-partners { max-width: none !important; background: #1B3AA0; padding: 44px 0 48px !important; }
+  .zr-partners > div:first-child { color: #FFD500 !important; }
+  .zr-partners [style*="backdrop-filter"] { background: #FFFFFF !important; border-color: #FFFFFF !important; box-shadow: none !important; }
+  /* Tools orbit on the home page */
+  .zr-tools { position: relative; max-width: 1400px; margin: 0 auto; padding: 56px clamp(22px, 8vw, 112px) 24px; --r: 340px; --c: 92px; }
+  .zr-tools-stage { position: relative; height: calc(var(--r) + var(--c) / 2 + 24px); overflow: hidden; -webkit-mask-image: linear-gradient(to top, transparent 0, #000 70px); mask-image: linear-gradient(to top, transparent 0, #000 70px); }
+  .zr-orbit { position: absolute; left: 50%; bottom: 0; width: 0; height: 0; animation: zr-orbit 90s linear infinite; }
+  .zr-orbit::before { content: ""; position: absolute; left: calc(var(--r) * -1); top: calc(var(--r) * -1); width: calc(var(--r) * 2); height: calc(var(--r) * 2); border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(27,58,160,.12); }
+  .zr-tool { position: absolute; left: 0; top: 0; transform: rotate(var(--a)) translateX(var(--r)) rotate(calc(var(--a) * -1)); }
+  .zr-tool-in { width: var(--c); height: var(--c); margin: calc(var(--c) / -2) 0 0 calc(var(--c) / -2); border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px rgba(27,58,160,.10), 0 10px 28px rgba(20,32,92,.10); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12.5px; line-height: 1.2; color: #1B3AA0; padding: 10px; animation: zr-orbit-back 90s linear infinite; }
+  .zr-tool-in img { width: 64%; height: 64%; object-fit: contain; border-radius: 22%; }
+  .zr-tools:hover .zr-orbit, .zr-tools:hover .zr-tool-in { animation-play-state: paused; }
+  .zr-tools-title { position: absolute; left: 0; right: 0; bottom: 36px; margin: 0 auto !important; width: min(560px, calc(2 * var(--r) - var(--c) - 40px)); text-align: center; margin: 0; font-family: 'Newsreader', serif; font-weight: 300; letter-spacing: -0.02em; line-height: 1.05; font-size: clamp(34px, 4.4vw, 60px); color: #1B3AA0; text-wrap: balance; }
+  .zr-tools-title em { font-style: italic; color: #E8552E; }
+  @keyframes zr-orbit { to { transform: rotate(360deg); } }
+  @keyframes zr-orbit-back { to { transform: rotate(-360deg); } }
+  @media (max-width: 760px) { .zr-tools { --r: 138px; --c: 56px; padding-top: 32px; } .zr-tool-in { font-size: 10px; padding: 6px; } .zr-tools-title { bottom: 22px; font-size: 26px; } }
+  @media (prefers-reduced-motion: reduce) { .zr-orbit, .zr-tool-in { animation: none; } }
   @media (min-width: 1241px) and (max-width: 1360px) { header nav[data-nav] { gap: 24px !important; } }
+  .zr-join{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center}
+  .zr-join.zr-join-2{grid-template-columns:minmax(0,1.6fr) auto}
+  .zr-join-sub{font-size:15px;color:#DCE3F7;margin-top:12px;line-height:1.5}
+  .zr-join-big{font-family:'Newsreader',serif;font-weight:400;font-size:36px;line-height:1;color:#FBF9F2}
+  .zr-join-cta{display:grid;gap:10px;justify-items:center}
+  .zr-join-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 32px;white-space:nowrap;border-radius:999px;background:#FFD500;color:#1B3AA0 !important;font-size:17px;font-weight:500;transition:background .2s,transform .2s,box-shadow .2s}
+  .zr-join-btn:hover{background:#F2C500;transform:translateY(-1px);box-shadow:0 10px 22px rgba(20,32,92,.18)}
+  .zr-join-small{font-size:13.5px;line-height:1.5;color:rgba(251,249,242,.78);text-align:center}
+  .zr-join-small a{color:#FFD500;border-bottom:1px solid rgba(255,213,0,.4)}
+  .zr-join-note{max-width:1400px;margin:14px auto 0;font-size:12px;line-height:1.5;color:rgba(27,58,160,.7);text-align:center}
+  @media (max-width:1000px){ .zr-join,.zr-join.zr-join-2{grid-template-columns:1fr;text-align:center;justify-items:center} .zr-join [style*="justify-content: flex-start"]{justify-content:center!important} }
+  /* "Sound familiar? / What's inside" section */
+  .zr-fit-sec { padding: clamp(64px, 8vw, 96px) clamp(22px, 8vw, 112px); }
+  .zr-fit-in { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px; align-items: stretch; }
+  .zr-fit-card { border-radius: 28px; padding: clamp(28px, 3.4vw, 44px); }
+  .zr-fit-pain { display: flex; flex-direction: column; background: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(27,58,160,.10); color: #1B3AA0; }
+  .zr-fit-inside { background: #1B3AA0; color: #FBF9F2; }
+  .zr-fit-card h2 { font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 24px; }
+  .zr-fit-pain h2 em { font-style: italic; color: #E8552E; }
+  .zr-fit-inside h2 em { font-style: italic; color: #FFD500; }
+  .zr-fit-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .zr-fit-list li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: start; font-size: 16.5px; line-height: 1.5; }
+  .zr-fit-ic { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; line-height: 1; margin-top: 0; }
+  .zr-fit-pain .zr-fit-ic { background: #FDE8DE; color: #E8552E; }
+  .zr-fit-inside .zr-fit-ic { background: rgba(255,213,0,.16); color: #FFD500; }
+  .zr-fit-pain .zr-fit-list { gap: 18px; } .zr-fit-pain .zr-fit-list li { font-size: 17.5px; } .zr-fit-whoin { margin: auto 0 0; padding-top: 28px; font-size: 16px; line-height: 1.6; } .zr-fit-nod { margin: 26px 0 0; padding-top: 22px; border-top: 1px solid rgba(27,58,160,.14); font-family: 'Newsreader', serif; font-size: 22px; line-height: 1.3; }
+  .zr-fit-nod em { font-style: italic; color: #E8552E; }
+  .zr-fit-who { max-width: 1400px; margin: 28px auto 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 32px; }
+  .zr-fit-who p { margin: 0; font-size: 17px; line-height: 1.6; color: #1B3AA0; max-width: 760px; }
+  .zr-fit-cta { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 28px; border-radius: 999px; background: #1B3AA0; color: #FBF9F2 !important; font-size: 15px; font-weight: 500; white-space: nowrap; }
+  .zr-fit-cta:hover { background: #14205C; }
+  @media (max-width: 960px) { .zr-fit-in { grid-template-columns: 1fr; } }
+  /* Footer (blue) */
+  .zf { background: #1B3AA0; color: #FBF9F2; padding: 64px clamp(22px, 8vw, 112px) 28px; margin-top: 40px; }
+  .zf-in { max-width: 1400px; margin: 0 auto; }
+  .zf-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 0.8fr)) minmax(0, 1.7fr); gap: clamp(24px, 3vw, 48px); align-items: start; }
+  .zf-brand img { height: 30px; width: auto; display: block; }
+  .zf-brand p { margin: 14px 0 18px; font-size: 15px; line-height: 1.5; color: rgba(251,249,242,.75); max-width: 240px; }
+  .zf-li { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(251,249,242,.35); display: inline-flex; align-items: center; justify-content: center; color: #FBF9F2 !important; transition: background .2s; }
+  .zf-li:hover { background: rgba(251,249,242,.12); }
+  .zf-h { font-size: 13px; font-weight: 600; letter-spacing: .02em; margin-bottom: 14px; color: #FBF9F2; }
+  .zf-col a { display: block; font-size: 15px; line-height: 1.4; color: rgba(251,249,242,.75) !important; margin: 0 0 10px; }
+  .zf-col a:hover, .zf-legal a:hover { color: #FFD500 !important; }
+  .zf-nl-h { font-family: 'Newsreader', serif; font-weight: 300; font-size: 26px; line-height: 1.15; margin: 0 0 6px; }
+  .zf-nl-h em { font-style: italic; color: #FFD500; }
+  .zf-nl .zrnl-mini { max-width: 520px; } .zf-nl > p { margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: rgba(251,249,242,.75); }
+  .zf-bar { margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(251,249,242,.18); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: rgba(251,249,242,.75); }
+  .zf-legal a { margin-left: 18px; color: rgba(251,249,242,.75) !important; }
+  @media (max-width: 1100px) { .zf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .zf-brand, .zf-nl { grid-column: 1 / -1; } }
+  @media (max-width: 560px) { .zf { padding-top: 48px; } .zf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; } .zf-legal a { margin: 0 18px 0 0; } .zf-bar { flex-direction: column-reverse; } }
+  /* Section headings a touch bigger on phones */
+  @media (max-width: 760px) { h2:not(.zr-tools-title) { font-size: 32px !important; line-height: 1.1 !important; } }
   @media (max-width: 1240px) {
     [data-burger] { display: flex !important; }
-    header nav[data-nav][data-open="true"] [data-dd] { display: block; text-align: center; border-bottom: 1px solid rgba(27,58,160,0.16); }
-    header nav[data-nav][data-open="true"] [data-dd-top] { display: block; padding: 16px 0 4px; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #E8552E; pointer-events: none; }
+    header nav[data-nav][data-open="true"] [data-dd] { display: block; text-align: left; }
+    header nav[data-nav][data-open="true"] [data-dd-top] { display: block; padding: 13px 24px 4px; font-size: 17px; font-weight: 600; color: #1B3AA0; pointer-events: none; }
     header nav[data-nav][data-open="true"] [data-dd-top]::after { display: none; }
-    header nav[data-nav][data-open="true"] [data-dd-menu] { position: static; opacity: 1; visibility: visible; transform: none; padding: 0 0 8px; }
+    header nav[data-nav][data-open="true"] [data-dd-menu] { position: static; opacity: 1; visibility: visible; transform: none; padding: 0 0 4px; }
     header nav[data-nav][data-open="true"] [data-dd-panel] { min-width: 0; padding: 0; background: none; box-shadow: none; }
-    header nav[data-nav][data-open="true"] [data-dd-panel] a { padding: 11px 0; font-size: 16px; border-radius: 0; }
+    header nav[data-nav][data-open="true"] [data-dd-panel] a { padding: 10px 24px 10px 44px; font-size: 16px; font-weight: 400; border-radius: 0; }
     header nav[data-nav] { display: none !important; }
     header nav[data-nav][data-open="true"] { display: flex !important; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0 !important; padding: 8px 4px 20px; background: rgba(252,250,246,0.97); backdrop-filter: blur(26px) saturate(1.6); -webkit-backdrop-filter: blur(26px) saturate(1.6); border-bottom: 1px solid rgba(255,255,255,0.7); box-shadow: 0 18px 40px rgba(20,32,92,0.10); }
     header nav[data-nav][data-open="true"] > a { padding: 15px 0; font-size: 16px; border-bottom: 1px solid rgba(27,58,160,0.16); }
     header nav[data-nav][data-open="true"] > a:last-child { margin-top: 14px; border-bottom: 0; text-align: center; padding: 16px 20px; font-size: 14px; }
+    header nav[data-nav][data-open="true"] { align-items: stretch !important; background: #FBF9F2 !important; z-index: 50; padding: 12px 0 24px !important; }
+    header nav[data-nav][data-open="true"] > a { text-align: left !important; padding: 13px 24px !important; font-size: 17px !important; font-weight: 600; border-bottom: 0 !important; }
+    header nav[data-nav][data-open="true"] > a:last-child { align-self: flex-start; margin: 16px 0 0 24px; padding: 14px 24px !important; font-size: 15px !important; font-weight: 500; }
   }
   @media (max-width: 680px) {
     [style*="min-height: 560px"] { min-height: 400px !important; }
@@ -125,8 +210,6 @@
    [data-hero-glass]{order:3;position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;width:auto!important;margin:-56px 16px 0!important}
   }
   /* Founding member banner: one horizontal row on desktop, stacked on phones */
-  .zr-join{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center}
-  @media (max-width:1000px){ .zr-join{grid-template-columns:1fr;text-align:center;justify-items:center} .zr-join [style*="justify-content: flex-start"]{justify-content:center!important} }
   /* Hero text: subtext as wide as the headline (zr-fit wraps to the headline's longest line) */
   .zr-fit{width:fit-content;max-width:100%}
   .zr-fit h1{white-space:nowrap}
@@ -231,86 +314,97 @@
     </a>
   </section>
 
-  <section style="padding: 11px clamp(56px, 8vw, 112px) 59px; max-width: 1400px; margin: 0 auto;">
+  <section class="zr-partners" style="padding: 11px clamp(56px, 8vw, 112px) 59px; max-width: 1400px; margin: 0 auto;">
     <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E; text-align: center;">Partners</div>
     <div style="margin-top: 26px; padding-bottom: 40px; margin-bottom: -40px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);">
       <div style="display: flex; gap: 14px; width: max-content; animation: marquee 34s linear infinite;">
         <div style="height: 106px; padding: 16px 28px; border-radius: 14px; background: rgba(255,255,255,0.42); border: 1px solid rgba(255,255,255,0.66); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 26px rgba(20,32,92,0.05); display: flex; align-items: center; justify-content: center; flex: none;">
-          <img src="web/p1.webp" alt="TEDx" style="max-height: 30px; max-width: 170px; width: auto; height: auto; object-fit: contain; display: block;">
+          <img loading="lazy" decoding="async" src="web/p1.webp" alt="TEDx" style="max-height: 30px; max-width: 170px; width: auto; height: auto; object-fit: contain; display: block;">
         </div>
         <div style="height: 106px; padding: 16px 28px; border-radius: 14px; background: rgba(255,255,255,0.42); border: 1px solid rgba(255,255,255,0.66); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 26px rgba(20,32,92,0.05); display: flex; align-items: center; justify-content: center; flex: none;">
-          <img src="web/p3.webp" alt="Barcelona Supercomputing Center" style="max-height: 46px; max-width: 170px; width: auto; height: auto; object-fit: contain; display: block;">
+          <img loading="lazy" decoding="async" src="web/p3.webp" alt="Barcelona Supercomputing Center" style="max-height: 46px; max-width: 170px; width: auto; height: auto; object-fit: contain; display: block;">
         </div>
         <div style="height: 106px; padding: 16px 28px; border-radius: 14px; background: rgba(255,255,255,0.42); border: 1px solid rgba(255,255,255,0.66); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 26px rgba(20,32,92,0.05); display: flex; align-items: center; justify-content: center; flex: none;">
-          <img src="web/p2.webp" alt="Springer" style="max-height: 34px; max-width: 170px; width: auto; height: auto; object-fit: contain; display: block;">
+          <img loading="lazy" decoding="async" src="web/p2.webp" alt="Springer" style="max-height: 34px; max-width: 170px; width: auto; height: auto; object-fit: contain; display: block;">
         </div>
         <div style="height: 106px; padding: 4px 22px; border-radius: 14px; background: rgba(255,255,255,0.42); border: 1px solid rgba(255,255,255,0.66); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 26px rgba(20,32,92,0.05); display: flex; align-items: center; justify-content: center; flex: none;">
-          <img src="web/partner-shebloooms.webp" alt="shebloooms" style="max-height: 82px; max-width: 300px; width: auto; height: auto; object-fit: contain; display: block;">
+          <img loading="lazy" decoding="async" src="web/partner-shebloooms.webp" alt="shebloooms" style="max-height: 82px; max-width: 300px; width: auto; height: auto; object-fit: contain; display: block;">
         </div>
         <div style="height: 106px; padding: 16px 28px; border-radius: 14px; background: rgba(255,255,255,0.42); border: 1px solid rgba(255,255,255,0.66); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 26px rgba(20,32,92,0.05); display: flex; align-items: center; justify-content: center; flex: none;">
-          <img src="web/p4.webp" alt="Tech Barcelona" style="max-height: 62px; max-width: 210px; width: auto; height: auto; object-fit: contain; display: block;">
+          <img loading="lazy" decoding="async" src="web/p4.webp" alt="Tech Barcelona" style="max-height: 62px; max-width: 210px; width: auto; height: auto; object-fit: contain; display: block;">
         </div>
         <div style="height: 106px; padding: 1px 22px; border-radius: 14px; background: rgba(255,255,255,0.42); border: 1px solid rgba(255,255,255,0.66); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 26px rgba(20,32,92,0.05); display: flex; align-items: center; justify-content: center; flex: none;">
-          <img src="web/partner-fiaa.webp" alt="Frankfurt International Alumni Association" style="max-height: 104px; max-width: 210px; width: auto; height: auto; object-fit: contain; display: block;">
+          <img loading="lazy" decoding="async" src="web/partner-fiaa.webp" alt="Frankfurt International Alumni Association" style="max-height: 104px; max-width: 210px; width: auto; height: auto; object-fit: contain; display: block;">
         </div>
         <div style="height: 106px; padding: 1px 22px; border-radius: 14px; background: rgba(255,255,255,0.42); border: 1px solid rgba(255,255,255,0.66); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 26px rgba(20,32,92,0.05); display: flex; align-items: center; justify-content: center; flex: none;">
-          <img src="web/p5.webp" alt="Swiss Future Institute" style="max-height: 86px; max-width: 190px; width: auto; height: auto; object-fit: contain; display: block;">
+          <img loading="lazy" decoding="async" src="web/p5.webp" alt="Swiss Future Institute" style="max-height: 86px; max-width: 190px; width: auto; height: auto; object-fit: contain; display: block;">
         </div>
         <div style="height: 106px; padding: 16px 28px; border-radius: 14px; background: rgba(255,255,255,0.42); border: 1px solid rgba(255,255,255,0.66); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 26px rgba(20,32,92,0.05); display: flex; align-items: center; justify-content: center; flex: none;">
-          <img src="web/partner-vaeon.webp" alt="vaeon" style="max-height: 28px; max-width: 170px; width: auto; height: auto; object-fit: contain; display: block;">
+          <img loading="lazy" decoding="async" src="web/partner-vaeon.webp" alt="vaeon" style="max-height: 28px; max-width: 170px; width: auto; height: auto; object-fit: contain; display: block;">
         </div>
         <div style="height: 106px; padding: 4px 22px; border-radius: 14px; background: rgba(255,255,255,0.42); border: 1px solid rgba(255,255,255,0.66); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 26px rgba(20,32,92,0.05); display: flex; align-items: center; justify-content: center; flex: none;">
-          <img src="web/p6.webp" alt="Heute Zukunft Bauen" style="max-height: 66px; max-width: 210px; width: auto; height: auto; object-fit: contain; display: block;">
+          <img loading="lazy" decoding="async" src="web/p6.webp" alt="Heute Zukunft Bauen" style="max-height: 66px; max-width: 210px; width: auto; height: auto; object-fit: contain; display: block;">
         </div>
         <div style="height: 106px; padding: 4px 22px; border-radius: 14px; background: rgba(255,255,255,0.42); border: 1px solid rgba(255,255,255,0.66); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 26px rgba(20,32,92,0.05); display: flex; align-items: center; justify-content: center; flex: none;">
-          <img src="web/partner-halla-studio.webp" alt="halla. studio" style="max-height: 40px; max-width: 190px; width: auto; height: auto; object-fit: contain; display: block;">
+          <img loading="lazy" decoding="async" src="web/partner-halla-studio.webp" alt="halla. studio" style="max-height: 40px; max-width: 190px; width: auto; height: auto; object-fit: contain; display: block;">
         </div>
         <div style="height: 106px; padding: 4px 22px; border-radius: 14px; background: rgba(255,255,255,0.42); border: 1px solid rgba(255,255,255,0.66); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 26px rgba(20,32,92,0.05); display: flex; align-items: center; justify-content: center; flex: none;">
-          <img src="web/partner-biro-center.webp" alt="Biro Center" style="max-height: 58px; max-width: 240px; width: auto; height: auto; object-fit: contain; display: block;">
+          <img loading="lazy" decoding="async" src="web/partner-biro-center.webp" alt="Biro Center" style="max-height: 58px; max-width: 240px; width: auto; height: auto; object-fit: contain; display: block;">
         </div>
         <div style="height: 106px; padding: 16px 28px; border-radius: 14px; background: rgba(255,255,255,0.42); border: 1px solid rgba(255,255,255,0.66); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 26px rgba(20,32,92,0.05); display: flex; align-items: center; justify-content: center; flex: none;">
-          <img src="web/p1.webp" alt="TEDx" style="max-height: 30px; max-width: 170px; width: auto; height: auto; object-fit: contain; display: block;">
+          <img loading="lazy" decoding="async" src="web/p1.webp" alt="TEDx" style="max-height: 30px; max-width: 170px; width: auto; height: auto; object-fit: contain; display: block;">
         </div>
         <div style="height: 106px; padding: 16px 28px; border-radius: 14px; background: rgba(255,255,255,0.42); border: 1px solid rgba(255,255,255,0.66); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 26px rgba(20,32,92,0.05); display: flex; align-items: center; justify-content: center; flex: none;">
-          <img src="web/p3.webp" alt="Barcelona Supercomputing Center" style="max-height: 46px; max-width: 170px; width: auto; height: auto; object-fit: contain; display: block;">
+          <img loading="lazy" decoding="async" src="web/p3.webp" alt="Barcelona Supercomputing Center" style="max-height: 46px; max-width: 170px; width: auto; height: auto; object-fit: contain; display: block;">
         </div>
         <div style="height: 106px; padding: 16px 28px; border-radius: 14px; background: rgba(255,255,255,0.42); border: 1px solid rgba(255,255,255,0.66); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 26px rgba(20,32,92,0.05); display: flex; align-items: center; justify-content: center; flex: none;">
-          <img src="web/p2.webp" alt="Springer" style="max-height: 34px; max-width: 170px; width: auto; height: auto; object-fit: contain; display: block;">
+          <img loading="lazy" decoding="async" src="web/p2.webp" alt="Springer" style="max-height: 34px; max-width: 170px; width: auto; height: auto; object-fit: contain; display: block;">
         </div>
         <div style="height: 106px; padding: 4px 22px; border-radius: 14px; background: rgba(255,255,255,0.42); border: 1px solid rgba(255,255,255,0.66); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 26px rgba(20,32,92,0.05); display: flex; align-items: center; justify-content: center; flex: none;">
-          <img src="web/partner-shebloooms.webp" alt="shebloooms" style="max-height: 82px; max-width: 300px; width: auto; height: auto; object-fit: contain; display: block;">
+          <img loading="lazy" decoding="async" src="web/partner-shebloooms.webp" alt="shebloooms" style="max-height: 82px; max-width: 300px; width: auto; height: auto; object-fit: contain; display: block;">
         </div>
         <div style="height: 106px; padding: 16px 28px; border-radius: 14px; background: rgba(255,255,255,0.42); border: 1px solid rgba(255,255,255,0.66); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 26px rgba(20,32,92,0.05); display: flex; align-items: center; justify-content: center; flex: none;">
-          <img src="web/p4.webp" alt="Tech Barcelona" style="max-height: 62px; max-width: 210px; width: auto; height: auto; object-fit: contain; display: block;">
+          <img loading="lazy" decoding="async" src="web/p4.webp" alt="Tech Barcelona" style="max-height: 62px; max-width: 210px; width: auto; height: auto; object-fit: contain; display: block;">
         </div>
         <div style="height: 106px; padding: 1px 22px; border-radius: 14px; background: rgba(255,255,255,0.42); border: 1px solid rgba(255,255,255,0.66); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 26px rgba(20,32,92,0.05); display: flex; align-items: center; justify-content: center; flex: none;">
-          <img src="web/partner-fiaa.webp" alt="Frankfurt International Alumni Association" style="max-height: 104px; max-width: 210px; width: auto; height: auto; object-fit: contain; display: block;">
+          <img loading="lazy" decoding="async" src="web/partner-fiaa.webp" alt="Frankfurt International Alumni Association" style="max-height: 104px; max-width: 210px; width: auto; height: auto; object-fit: contain; display: block;">
         </div>
         <div style="height: 106px; padding: 1px 22px; border-radius: 14px; background: rgba(255,255,255,0.42); border: 1px solid rgba(255,255,255,0.66); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 26px rgba(20,32,92,0.05); display: flex; align-items: center; justify-content: center; flex: none;">
-          <img src="web/p5.webp" alt="Swiss Future Institute" style="max-height: 86px; max-width: 190px; width: auto; height: auto; object-fit: contain; display: block;">
+          <img loading="lazy" decoding="async" src="web/p5.webp" alt="Swiss Future Institute" style="max-height: 86px; max-width: 190px; width: auto; height: auto; object-fit: contain; display: block;">
         </div>
         <div style="height: 106px; padding: 16px 28px; border-radius: 14px; background: rgba(255,255,255,0.42); border: 1px solid rgba(255,255,255,0.66); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 26px rgba(20,32,92,0.05); display: flex; align-items: center; justify-content: center; flex: none;">
-          <img src="web/partner-vaeon.webp" alt="vaeon" style="max-height: 28px; max-width: 170px; width: auto; height: auto; object-fit: contain; display: block;">
+          <img loading="lazy" decoding="async" src="web/partner-vaeon.webp" alt="vaeon" style="max-height: 28px; max-width: 170px; width: auto; height: auto; object-fit: contain; display: block;">
         </div>
         <div style="height: 106px; padding: 4px 22px; border-radius: 14px; background: rgba(255,255,255,0.42); border: 1px solid rgba(255,255,255,0.66); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 26px rgba(20,32,92,0.05); display: flex; align-items: center; justify-content: center; flex: none;">
-          <img src="web/p6.webp" alt="Heute Zukunft Bauen" style="max-height: 66px; max-width: 210px; width: auto; height: auto; object-fit: contain; display: block;">
+          <img loading="lazy" decoding="async" src="web/p6.webp" alt="Heute Zukunft Bauen" style="max-height: 66px; max-width: 210px; width: auto; height: auto; object-fit: contain; display: block;">
         </div>
         <div style="height: 106px; padding: 4px 22px; border-radius: 14px; background: rgba(255,255,255,0.42); border: 1px solid rgba(255,255,255,0.66); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 26px rgba(20,32,92,0.05); display: flex; align-items: center; justify-content: center; flex: none;">
-          <img src="web/partner-halla-studio.webp" alt="halla. studio" style="max-height: 40px; max-width: 190px; width: auto; height: auto; object-fit: contain; display: block;">
+          <img loading="lazy" decoding="async" src="web/partner-halla-studio.webp" alt="halla. studio" style="max-height: 40px; max-width: 190px; width: auto; height: auto; object-fit: contain; display: block;">
         </div>
         <div style="height: 106px; padding: 4px 22px; border-radius: 14px; background: rgba(255,255,255,0.42); border: 1px solid rgba(255,255,255,0.66); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 26px rgba(20,32,92,0.05); display: flex; align-items: center; justify-content: center; flex: none;">
-          <img src="web/partner-biro-center.webp" alt="Biro Center" style="max-height: 58px; max-width: 240px; width: auto; height: auto; object-fit: contain; display: block;">
+          <img loading="lazy" decoding="async" src="web/partner-biro-center.webp" alt="Biro Center" style="max-height: 58px; max-width: 240px; width: auto; height: auto; object-fit: contain; display: block;">
         </div>
       </div>
     </div>
   </section>
 
+  <section aria-label="The gap we close" class="zr-gap">
+    <div class="zr-gap-in">
+      <h2 ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px);">Women are being <em>left behind</em></h2>
+      <p class="zr-gap-lead" ref="{{ revealRef }}" data-delay="120" style="opacity: 0; transform: translateY(24px);">AI could close the gender gap in tech, but because women are still a small minority of AI builders, the gap is widening. So we’re building our own way in.</p>
+      <div class="zr-gap-stats">
+        <div class="zr-gap-stat" ref="{{ revealRef }}" data-delay="0" style="opacity: 0; transform: translateY(24px);"><div class="zr-gap-num"><span data-count="22" data-suffix="%">22%</span></div><p class="zr-gap-label">of AI roles are held by women.</p></div>
+        <div class="zr-gap-stat" ref="{{ revealRef }}" data-delay="140" style="opacity: 0; transform: translateY(24px);"><div class="zr-gap-num"><span data-count="13" data-suffix="%">13%</span></div><p class="zr-gap-label">of executive AI roles are held by women.</p></div>
+        <div class="zr-gap-stat" ref="{{ revealRef }}" data-delay="280" style="opacity: 0; transform: translateY(24px);"><div class="zr-gap-num"><span data-count="1.3" data-decimals="1" data-suffix="%">1.3%</span></div><p class="zr-gap-label">of European VC went to all-women founding teams in 2025.</p></div>
+      </div>
+    </div>
+  </section>
   <section id="about" style="position: relative; background: #1B3AA0; color: #FBF9F2; padding: 70px clamp(56px, 8vw, 112px); overflow: hidden;">
     <div style="position: relative; max-width: 1400px; margin: 0 auto;">
       <div style="display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 64px; align-items: start;">
         <div ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px);">
           <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FFD500;">The Inner Circle</div>
-          <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 16px 0 0;">An ecosystem of female leaders</h2>
+          <h2 ref="{{ revealRef }}" style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 16px 0 0; opacity: 0; transform: translateY(24px);">An ecosystem of female leaders</h2>
         </div>
         <p ref="{{ revealRef }}" style="font-size: 17px; line-height: 1.65; color: rgba(251,249,242,0.82); margin: 6px 0 0; max-width: 620px; text-wrap: pretty; opacity: 0; transform: translateY(24px);">Most AI education is written for engineers or for beginners. The Inner Circle sits where our members actually work: making decisions about tools, teams and money with incomplete information. Education first, then advancement, then innovation.</p>
       </div>
@@ -332,8 +426,29 @@
     </div>
   </section>
 
+  <section class="zr-tools" aria-label="AI tools you learn to build with">
+    <div class="zr-tools-stage" aria-hidden="true"><div class="zr-orbit"><div class="zr-tool" style="--a: -90.0deg;"><div class="zr-tool-in"><img src="/web/tools/claude.webp" alt="Claude" loading="lazy"></div></div><div class="zr-tool" style="--a: -66.0deg;"><div class="zr-tool-in"><img src="/web/tools/chatgpt.webp" alt="ChatGPT" loading="lazy"></div></div><div class="zr-tool" style="--a: -42.0deg;"><div class="zr-tool-in"><img src="/web/tools/gemini.webp" alt="Gemini" loading="lazy"></div></div><div class="zr-tool" style="--a: -18.0deg;"><div class="zr-tool-in"><img src="/web/tools/mistral.webp" alt="Mistral" loading="lazy"></div></div><div class="zr-tool" style="--a: 6.0deg;"><div class="zr-tool-in"><img src="/web/tools/perplexity.webp" alt="Perplexity" loading="lazy"></div></div><div class="zr-tool" style="--a: 30.0deg;"><div class="zr-tool-in"><img src="/web/tools/notebooklm.webp" alt="NotebookLM" loading="lazy"></div></div><div class="zr-tool" style="--a: 54.0deg;"><div class="zr-tool-in"><img src="/web/tools/copilot.webp" alt="Microsoft Copilot" loading="lazy"></div></div><div class="zr-tool" style="--a: 78.0deg;"><div class="zr-tool-in"><img src="/web/tools/n8n.webp" alt="n8n" loading="lazy"></div></div><div class="zr-tool" style="--a: 102.0deg;"><div class="zr-tool-in"><img src="/web/tools/make.webp" alt="Make" loading="lazy"></div></div><div class="zr-tool" style="--a: 126.0deg;"><div class="zr-tool-in"><img src="/web/tools/lovable.webp" alt="Lovable" loading="lazy"></div></div><div class="zr-tool" style="--a: 150.0deg;"><div class="zr-tool-in"><img src="/web/tools/manychat.webp" alt="ManyChat" loading="lazy"></div></div><div class="zr-tool" style="--a: 174.0deg;"><div class="zr-tool-in"><img src="/web/tools/elevenlabs.webp" alt="ElevenLabs" loading="lazy"></div></div><div class="zr-tool" style="--a: 198.0deg;"><div class="zr-tool-in"><img src="/web/tools/heygen.webp" alt="HeyGen" loading="lazy"></div></div><div class="zr-tool" style="--a: 222.0deg;"><div class="zr-tool-in"><img src="/web/tools/higgsfield.webp" alt="Higgsfield" loading="lazy"></div></div><div class="zr-tool" style="--a: 246.0deg;"><div class="zr-tool-in"><img src="/web/tools/base44.webp" alt="Base44" loading="lazy"></div></div></div></div>
+    <h2 ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px);" class="zr-tools-title">Your turn to become an <em>AI builder</em></h2>
+    <p style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Tools you learn to build with: Claude, ChatGPT, Gemini, Mistral, Perplexity, NotebookLM, Microsoft Copilot, n8n, Make, Lovable, ManyChat, ElevenLabs, HeyGen, Higgsfield, Base44.</p>
+  </section>
+  <section class="zr-fit-sec" aria-label="Is the Inner Circle for you">
+    <div class="zr-fit-in">
+      <div class="zr-fit-card zr-fit-pain" ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px);">
+        <h2>Sound <em>familiar?</em></h2>
+        <ul class="zr-fit-list"><li><span class="zr-fit-ic" aria-hidden="true">✕</span><span>You’ve saved a hundred AI posts and watched hours of YouTube videos, but seen very little progress</span></li><li><span class="zr-fit-ic" aria-hidden="true">✕</span><span>You use ChatGPT for emails, but your business still runs on you</span></li><li><span class="zr-fit-ic" aria-hidden="true">✕</span><span>You’re figuring it out alone, with nobody to ask</span></li></ul>
+        <p class="zr-fit-nod">If you nodded even once, <em>this is for you</em></p>
+        <p class="zr-fit-whoin"><strong style="font-weight: 600;">Who it’s for:</strong> women founders, CEOs and leaders who want AI to give them back time, wherever they’re based. No technical background needed.</p>
+      </div>
+      <div class="zr-fit-card zr-fit-inside" ref="{{ revealRef }}" data-delay="140" style="opacity: 0; transform: translateY(24px);">
+        <h2>What’s <em>inside</em> the Inner Circle</h2>
+        <ul class="zr-fit-list"><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>A live session every week in small groups, building alongside the ZORYA founders, Maja and Sara. Every session is recorded</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>A new bottleneck every two weeks, picked from what our members actually need solved</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>Your own AI Second Brain and first agents within 90 days</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>Grants and funding calls matched to your company, and investors in the room</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>A vetted library of courses, templates and tools</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>The tools you already know, Claude, ChatGPT and Gemini, plus European open-source models</span></li></ul>
+      </div>
+    </div>
+    <div class="zr-fit-who">
+      <a class="zr-fit-cta" href="/inner-circle">See everything inside <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
   <section aria-label="Member voices" style="padding: 72px clamp(56px, 8vw, 112px) 24px; max-width: 1400px; margin: 0 auto;">
-    <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;">Voices</div>
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 32px;">
       <sc-for list="{{ voices }}" as="v" hint-placeholder-count="3">
         <figure ref="{{ revealRef }}" style="margin: 0; position: relative; display: flex; align-items: flex-end; aspect-ratio: 3/4; border-radius: 28px; overflow: hidden; padding: 12px; background-color: #F6D2C3; background-image: {{ v.bgUrl }}; background-size: cover; background-position: 50% 8%; opacity: 0; transform: translateY(24px);">
@@ -348,7 +463,7 @@
 
   <section style="padding: 65px 40px 11px; max-width: 1000px; margin: 0 auto; text-align: center;">
     <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;"><br><br>Why this matters</div>
-    <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -0.02em; margin: 18px 0 0; text-wrap: balance;">Women who become <em style="font-style: italic; color: #E8552E;">investors</em> in other women</h2>
+    <h2 ref="{{ revealRef }}" style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -0.02em; margin: 18px 0 0; text-wrap: balance; opacity: 0; transform: translateY(24px);">Women who become <em style="font-style: italic; color: #E8552E;">investors</em> in other women</h2>
     <p style="font-size: 16px; line-height: 1.65; color: #1B3AA0; margin: 22px auto 0; max-width: 620px; text-wrap: pretty;">The long game is a flywheel: founders who scale with AI, then reinvest in the next generation of women-led companies. Women lead differently, and care more about the impact on society and the planet. That is worth more today than ever.</p>
     <div style="width: 54px; height: 3px; border-radius: 2px; background: #E8552E; margin: 40px auto 0;"></div>
   </section>
@@ -360,25 +475,24 @@
 </style>
     <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px;">
       <div style="max-width: 680px;">
-        <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;">Events</div>
-        <h2 style="font-family: 'Newsreader', serif; font-weight: 300; letter-spacing: -0.02em; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; margin: 14px 0 0; text-wrap: balance;">Meet us online and in person</h2>
+        <h2 ref="{{ revealRef }}" style="font-family: 'Newsreader', serif; font-weight: 300; letter-spacing: -0.02em; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; margin: 14px 0 0; text-wrap: balance; opacity: 0; transform: translateY(24px);">Meet us online and in person</h2>
         <p style="font-size: 16px; line-height: 1.6; color: #1B3AA0; margin: 14px 0 0;">Free online masterclasses every month, and meetups with women building with AI in a growing list of cities.</p>
       </div>
       <a href="/events" style="display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(27,58,160,0.3); color: #1B3AA0; font-size: 15px; text-decoration: none; white-space: nowrap;">All events →</a>
     </div>
     <div data-zr-events="3" data-zr-style="ticket" style="margin-top: 32px;"></div>
     <div style="margin-top: 28px;"><div class="zr-evband" style="position: relative; border-radius: 28px; overflow: hidden; min-height: 320px; display: flex; align-items: flex-end; background: #1B3AA0 url(web/si-jasna.webp) center 55% / cover;">
-        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,32,92,0.88), rgba(20,32,92,0.25) 60%, rgba(20,32,92,0.05));"></div>
-        <div style="position: relative; padding: clamp(22px, 3.4vw, 40px); display: grid; gap: 16px; max-width: 760px;">
-          <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E; color: #FFD500;">Where we meet</div>
-          <div style="font-family: 'Newsreader', serif; font-weight: 300; letter-spacing: -0.02em; font-size: clamp(26px, 3vw, 40px); line-height: 1.1; color: #FBF9F2;">Started in Slovenia, growing across Europe and beyond</div>
-          <div style="display: flex; flex-wrap: wrap; gap: 10px;"><span style="display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 999px; font-size: 15px; border: 1px solid rgba(251,249,242,0.55); color: #FBF9F2; background: rgba(20,32,92,0.25);">Slovenia</span><span style="display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 999px; font-size: 15px; border: 1px solid rgba(251,249,242,0.55); color: #FBF9F2; background: rgba(20,32,92,0.25);">Germany</span><span style="display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 999px; font-size: 15px; border: 1px solid rgba(251,249,242,0.55); color: #FBF9F2; background: rgba(20,32,92,0.25);">Spain</span><span style="display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 999px; font-size: 15px; border: 1px solid rgba(251,249,242,0.55); color: #FBF9F2; background: rgba(20,32,92,0.25);">Ireland</span><span style="display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 999px; font-size: 15px; border: 1px solid rgba(251,249,242,0.55); color: #FBF9F2; background: rgba(20,32,92,0.25);">Texas, USA</span></div>
+        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,32,92,0.9), rgba(20,32,92,0.6) 55%, rgba(20,32,92,0.45));"></div>
+        <div style="position: relative; padding: clamp(22px, 3.4vw, 40px); display: grid; gap: 16px; max-width: 980px; margin: 0 auto; width: 100%; justify-items: center; text-align: center;">
+          <div style="font-family: 'Newsreader', serif; font-weight: 300; letter-spacing: -0.02em; font-size: clamp(26px, 3vw, 40px); line-height: 1.1; color: #FBF9F2;">International from day one</div>
+          <p style="margin: 0 auto; font-size: 17px; line-height: 1.6; max-width: 900px; color: #FBF9F2;">Our founders are Slovenian but live internationally, so ZORYA started simultaneously in Slovenia, Spain and Germany. In the past six months we’ve hosted several in‑person events, as well as free online masterclasses about building the ZORYA GATE Second Brain (<a href="/free-masterclass" style="color: #FBF9F2; text-decoration: underline; text-underline-offset: 3px;">join us at the next one</a>).</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;"><span style="display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 999px; font-size: 15px; border: 1px solid rgba(251,249,242,0.55); color: #FBF9F2; background: rgba(20,32,92,0.25);">Ljubljana</span><span style="display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 999px; font-size: 15px; border: 1px solid rgba(251,249,242,0.55); color: #FBF9F2; background: rgba(20,32,92,0.25);">Barcelona</span><span style="display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 999px; font-size: 15px; border: 1px solid rgba(251,249,242,0.55); color: #FBF9F2; background: rgba(20,32,92,0.25);">Frankfurt</span><span style="display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 999px; font-size: 15px; border: 1px solid rgba(251,249,242,0.55); color: #FBF9F2; background: rgba(20,32,92,0.25);">Dublin</span><span style="display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 999px; font-size: 15px; border: 1px solid rgba(251,249,242,0.55); color: #FBF9F2; background: rgba(20,32,92,0.25);">Austin, Texas</span><span style="display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 999px; font-size: 15px; border: 1px solid rgba(251,249,242,0.55); color: #FBF9F2; background: rgba(20,32,92,0.25);">Online</span></div>
         </div>
       </div></div>
   </section>
 
   <section id="faq" style="padding: 11px clamp(56px, 8vw, 112px) 74px; max-width: 900px; margin: 0 auto;">
-    <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -0.02em; margin: 0 0 40px;">Questions</h2>
+    <h2 ref="{{ revealRef }}" style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -0.02em; margin: 0 0 40px; opacity: 0; transform: translateY(24px);">Questions</h2>
     <noscript><div><h3>What is Zorya AI?</h3><p>A community of leaders and builders: women who are ready to take their future into their own hands. Not a course platform. You will find peers, live events, shared tools and people who answer when you ask.</p><h3>Who is Zorya AI for?</h3><p>Women who already carry decisions: founders, CEOs, board members, managing partners, investors and solopreneurs with a working business, plus leaders driving change inside a larger company. You do not need a technical background. What matters is that you have something real to build on.</p><h3>How do I take part?</h3><p>Two ways, both fully online. Come to the free events we host, open to everyone. Or join the Inner Circle, our online membership community, from €49 a month. The Accelerator is a separate, deeper offer for a small group each cohort.</p><h3>What do I get in the Inner Circle?</h3><p>More than a place to connect. Members get the best courses available online, resources we design specifically for them, and access to opportunities: grants, funding calls, introductions to VCs backing women-led companies, and more.</p><h3>What does the Inner Circle cost?</h3><p>Founding members pay €49 a month or €490 a year, locked for life. The free events stay free either way.</p><h3>How do you choose who joins?</h3><p>Selection is a conversation, not a payment. Every member is chosen individually. We look for shared values first: generosity, integrity, keeping people at the centre of the technology. Then readiness to build.</p><h3>Is it only for women?</h3><p>The Inner Circle is built for and by women leaders. Corporate training engagements are open to whole teams.</p></div></noscript>
     <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="5">
       <div style="border-top: 1px solid rgba(27,58,160,0.16);">
@@ -397,7 +511,7 @@
   <section id="join" style="padding: 11px clamp(56px, 8vw, 112px) 74px;">
     <div class="zr-join" style="max-width: 1400px; margin: 0 auto; border-radius: 32px; overflow: hidden; background: #1B3AA0; padding: clamp(32px, 4vw, 48px) clamp(28px, 4vw, 56px);">
       <div>
-        <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; color: #FBF9F2; margin: 0;">Become a <em style="font-style: italic; color: #FFD500;">founding member</em></h2>
+        <h2 ref="{{ revealRef }}" style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; color: #FBF9F2; margin: 0; opacity: 0; transform: translateY(24px);">Become a <em style="font-style: italic; color: #FFD500;">founding member</em></h2>
         <div style="font-size: 15px; color: #DCE3F7; margin-top: 12px; line-height: 1.5;">Founding price, locked for life<br>We start on 4 January 2027</div>
       </div>
       <div style="width: 100%; max-width: 360px;">
@@ -413,23 +527,27 @@
       </div>
       <div class="zr-join-cta"><a href="{{ heroHref }}" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 32px; white-space: nowrap; border-radius: 999px; background: #FFD500; color: #1B3AA0; transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; font-size: 17px; font-weight: 500;" style-hover="background: #F2C500; transform: translateY(-1px); box-shadow: 0 10px 22px rgba(20,32,92,0.18);">Become a founding member <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
     </div>
+    <p class="zr-join-note">By joining you agree to receive occasional emails from ZORYA AI about events and membership. Unsubscribe any time.</p>
   </section>
 
-  <footer style="padding: 6px clamp(56px, 8vw, 112px) 38px; max-width: 1400px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap; border-top: 1px solid rgba(27,58,160,0.14); padding-top: 40px;">
-    <div>
-      <img src="web/logo.webp" alt="Zorya AI" style="height: 56px; width: auto; display: block;">
-      <div style="font-size: 13px; color: #1B3AA0; margin-top: 6px;">Global community, local events</div>
-      <div style="display: flex; align-items: center; gap: 18px; margin-top: 14px; font-size: 13px;">
-        <a onClick="{{ closeMenu }}" href="/slovenija" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Slovenija</a>
-        <a onClick="{{ closeMenu }}" href="/free-masterclass" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Free Masterclass</a>
-        <a onClick="{{ closeMenu }}" href="/organizations" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Organizations</a>
-        <a href="/privacy" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Privacy</a>
-        <a href="/terms" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Terms</a>
-        <a href="/contact" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Contact</a>
-        <a href="/imprint" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Imprint</a>
+  <footer class="zf">
+    <div class="zf-in">
+      <div class="zf-grid">
+        <div class="zf-brand">
+          <a href="/" aria-label="ZORYA AI home"><img loading="lazy" decoding="async" src="/web/logo-white.webp" alt="ZORYA AI" width="180" height="36"></a>
+          <p>Built in Europe, for women leading AI everywhere</p>
+          <a class="zf-li" href="https://www.linkedin.com/company/zorya-ai/" target="_blank" rel="noopener" aria-label="ZORYA AI on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.5H3V9.75Zm6.5 0h3.83v1.57h.05c.53-1 1.84-2.07 3.79-2.07 4.05 0 4.8 2.67 4.8 6.13v5.87h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75v5.29h-4V9.75Z"></path></svg></a>
+        </div>
+        <nav class="zf-col" aria-label="Programs"><div class="zf-h">Programs</div><a href="/inner-circle">Inner Circle</a><a href="/accelerator">AI Accelerator</a><a href="/organizations">Organizations</a></nav>
+        <nav class="zf-col" aria-label="Community"><div class="zf-h">Community</div><a href="/events">Events</a><a href="/free-masterclass">Free Masterclass</a><a href="/slovenija">Slovenija</a></nav>
+        <nav class="zf-col" aria-label="About"><div class="zf-h">About</div><a href="/about">Our story</a><a href="/mission-europe">Mission Europe</a><a href="/contact">Contact</a></nav>
+        <div class="zf-nl" data-zrnl-foot="1">
+          <div class="zf-nl-h">Join women <em>building with AI</em></div>
+          <p>Tips, events and stories in your inbox. No spam.</p>
+        </div>
       </div>
+      <div class="zf-bar"><span>© 2026 ZORYA AI</span><span class="zf-legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/imprint">Imprint</a></span></div>
     </div>
-    <div style="display: flex; align-items: center; gap: 20px;"><a href="https://www.linkedin.com/company/zorya-ai/" target="_blank" rel="noopener" aria-label="Zorya AI on LinkedIn" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; color: #1B3AA0; box-shadow: inset 0 0 0 1.5px rgba(27,58,160,0.32); transition: background 120ms, color 120ms, transform 200ms;" style-hover="background: #1B3AA0; color: #FBF9F2; transform: translateY(-1px);"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.5H3V9.75Zm6.5 0h3.83v1.57h.05c.53-1 1.84-2.07 3.79-2.07 4.05 0 4.8 2.67 4.8 6.13v5.87h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75v5.29h-4V9.75Z"></path></svg></a><div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #E8552E;">© 2026 ZORYA AI</div></div>
   </footer>
 </div>
 </sc-if>
@@ -529,8 +647,8 @@ class Component extends DCLogic {
     if (!els.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return; io.unobserve(e.target);
-      const n = +e.target.getAttribute('data-count'), s = e.target.getAttribute('data-suffix') || '', t0 = performance.now();
-      const tick = (t) => { const p = Math.min(1, (t - t0) / 1400); e.target.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))) + (p === 1 ? s : ''); if (p < 1) requestAnimationFrame(tick); };
+      const n = +e.target.getAttribute('data-count'), s = e.target.getAttribute('data-suffix') || '', d = +(e.target.getAttribute('data-decimals') || 0), t0 = performance.now();
+      const tick = (t) => { const p = Math.min(1, (t - t0) / 1400), v = n * (1 - Math.pow(1 - p, 3)); e.target.textContent = (d ? v.toFixed(d) : Math.round(v)) + (p === 1 ? s : ''); if (p < 1) requestAnimationFrame(tick); };
       e.target.textContent = '0'; requestAnimationFrame(tick);
     }), { threshold: 0.6 });
     els.forEach((el) => io.observe(el));

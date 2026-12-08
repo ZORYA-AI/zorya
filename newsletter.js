@@ -32,14 +32,15 @@
   var FADE_DOWN = 'linear-gradient(to bottom, #000 72%, transparent 100%)';
 
   var css = [
-    '.zrnl-mini { flex: 0 1 380px; width: 100%; max-width: 380px; min-width: 260px; }',
+    '.zrnl-mini { width: 100%; }',
+    '.zrnl-mini .zrnl-row { display: flex; gap: 8px; }',
+    '.zrnl-mini .zrnl-field { flex: 1; min-width: 0; height: 46px; font-size: 15px; padding: 0 18px; background: rgba(251,249,242,.10); border: 1px solid rgba(251,249,242,.35); color: #FBF9F2; }',
+    '.zrnl-mini .zrnl-field::placeholder { color: rgba(251,249,242,.6); }',
+    '.zrnl-mini .zrnl-btn { height: 46px; padding: 0 20px; font-size: 14px; background: #FFD500; color: #1B3AA0; }',
+    '.zrnl-mini .zrnl-btn:hover { background: #F2C500; }',
+    '.zrnl-mini .zrnl-err { color: #FFD500; }',
+    '.zrnl-mini-done { font-size: 15px; line-height: 1.5; padding: 10px 0; color: #FBF9F2; }',
     '.zrnl-mini-label { font-size: 13px; font-weight: 500; margin-bottom: 8px !important; }',
-    '.zrnl-mini .zrnl-field { height: 44px; font-size: 15px; padding: 0 18px; }',
-    '.zrnl-mini .zrnl-btn { height: 44px; padding: 0 20px; font-size: 14px; background: #1B3AA0; color: #FBF9F2; }',
-    '.zrnl-mini .zrnl-btn:hover { background: #14205C; }',
-    '.zrnl-mini-done { font-size: 14px; line-height: 1.5; padding: 10px 0; }',
-    '@media (min-width: 721px) and (max-width: 1360px) { footer:has(.zrnl-mini) { flex-wrap: wrap; row-gap: 28px; } footer .zrnl-mini { order: 3; flex: 1 1 100%; max-width: none; } footer .zrnl-mini .zrnl-row { max-width: 440px; } }',
-    '@media (max-width: 720px) { .zrnl-mini { max-width: none; } }',
     '.zrnl, .zrnl * { box-sizing: border-box; }',
     '.zrnl { font-family: "DM Sans", system-ui, sans-serif; color: #1B3AA0; }',
     '.zrnl h2, .zrnl h3, .zrnl p { margin: 0; }',
@@ -130,7 +131,7 @@
   function post(body) { return fetch('/api/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); }
   var TICK = '<div class="zrnl-tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B3AA0" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>';
 
-  function titleHtml(tag) { return '<' + tag + ' class="zrnl-title"><span class="zrnl-red">ZORYA Newsletter</span>The best of AI for women who build</' + tag + '>'; }
+  function titleHtml(tag) { return '<' + tag + ' class="zrnl-title"><span class="zrnl-red">ZORYA Newsletter</span>Join women building with AI</' + tag + '>'; }
   var formHtml = '<div class="zrnl-row"><input class="zrnl-field" type="email" placeholder="Your email" autocomplete="email" inputmode="email" aria-label="Your email">' +
     '<input type="text" class="zrnl-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
     '<button type="button" class="zrnl-btn zrnl-go">Subscribe</button></div><div class="zrnl-err" role="alert" hidden></div>' +
@@ -275,13 +276,15 @@
   function placeMini() {
     var footer = q('footer');
     if (!footer || footer.querySelector('.zrnl-mini')) return;
-    var node = el('<div class="zrnl zrnl-mini" data-zrnl="mini"><p class="zrnl-mini-label">Get the ZORYA Newsletter</p>' +
+    var slot = footer.querySelector('[data-zrnl-foot]');
+    var node = el('<div class="zrnl zrnl-mini" data-zrnl="mini">' + (slot ? '' : '<p class="zrnl-mini-label">Get the ZORYA Newsletter</p>') +
       '<div class="zrnl-row"><input type="email" class="zrnl-field" placeholder="Your email" aria-label="Your email" autocomplete="email">' +
       '<input type="text" class="zrnl-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
       '<button type="button" class="zrnl-btn zrnl-go">Subscribe</button></div><div class="zrnl-err" role="alert" hidden></div></div>');
     wire(node, 'website-footer-form', function () {
       node.innerHTML = '<p class="zrnl-mini-done"><strong>Almost there!</strong> Check your inbox and confirm your email.</p>';
     });
+    if (slot) { slot.appendChild(node); return; }
     var right = footer.lastElementChild;
     if (right && footer.children.length > 1) footer.insertBefore(node, right); else footer.appendChild(node);
   }

@@ -75,18 +75,73 @@
   header nav [data-dd-panel] a { display: block; padding: 10px 14px; border-radius: 12px; font-size: 15px; color: #1B3AA0; }
   header nav [data-dd-panel] a:hover { background: #EDF1FB; color: #E8552E; }
   @media (min-width: 1241px) and (max-width: 1360px) { header nav[data-nav] { gap: 24px !important; } }
+  /* "Sound familiar? / What's inside" section */
+  .zr-fit-sec { padding: clamp(64px, 8vw, 96px) clamp(22px, 8vw, 112px); }
+  .zr-fit-in { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px; align-items: stretch; }
+  .zr-fit-card { border-radius: 28px; padding: clamp(28px, 3.4vw, 44px); }
+  .zr-fit-pain { display: flex; flex-direction: column; background: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(27,58,160,.10); color: #1B3AA0; }
+  .zr-fit-inside { background: #1B3AA0; color: #FBF9F2; }
+  .zr-fit-card h2 { font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 24px; }
+  .zr-fit-pain h2 em { font-style: italic; color: #E8552E; }
+  .zr-fit-inside h2 em { font-style: italic; color: #FFD500; }
+  .zr-fit-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .zr-fit-list li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: start; font-size: 16.5px; line-height: 1.5; }
+  .zr-fit-ic { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; line-height: 1; margin-top: 0; }
+  .zr-fit-pain .zr-fit-ic { background: #FDE8DE; color: #E8552E; }
+  .zr-fit-inside .zr-fit-ic { background: rgba(255,213,0,.16); color: #FFD500; }
+  .zr-fit-pain .zr-fit-list { gap: 18px; } .zr-fit-pain .zr-fit-list li { font-size: 17.5px; } .zr-fit-whoin { margin: auto 0 0; padding-top: 28px; font-size: 16px; line-height: 1.6; } .zr-fit-nod { margin: 26px 0 0; padding-top: 22px; border-top: 1px solid rgba(27,58,160,.14); font-family: 'Newsreader', serif; font-size: 22px; line-height: 1.3; }
+  .zr-fit-nod em { font-style: italic; color: #E8552E; }
+  .zr-fit-who { max-width: 1400px; margin: 28px auto 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 32px; }
+  .zr-fit-who p { margin: 0; font-size: 17px; line-height: 1.6; color: #1B3AA0; max-width: 760px; }
+  .zr-fit-cta { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 28px; border-radius: 999px; background: #1B3AA0; color: #FBF9F2 !important; font-size: 15px; font-weight: 500; white-space: nowrap; }
+  .zr-fit-cta:hover { background: #14205C; }
+  @media (max-width: 960px) { .zr-fit-in { grid-template-columns: 1fr; } }
+  .zr-join{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center}
+  .zr-join.zr-join-2{grid-template-columns:minmax(0,1.6fr) auto}
+  .zr-join-sub{font-size:15px;color:#DCE3F7;margin-top:12px;line-height:1.5}
+  .zr-join-big{font-family:'Newsreader',serif;font-weight:400;font-size:36px;line-height:1;color:#FBF9F2}
+  .zr-join-cta{display:grid;gap:10px;justify-items:center}
+  .zr-join-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 32px;white-space:nowrap;border-radius:999px;background:#FFD500;color:#1B3AA0 !important;font-size:17px;font-weight:500;transition:background .2s,transform .2s,box-shadow .2s}
+  .zr-join-btn:hover{background:#F2C500;transform:translateY(-1px);box-shadow:0 10px 22px rgba(20,32,92,.18)}
+  .zr-join-small{font-size:13.5px;line-height:1.5;color:rgba(251,249,242,.78);text-align:center}
+  .zr-join-small a{color:#FFD500;border-bottom:1px solid rgba(255,213,0,.4)}
+  .zr-join-note{max-width:1400px;margin:14px auto 0;font-size:12px;line-height:1.5;color:rgba(27,58,160,.7);text-align:center}
+  @media (max-width:1000px){ .zr-join,.zr-join.zr-join-2{grid-template-columns:1fr;text-align:center;justify-items:center} .zr-join [style*="justify-content: flex-start"]{justify-content:center!important} }
+  /* Footer (blue) */
+  .zf { background: #1B3AA0; color: #FBF9F2; padding: 64px clamp(22px, 8vw, 112px) 28px; margin-top: 40px; }
+  .zf-in { max-width: 1400px; margin: 0 auto; }
+  .zf-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 0.8fr)) minmax(0, 1.7fr); gap: clamp(24px, 3vw, 48px); align-items: start; }
+  .zf-brand img { height: 30px; width: auto; display: block; }
+  .zf-brand p { margin: 14px 0 18px; font-size: 15px; line-height: 1.5; color: rgba(251,249,242,.75); max-width: 240px; }
+  .zf-li { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(251,249,242,.35); display: inline-flex; align-items: center; justify-content: center; color: #FBF9F2 !important; transition: background .2s; }
+  .zf-li:hover { background: rgba(251,249,242,.12); }
+  .zf-h { font-size: 13px; font-weight: 600; letter-spacing: .02em; margin-bottom: 14px; color: #FBF9F2; }
+  .zf-col a { display: block; font-size: 15px; line-height: 1.4; color: rgba(251,249,242,.75) !important; margin: 0 0 10px; }
+  .zf-col a:hover, .zf-legal a:hover { color: #FFD500 !important; }
+  .zf-nl-h { font-family: 'Newsreader', serif; font-weight: 300; font-size: 26px; line-height: 1.15; margin: 0 0 6px; }
+  .zf-nl-h em { font-style: italic; color: #FFD500; }
+  .zf-nl .zrnl-mini { max-width: 520px; } .zf-nl > p { margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: rgba(251,249,242,.75); }
+  .zf-bar { margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(251,249,242,.18); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: rgba(251,249,242,.75); }
+  .zf-legal a { margin-left: 18px; color: rgba(251,249,242,.75) !important; }
+  @media (max-width: 1100px) { .zf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .zf-brand, .zf-nl { grid-column: 1 / -1; } }
+  @media (max-width: 560px) { .zf { padding-top: 48px; } .zf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; } .zf-legal a { margin: 0 18px 0 0; } .zf-bar { flex-direction: column-reverse; } }
+  /* Section headings a touch bigger on phones */
+  @media (max-width: 760px) { h2:not(.zr-tools-title) { font-size: 32px !important; line-height: 1.1 !important; } }
   @media (max-width: 1240px) {
     [data-burger] { display: flex !important; }
-    header nav[data-nav][data-open="true"] [data-dd] { display: block; text-align: center; border-bottom: 1px solid rgba(27,58,160,0.16); }
-    header nav[data-nav][data-open="true"] [data-dd-top] { display: block; padding: 16px 0 4px; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #E8552E; pointer-events: none; }
+    header nav[data-nav][data-open="true"] [data-dd] { display: block; text-align: left; }
+    header nav[data-nav][data-open="true"] [data-dd-top] { display: block; padding: 13px 24px 4px; font-size: 17px; font-weight: 600; color: #1B3AA0; pointer-events: none; }
     header nav[data-nav][data-open="true"] [data-dd-top]::after { display: none; }
-    header nav[data-nav][data-open="true"] [data-dd-menu] { position: static; opacity: 1; visibility: visible; transform: none; padding: 0 0 8px; }
+    header nav[data-nav][data-open="true"] [data-dd-menu] { position: static; opacity: 1; visibility: visible; transform: none; padding: 0 0 4px; }
     header nav[data-nav][data-open="true"] [data-dd-panel] { min-width: 0; padding: 0; background: none; box-shadow: none; }
-    header nav[data-nav][data-open="true"] [data-dd-panel] a { padding: 11px 0; font-size: 16px; border-radius: 0; }
+    header nav[data-nav][data-open="true"] [data-dd-panel] a { padding: 10px 24px 10px 44px; font-size: 16px; font-weight: 400; border-radius: 0; }
     header nav[data-nav] { display: none !important; }
     header nav[data-nav][data-open="true"] { display: flex !important; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0 !important; padding: 8px 4px 20px; background: rgba(252,250,246,0.97); backdrop-filter: blur(26px) saturate(1.6); -webkit-backdrop-filter: blur(26px) saturate(1.6); border-bottom: 1px solid rgba(255,255,255,0.7); box-shadow: 0 18px 40px rgba(20,32,92,0.10); }
     header nav[data-nav][data-open="true"] > a { padding: 15px 0; font-size: 16px; border-bottom: 1px solid rgba(27,58,160,0.16); }
     header nav[data-nav][data-open="true"] > a:last-child { margin-top: 14px; border-bottom: 0; text-align: center; padding: 16px 20px; font-size: 14px; }
+    header nav[data-nav][data-open="true"] { align-items: stretch !important; background: #FBF9F2 !important; z-index: 50; padding: 12px 0 24px !important; }
+    header nav[data-nav][data-open="true"] > a { text-align: left !important; padding: 13px 24px !important; font-size: 17px !important; font-weight: 600; border-bottom: 0 !important; }
+    header nav[data-nav][data-open="true"] > a:last-child { align-self: flex-start; margin: 16px 0 0 24px; padding: 14px 24px !important; font-size: 15px !important; font-weight: 500; }
   }
   @media (max-width: 680px) {
     [style*="min-height: 560px"] { min-height: 400px !important; }
@@ -197,8 +252,7 @@
   <section id="inside" style="padding: 96px clamp(56px, 8vw, 112px); max-width: 1400px; margin: 0 auto;">
     <div ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px); display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: end;">
       <div>
-        <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;">What you get</div>
-        <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 0; text-wrap: balance;">Everything you need to build with AI, <em style="font-style: italic; color: #E8552E;">together</em></h2>
+        <h2 ref="{{ revealRef }}" style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 0; text-wrap: balance; opacity: 0; transform: translateY(24px);">Everything you need to build with AI, <em style="font-style: italic; color: #E8552E;">together</em></h2>
       </div>
       <p style="font-size: 17px; line-height: 1.62; color: #1B3AA0; margin: 0; text-wrap: pretty; max-width: 600px;">The Inner Circle is a monthly membership with one thread running through everything: your Second Brain. Every topic, agent and challenge adds to it. After a few months you have one system that runs your day and grows with your business.</p>
     </div>
@@ -254,9 +308,26 @@
     </div>
   </section>
 
+  <section class="zr-fit-sec" aria-label="Is the Inner Circle for you">
+    <div class="zr-fit-in">
+      <div class="zr-fit-card zr-fit-pain" ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px);">
+        <h2>Sound <em>familiar?</em></h2>
+        <ul class="zr-fit-list"><li><span class="zr-fit-ic" aria-hidden="true">✕</span><span>You’ve saved a hundred AI posts and watched hours of YouTube videos, but seen very little progress</span></li><li><span class="zr-fit-ic" aria-hidden="true">✕</span><span>You use ChatGPT for emails, but your business still runs on you</span></li><li><span class="zr-fit-ic" aria-hidden="true">✕</span><span>You’re not sure which tools are worth paying for, or whether your team uses AI safely</span></li><li><span class="zr-fit-ic" aria-hidden="true">✕</span><span>You’re figuring it out alone, with nobody to ask</span></li></ul>
+        <p class="zr-fit-nod">If you nodded even once, <em>this is for you</em></p>
+        <p class="zr-fit-whoin"><strong style="font-weight: 600;">Who it’s for:</strong> women founders, CEOs and leaders who want AI to give them back time and grow their business, wherever they’re based. No technical background needed.</p>
+      </div>
+      <div class="zr-fit-card zr-fit-inside" ref="{{ revealRef }}" data-delay="140" style="opacity: 0; transform: translateY(24px);">
+        <h2>What’s <em>inside</em></h2>
+        <ul class="zr-fit-list"><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>A live session every week in small groups, building alongside the ZORYA founders, Maja and Sara. Every session is recorded</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>A new bottleneck every two weeks, picked from what our members actually need solved: inbox triage, lead follow-up, proposals, reporting</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>Practical workflows you build for your own business, with guest experts when a topic needs one</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>A monthly challenge and a buddy who checks you actually shipped it</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>Your own AI Second Brain and first agents within 90 days</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>A draft AI policy you can adapt for your team</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>Grants and funding calls matched to your company, and investors in the room</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>A vetted library of courses, templates and tools, so you stop losing hours to research</span></li><li><span class="zr-fit-ic" aria-hidden="true">✓</span><span>The tools you already know, Claude, ChatGPT and Gemini, plus European open-source models</span></li></ul>
+      </div>
+    </div>
+    <div class="zr-fit-who">
+      <a class="zr-fit-cta" href="#apply">Become a founding member <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
   <section style="background: #EDF1FB; padding: 96px clamp(56px, 8vw, 112px);">
     <div style="max-width: 1400px; margin: 0 auto;">
-      <div ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px); font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;">How the weeks run</div>
       <h2 ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px); font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 0; text-wrap: balance;">A steady <em style="font-style: italic; color: #E8552E;">rhythm</em></h2>
       <div data-thread="1" style="position: relative; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 48px;">
         <div data-thread-line="1" style="position: absolute; left: 0; right: 0; top: 6px; height: 1px; background: #E8552E;"></div>
@@ -275,7 +346,6 @@
 
   <section style="padding: 56px clamp(56px, 8vw, 112px); max-width: 1400px; margin: 0 auto;">
     <div style="max-width: 760px;">
-      <div ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px); font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;">What sets Zorya apart</div>
       <h2 ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px); font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 0; text-wrap: balance;">Not another <em style="font-style: italic; color: #E8552E;">course</em></h2>
       <p ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px); font-size: 17px; line-height: 1.62; color: #1B3AA0; margin: 16px 0 0;">Compared with other learning platforms and communities.</p>
     </div>
@@ -293,7 +363,6 @@
 
   <section style="background: #1B3AA0; color: #FBF9F2; padding: 96px clamp(56px, 8vw, 112px);">
     <div style="max-width: 1400px; margin: 0 auto;">
-      <div ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px); font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FFD500;">The result</div>
       <h2 ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px); font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 0; text-wrap: balance; color: #FBF9F2;">What you will have after <em style="font-style: italic; color: #FFD500;">90 days</em></h2>
       <div data-four="1" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 56px;">
       <div ref="{{ revealRef }}" data-delay="0" style="opacity: 0; transform: translateY(24px); padding-top: 20px; border-top: 1px solid rgba(251,249,242,0.22);"><div style="font-family: 'Newsreader', serif; font-size: 26px; color: #FFD500;">01</div><h3 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 0; color: #FBF9F2; margin-top: 14px;">Your Second Brain</h3><p style="font-size: 15px; line-height: 1.6; color: rgba(251,249,242,0.82); margin: 8px 0 0; text-wrap: pretty;">One place for your notes, plans and business knowledge, set up and in daily use.</p></div>
@@ -307,8 +376,7 @@
   <section style="padding: 96px clamp(56px, 8vw, 112px); max-width: 1400px; margin: 0 auto;">
     <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 64px; align-items: center;">
       <div>
-        <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;">If you are employed</div>
-        <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 0; text-wrap: balance;">Ask your employer to <em style="font-style: italic; color: #E8552E;">pay</em></h2>
+        <h2 ref="{{ revealRef }}" style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 0; text-wrap: balance; opacity: 0; transform: translateY(24px);">Ask your employer to <em style="font-style: italic; color: #E8552E;">pay</em></h2>
         <p style="font-size: 17px; line-height: 1.62; color: #1B3AA0; margin: 0; text-wrap: pretty; margin-top: 16px; max-width: 560px;">Many employers have a training budget. We wrote a short business case you can forward to your manager.</p>
       </div>
       <div>
@@ -319,7 +387,6 @@
 
   <section id="pricing" style="background: #EDF1FB; padding: 96px clamp(56px, 8vw, 112px);">
     <div style="max-width: 1400px; margin: 0 auto;">
-      <div ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px); font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;">Membership</div>
       <h2 ref="{{ revealRef }}" style="opacity: 0; transform: translateY(24px); font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 0; text-wrap: balance;">Founding price, <em style="font-style: italic; color: #E8552E;">locked for life</em></h2>
       <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px;">
         <div style="display: flex; flex-direction: column; padding: 28px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20,32,92,0.12); transition: transform 200ms, box-shadow 200ms;" style-hover="transform: translateY(-4px); box-shadow: 0 14px 34px rgba(20,32,92,0.14);">
@@ -350,7 +417,7 @@
   </section>
 
   <section id="circle-faq" style="padding: 32px clamp(56px, 8vw, 112px) 64px; max-width: 900px; margin: 0 auto;">
-    <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 0; text-wrap: balance; margin: 0 0 32px;">Questions</h2>
+    <h2 ref="{{ revealRef }}" style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 0; text-wrap: balance; margin: 0 0 32px; opacity: 0; transform: translateY(24px);">Questions</h2>
     <details style="border-top: 1px solid rgba(27,58,160,0.16);">
       <summary style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; font-family: 'Newsreader', serif; font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; color: #1B3AA0;"><span>Do I need any AI experience?</span><span data-faq-plus="1" style="flex: none; font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 26px; line-height: 1; color: #1B3AA0; transition: transform 200ms;">+</span></summary>
       <p style="font-size: 16px; line-height: 1.62; color: #1B3AA0; margin: 0 0 24px; max-width: 64ch; text-wrap: pretty;">No. We start from the basics and explain every term in plain language.</p>
@@ -386,42 +453,46 @@
   </section>
 
   <section id="apply" style="padding: 63px clamp(56px, 8vw, 112px) 68px;">
-    <div style="max-width: 1400px; margin: 0 auto; border-radius: 32px; overflow: hidden; background: #1B3AA0; padding: 62px 28px 60px; text-align: center;">
-      <div style="max-width: 620px; margin: 0 auto;">
-        <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; color: #FBF9F2; margin: 0;">Become a <em style="font-style: italic; color: #FFD500;">founding member</em></h2>
-        <div style="max-width: 400px; margin: 32px auto 0;">
-          <div role="group" aria-label="Billing" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 4px; border-radius: 999px; background: rgba(251,249,242,0.12);">
+    <div class="zr-join" style="max-width: 1400px; margin: 0 auto; border-radius: 32px; overflow: hidden; background: #1B3AA0; padding: clamp(32px, 4vw, 48px) clamp(28px, 4vw, 56px);">
+      <div>
+        <h2 ref="{{ revealRef }}" style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; color: #FBF9F2; margin: 0; opacity: 0; transform: translateY(24px);">Become a <em style="font-style: italic; color: #FFD500;">founding member</em></h2>
+        <div style="font-size: 15px; color: #DCE3F7; margin-top: 12px; line-height: 1.5;">Founding price, locked for life<br>We start on 4 January 2027</div>
+      </div>
+      <div style="width: 100%; max-width: 360px;">
+        <div role="group" aria-label="Billing" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 4px; border-radius: 999px; background: rgba(251,249,242,0.12);">
             <button type="button" onClick="{{ heroPickMonthly }}" aria-pressed="{{ heroMPressed }}" style="height: 44px; border: none; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 15px; background: {{ heroMBg }}; color: {{ heroMInk }};">Monthly</button>
             <button type="button" onClick="{{ heroPickYearly }}" aria-pressed="{{ heroYPressed }}" style="height: 44px; border: none; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 15px; background: {{ heroYBg }}; color: {{ heroYInk }};">Yearly <span style="color: {{ heroSaveInk }}; font-weight: 500;">save €98</span></button>
           </div>
-          <div style="display: flex; align-items: baseline; justify-content: center; gap: 8px; margin-top: 22px;">
+        <div style="display: flex; align-items: baseline; justify-content: flex-start; gap: 8px; margin-top: 16px;">
             <sc-if value="{{ heroYearly }}" hint-placeholder-val="{{ false }}"><s style="font-size: 15px; color: #A9B6E3;">€588</s></sc-if>
             <span style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 36px; line-height: 1; color: #FBF9F2;">{{ heroPrice }}</span>
             <span style="font-size: 15px; color: #DCE3F7;">{{ heroPer }}</span>
           </div>
-          <a href="{{ heroHref }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; margin-top: 20px; border-radius: 999px; background: #FFD500; color: #1B3AA0; transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; font-size: 17px; font-weight: 500;" style-hover="background: #F2C500; transform: translateY(-1px); box-shadow: 0 10px 22px rgba(20,32,92,0.18);">Become a founding member <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-          <div style="font-size: 15px; font-weight: 500; color: #FBF9F2; margin-top: 14px; line-height: 1.45;">Founding price, locked for life<br>We start on 4 January 2027</div>
-          <p style="font-size: 11px; line-height: 1.45; margin: 18px 0 0; color: rgba(251,249,242,0.72);">* By applying you agree to receive occasional emails from Zorya AI about events and membership. Unsubscribe any time.</p>
-        </div>
       </div>
+      <div class="zr-join-cta"><a href="{{ heroHref }}" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 32px; white-space: nowrap; border-radius: 999px; background: #FFD500; color: #1B3AA0; transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; font-size: 17px; font-weight: 500;" style-hover="background: #F2C500; transform: translateY(-1px); box-shadow: 0 10px 22px rgba(20,32,92,0.18);">Become a founding member <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
     </div>
+    <p class="zr-join-note">By joining you agree to receive occasional emails from ZORYA AI about events and membership. Unsubscribe any time.</p>
+  
   </section>
 
-  <footer style="padding: 6px clamp(56px, 8vw, 112px) 38px; max-width: 1400px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap; border-top: 1px solid rgba(27,58,160,0.14); padding-top: 40px;">
-    <div>
-      <img src="web/logo.webp" alt="Zorya AI" style="height: 56px; width: auto; display: block;">
-      <div style="font-size: 13px; color: #1B3AA0; margin-top: 6px;">Global community, local events</div>
-      <div style="display: flex; align-items: center; gap: 18px; margin-top: 14px; font-size: 13px;">
-        <a onClick="{{ closeMenu }}" href="/slovenija" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Slovenija</a>
-        <a onClick="{{ closeMenu }}" href="/free-masterclass" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Free Masterclass</a>
-        <a onClick="{{ closeMenu }}" href="/organizations" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Organizations</a>
-        <a href="/privacy" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Privacy</a>
-        <a href="/terms" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Terms</a>
-        <a href="/contact" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Contact</a>
-        <a href="/imprint" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Imprint</a>
+  <footer class="zf">
+    <div class="zf-in">
+      <div class="zf-grid">
+        <div class="zf-brand">
+          <a href="/" aria-label="ZORYA AI home"><img loading="lazy" decoding="async" src="/web/logo-white.webp" alt="ZORYA AI" width="180" height="36"></a>
+          <p>Built in Europe, for women leading AI everywhere</p>
+          <a class="zf-li" href="https://www.linkedin.com/company/zorya-ai/" target="_blank" rel="noopener" aria-label="ZORYA AI on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.5H3V9.75Zm6.5 0h3.83v1.57h.05c.53-1 1.84-2.07 3.79-2.07 4.05 0 4.8 2.67 4.8 6.13v5.87h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75v5.29h-4V9.75Z"></path></svg></a>
+        </div>
+        <nav class="zf-col" aria-label="Programs"><div class="zf-h">Programs</div><a href="/inner-circle">Inner Circle</a><a href="/accelerator">AI Accelerator</a><a href="/organizations">Organizations</a></nav>
+        <nav class="zf-col" aria-label="Community"><div class="zf-h">Community</div><a href="/events">Events</a><a href="/free-masterclass">Free Masterclass</a><a href="/slovenija">Slovenija</a></nav>
+        <nav class="zf-col" aria-label="About"><div class="zf-h">About</div><a href="/about">Our story</a><a href="/mission-europe">Mission Europe</a><a href="/contact">Contact</a></nav>
+        <div class="zf-nl" data-zrnl-foot="1">
+          <div class="zf-nl-h">Join women <em>building with AI</em></div>
+          <p>Tips, events and stories in your inbox. No spam.</p>
+        </div>
       </div>
+      <div class="zf-bar"><span>© 2026 ZORYA AI</span><span class="zf-legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/imprint">Imprint</a></span></div>
     </div>
-    <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #E8552E;">© 2026 ZORYA AI · The Inner Circle</div>
   </footer>
 </div>
 </sc-if>

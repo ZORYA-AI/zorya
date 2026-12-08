@@ -73,18 +73,41 @@
   header nav [data-dd-panel] a { display: block; padding: 10px 14px; border-radius: 12px; font-size: 15px; color: #1B3AA0; }
   header nav [data-dd-panel] a:hover { background: #EDF1FB; color: #E8552E; }
   @media (min-width: 1241px) and (max-width: 1360px) { header nav[data-nav] { gap: 24px !important; } }
+  /* Footer (blue) */
+  .zf { background: #1B3AA0; color: #FBF9F2; padding: 64px clamp(22px, 8vw, 112px) 28px; margin-top: 40px; }
+  .zf-in { max-width: 1400px; margin: 0 auto; }
+  .zf-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 0.8fr)) minmax(0, 1.7fr); gap: clamp(24px, 3vw, 48px); align-items: start; }
+  .zf-brand img { height: 30px; width: auto; display: block; }
+  .zf-brand p { margin: 14px 0 18px; font-size: 15px; line-height: 1.5; color: rgba(251,249,242,.75); max-width: 240px; }
+  .zf-li { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(251,249,242,.35); display: inline-flex; align-items: center; justify-content: center; color: #FBF9F2 !important; transition: background .2s; }
+  .zf-li:hover { background: rgba(251,249,242,.12); }
+  .zf-h { font-size: 13px; font-weight: 600; letter-spacing: .02em; margin-bottom: 14px; color: #FBF9F2; }
+  .zf-col a { display: block; font-size: 15px; line-height: 1.4; color: rgba(251,249,242,.75) !important; margin: 0 0 10px; }
+  .zf-col a:hover, .zf-legal a:hover { color: #FFD500 !important; }
+  .zf-nl-h { font-family: 'Newsreader', serif; font-weight: 300; font-size: 26px; line-height: 1.15; margin: 0 0 6px; }
+  .zf-nl-h em { font-style: italic; color: #FFD500; }
+  .zf-nl .zrnl-mini { max-width: 520px; } .zf-nl > p { margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: rgba(251,249,242,.75); }
+  .zf-bar { margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(251,249,242,.18); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: rgba(251,249,242,.75); }
+  .zf-legal a { margin-left: 18px; color: rgba(251,249,242,.75) !important; }
+  @media (max-width: 1100px) { .zf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .zf-brand, .zf-nl { grid-column: 1 / -1; } }
+  @media (max-width: 560px) { .zf { padding-top: 48px; } .zf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; } .zf-legal a { margin: 0 18px 0 0; } .zf-bar { flex-direction: column-reverse; } }
+  /* Section headings a touch bigger on phones */
+  @media (max-width: 760px) { h2:not(.zr-tools-title) { font-size: 32px !important; line-height: 1.1 !important; } }
   @media (max-width: 1240px) {
     [data-burger] { display: flex !important; }
-    header nav[data-nav][data-open="true"] [data-dd] { display: block; text-align: center; border-bottom: 1px solid rgba(27,58,160,0.16); }
-    header nav[data-nav][data-open="true"] [data-dd-top] { display: block; padding: 16px 0 4px; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #E8552E; pointer-events: none; }
+    header nav[data-nav][data-open="true"] [data-dd] { display: block; text-align: left; }
+    header nav[data-nav][data-open="true"] [data-dd-top] { display: block; padding: 13px 24px 4px; font-size: 17px; font-weight: 600; color: #1B3AA0; pointer-events: none; }
     header nav[data-nav][data-open="true"] [data-dd-top]::after { display: none; }
-    header nav[data-nav][data-open="true"] [data-dd-menu] { position: static; opacity: 1; visibility: visible; transform: none; padding: 0 0 8px; }
+    header nav[data-nav][data-open="true"] [data-dd-menu] { position: static; opacity: 1; visibility: visible; transform: none; padding: 0 0 4px; }
     header nav[data-nav][data-open="true"] [data-dd-panel] { min-width: 0; padding: 0; background: none; box-shadow: none; }
-    header nav[data-nav][data-open="true"] [data-dd-panel] a { padding: 11px 0; font-size: 16px; border-radius: 0; }
+    header nav[data-nav][data-open="true"] [data-dd-panel] a { padding: 10px 24px 10px 44px; font-size: 16px; font-weight: 400; border-radius: 0; }
     header nav[data-nav] { display: none !important; }
     header nav[data-nav][data-open="true"] { display: flex !important; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0 !important; padding: 8px 4px 20px; background: rgba(252,250,246,0.97); backdrop-filter: blur(26px) saturate(1.6); -webkit-backdrop-filter: blur(26px) saturate(1.6); border-bottom: 1px solid rgba(255,255,255,0.7); box-shadow: 0 18px 40px rgba(20,32,92,0.10); }
     header nav[data-nav][data-open="true"] > a { padding: 15px 0; font-size: 16px; border-bottom: 1px solid rgba(27,58,160,0.16); }
     header nav[data-nav][data-open="true"] > a:last-child { margin-top: 14px; border-bottom: 0; text-align: center; padding: 16px 20px; font-size: 14px; }
+    header nav[data-nav][data-open="true"] { align-items: stretch !important; background: #FBF9F2 !important; z-index: 50; padding: 12px 0 24px !important; }
+    header nav[data-nav][data-open="true"] > a { text-align: left !important; padding: 13px 24px !important; font-size: 17px !important; font-weight: 600; border-bottom: 0 !important; }
+    header nav[data-nav][data-open="true"] > a:last-child { align-self: flex-start; margin: 16px 0 0 24px; padding: 14px 24px !important; font-size: 15px !important; font-weight: 500; }
   }
   @media (max-width: 680px) {
     [style*="min-height: 560px"] { min-height: 400px !important; }
@@ -153,7 +176,6 @@
   <section style="padding-left: clamp(22px, 8vw, 112px); padding-right: clamp(22px, 8vw, 112px); max-width: 1400px; margin: 0 auto; padding-top: 56px;">
     <div class="zr-evhero" style="display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 56px); align-items: center;">
       <div>
-        <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;">Events</div>
         <h1 style="font-family: 'Newsreader', serif; font-weight: 300; letter-spacing: -0.02em; font-size: clamp(43px, 4.8vw, 73px); line-height: 1.05; margin: 14px 0 0; max-width: 14ch; text-wrap: balance;">Meet the women building with AI</h1>
         <p style="font-size: 17px; line-height: 1.6; color: #1B3AA0; margin: 18px 0 0; max-width: 520px;">Free online masterclasses every month, plus meetups and partner events in a growing list of cities. Come as you are, and leave with new ideas and new people around you.</p>
       </div>
@@ -168,8 +190,7 @@
     <div data-zr-only="online" style="margin-top: 28px; border-radius: 28px; background: #fff; box-shadow: inset 0 0 0 1px rgba(27,58,160,.12); padding: clamp(24px, 3.4vw, 40px);">
         <div class="zr-mc" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start;">
           <div>
-            <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;">About the free masterclass</div>
-            <h2 style="font-family: 'Newsreader', serif; font-weight: 300; letter-spacing: -0.02em; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; margin: 12px 0 0;">Your Mindful AI Second Brain</h2>
+            <h2 ref="{{ revealRef }}" style="font-family: 'Newsreader', serif; font-weight: 300; letter-spacing: -0.02em; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; margin: 12px 0 0; opacity: 0; transform: translateY(24px);">Your Mindful AI Second Brain</h2>
             <p style="font-size: 16px; line-height: 1.6; margin: 12px 0 0;">The founder's guide to an AI-native company. Ninety minutes with women who lead: learn how AI is changing the way work is designed, see it built live, and meet the room.</p>
             <p style="font-size: 14px; line-height: 1.6; margin: 12px 0 0; color: #4A5BB0;">For founders, CEOs, board members, investors and leaders driving change inside larger companies. No technical background needed.</p>
             <div style="margin-top: 22px; padding: 18px 20px; border-radius: 18px; background: #EEF1FA;">
@@ -187,28 +208,31 @@
       </div>
   </section>
   <section style="padding-left: clamp(22px, 8vw, 112px); padding-right: clamp(22px, 8vw, 112px); max-width: 1400px; margin: 0 auto; padding-top: 40px;"><div data-zrnl-slot="blue" data-zrnl-kicker="Stay in the loop for our next events."></div></section>
-  <section style="padding-left: clamp(22px, 8vw, 112px); padding-right: clamp(22px, 8vw, 112px); max-width: 1400px; margin: 0 auto; padding-top: 56px;"><h2 style="font-family: 'Newsreader', serif; font-weight: 300; letter-spacing: -0.02em; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; margin: 0;">From our meetups</h2><div class="zr-evgal" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px;"><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4 / 3;"><img src="/web/mission-europe-photo-1.webp" alt="A ZORYA AI workshop with women around a long table" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4 / 3;"><img src="/web/si-group.webp" alt="Women at a ZORYA AI meetup" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4 / 3;"><img src="/web/mission-europe-photo-5.webp" alt="A speaker at a ZORYA AI workshop" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4 / 3;"><img src="/web/si-listening.webp" alt="Participants listening at a ZORYA AI meetup" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4 / 3;"><img src="/web/mission-europe-photo-2.webp" alt="A full table at a ZORYA AI workshop" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4 / 3;"><img src="/web/si-pair.webp" alt="Two participants working together" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div></div></section>
-  <section style="padding-left: clamp(22px, 8vw, 112px); padding-right: clamp(22px, 8vw, 112px); max-width: 1400px; margin: 0 auto; padding-top: 40px; padding-bottom: 64px;"><div style="border-radius: 28px; background: #EEF1FA; padding: clamp(26px, 4vw, 48px); display: grid; gap: 20px;">
-        <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8552E;">Where we meet</div>
-        <div style="font-family: 'Newsreader', serif; font-weight: 300; letter-spacing: -0.02em; font-size: clamp(28px, 3vw, 42px); line-height: 1.1; color: #1B3AA0; max-width: 760px; text-wrap: balance;">Started in Slovenia, growing across Europe and beyond</div>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px;"><span style="display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 999px; font-size: 15px; border: 1px solid rgba(27,58,160,0.12); color: #1B3AA0; background: #FFFFFF;">Slovenia</span><span style="display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 999px; font-size: 15px; border: 1px solid rgba(27,58,160,0.12); color: #1B3AA0; background: #FFFFFF;">Germany</span><span style="display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 999px; font-size: 15px; border: 1px solid rgba(27,58,160,0.12); color: #1B3AA0; background: #FFFFFF;">Spain</span><span style="display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 999px; font-size: 15px; border: 1px solid rgba(27,58,160,0.12); color: #1B3AA0; background: #FFFFFF;">Ireland</span><span style="display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 999px; font-size: 15px; border: 1px solid rgba(27,58,160,0.12); color: #1B3AA0; background: #FFFFFF;">Texas, USA</span></div>
+  <section style="padding-left: clamp(22px, 8vw, 112px); padding-right: clamp(22px, 8vw, 112px); max-width: 1400px; margin: 0 auto; padding-top: 56px;"><h2 ref="{{ revealRef }}" style="font-family: 'Newsreader', serif; font-weight: 300; letter-spacing: -0.02em; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; margin: 0; opacity: 0; transform: translateY(24px);">From our meetups</h2><div class="zr-evgal" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px;"><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4 / 3;"><img src="/web/mission-europe-photo-1.webp" alt="A ZORYA AI workshop with women around a long table" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4 / 3;"><img src="/web/si-group.webp" alt="Women at a ZORYA AI meetup" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4 / 3;"><img src="/web/mission-europe-photo-5.webp" alt="A speaker at a ZORYA AI workshop" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4 / 3;"><img src="/web/si-listening.webp" alt="Participants listening at a ZORYA AI meetup" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4 / 3;"><img src="/web/mission-europe-photo-2.webp" alt="A full table at a ZORYA AI workshop" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div><div style="border-radius: 22px; overflow: hidden; background: #F6D2C3; aspect-ratio: 4 / 3;"><img src="/web/si-pair.webp" alt="Two participants working together" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;"></div></div></section>
+  <section style="padding-left: clamp(22px, 8vw, 112px); padding-right: clamp(22px, 8vw, 112px); max-width: 1400px; margin: 0 auto; padding-top: 40px; padding-bottom: 64px;"><div style="border-radius: 28px; background: #EDF1FB; padding: clamp(26px, 4vw, 48px); display: grid; gap: 20px; justify-items: center; text-align: center;">
+        <div style="font-family: 'Newsreader', serif; font-weight: 300; letter-spacing: -0.02em; font-size: clamp(28px, 3vw, 42px); line-height: 1.1; color: #1B3AA0; max-width: 760px; text-wrap: balance;">International from day one</div>
+          <p style="margin: 0 auto; font-size: 17px; line-height: 1.6; max-width: 900px; color: #1B3AA0;">Our founders are Slovenian but live internationally, so ZORYA started simultaneously in Slovenia, Spain and Germany. In the past six months we’ve hosted several in‑person events, as well as free online masterclasses about building the ZORYA GATE Second Brain (<a href="/free-masterclass" style="color: #1B3AA0; text-decoration: underline; text-underline-offset: 3px;">join us at the next one</a>).</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;"><span style="display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 999px; font-size: 15px; border: 1px solid rgba(27,58,160,0.12); color: #1B3AA0; background: #FFFFFF;">Ljubljana</span><span style="display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 999px; font-size: 15px; border: 1px solid rgba(27,58,160,0.12); color: #1B3AA0; background: #FFFFFF;">Barcelona</span><span style="display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 999px; font-size: 15px; border: 1px solid rgba(27,58,160,0.12); color: #1B3AA0; background: #FFFFFF;">Frankfurt</span><span style="display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 999px; font-size: 15px; border: 1px solid rgba(27,58,160,0.12); color: #1B3AA0; background: #FFFFFF;">Dublin</span><span style="display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 999px; font-size: 15px; border: 1px solid rgba(27,58,160,0.12); color: #1B3AA0; background: #FFFFFF;">Austin, Texas</span><span style="display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 999px; font-size: 15px; border: 1px solid rgba(27,58,160,0.12); color: #1B3AA0; background: #FFFFFF;">Online</span></div>
       </div></section>
 
-  <footer style="padding: 6px clamp(56px, 8vw, 112px) 38px; max-width: 1400px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap; border-top: 1px solid rgba(27,58,160,0.14); padding-top: 40px;">
-    <div>
-      <img src="/web/logo.webp" alt="Zorya AI" style="height: 56px; width: auto; display: block;">
-      <div style="font-size: 13px; color: #1B3AA0; margin-top: 6px;">Global community, local events</div>
-      <div style="display: flex; align-items: center; gap: 18px; margin-top: 14px; font-size: 13px;">
-        <a onClick="{{ closeMenu }}" href="/slovenija" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Slovenija</a>
-        <a onClick="{{ closeMenu }}" href="/free-masterclass" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Free Masterclass</a>
-        <a onClick="{{ closeMenu }}" href="/organizations" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Organizations</a>
-        <a href="/privacy" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Privacy</a>
-        <a href="/terms" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Terms</a>
-        <a href="/contact" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Contact</a>
-        <a href="/imprint" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Imprint</a>
+  <footer class="zf">
+    <div class="zf-in">
+      <div class="zf-grid">
+        <div class="zf-brand">
+          <a href="/" aria-label="ZORYA AI home"><img loading="lazy" decoding="async" src="/web/logo-white.webp" alt="ZORYA AI" width="180" height="36"></a>
+          <p>Built in Europe, for women leading AI everywhere</p>
+          <a class="zf-li" href="https://www.linkedin.com/company/zorya-ai/" target="_blank" rel="noopener" aria-label="ZORYA AI on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.5H3V9.75Zm6.5 0h3.83v1.57h.05c.53-1 1.84-2.07 3.79-2.07 4.05 0 4.8 2.67 4.8 6.13v5.87h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75v5.29h-4V9.75Z"></path></svg></a>
+        </div>
+        <nav class="zf-col" aria-label="Programs"><div class="zf-h">Programs</div><a href="/inner-circle">Inner Circle</a><a href="/accelerator">AI Accelerator</a><a href="/organizations">Organizations</a></nav>
+        <nav class="zf-col" aria-label="Community"><div class="zf-h">Community</div><a href="/events">Events</a><a href="/free-masterclass">Free Masterclass</a><a href="/slovenija">Slovenija</a></nav>
+        <nav class="zf-col" aria-label="About"><div class="zf-h">About</div><a href="/about">Our story</a><a href="/mission-europe">Mission Europe</a><a href="/contact">Contact</a></nav>
+        <div class="zf-nl" data-zrnl-foot="1">
+          <div class="zf-nl-h">Join women <em>building with AI</em></div>
+          <p>Tips, events and stories in your inbox. No spam.</p>
+        </div>
       </div>
+      <div class="zf-bar"><span>© 2026 ZORYA AI</span><span class="zf-legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/imprint">Imprint</a></span></div>
     </div>
-    <div style="display: flex; align-items: center; gap: 20px;"><a href="https://www.linkedin.com/company/zorya-ai/" target="_blank" rel="noopener" aria-label="Zorya AI on LinkedIn" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; color: #1B3AA0; box-shadow: inset 0 0 0 1.5px rgba(27,58,160,0.32); transition: background 120ms, color 120ms, transform 200ms;" style-hover="background: #1B3AA0; color: #FBF9F2; transform: translateY(-1px);"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.5H3V9.75Zm6.5 0h3.83v1.57h.05c.53-1 1.84-2.07 3.79-2.07 4.05 0 4.8 2.67 4.8 6.13v5.87h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75v5.29h-4V9.75Z"></path></svg></a><div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #E8552E;">© 2026 ZORYA AI</div></div>
   </footer>
 </div>
 </sc-if>

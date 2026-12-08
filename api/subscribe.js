@@ -89,7 +89,14 @@ module.exports = async (req, res) => {
   if (isNewsletter) {
     token.l = Number(process.env.BREVO_NEWSLETTER_LIST_ID || 0) || (await newsletterList(key)) || list;
     await ensureAttrs(key, ['NL_SOURCE']);
-    try { await fetch('https://api.brevo.com/v3/contacts', { method: 'POST', headers: { 'api-key': key, 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ email, attributes: { NL_SOURCE: 'Newsletter Website · ' + String(body.source).replace('website-', '') + ' · ' + String(body.page || '').slice(0, 60) }, updateEnabled: true }) }); } catch (e) {}
+    // Keep the first source we saw for this person (member, quiz, gifted friend...); only fill it in when it is empty.
+    try {
+      let had = '';
+      const g = await fetch('https://api.brevo.com/v3/contacts/' + encodeURIComponent(email), { headers: { 'api-key': key, accept: 'application/json' } });
+      if (g.ok) { const c = await g.json(); had = String(((c && c.attributes) || {}).NL_SOURCE || ''); }
+      const attributes = had ? {} : { NL_SOURCE: 'Newsletter Website · ' + String(body.source).replace('website-', '') + ' · ' + String(body.page || '').slice(0, 60) };
+      await fetch('https://api.brevo.com/v3/contacts', { method: 'POST', headers: { 'api-key': key, 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ email, attributes, updateEnabled: true }) });
+    } catch (e) {}
   }
   const data = Buffer.from(JSON.stringify(token)).toString('base64url');
   const sig = crypto.createHmac('sha256', key).update(data).digest('base64url');

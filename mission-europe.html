@@ -73,18 +73,41 @@
   header nav [data-dd-panel] a { display: block; padding: 10px 14px; border-radius: 12px; font-size: 15px; color: #1B3AA0; }
   header nav [data-dd-panel] a:hover { background: #EDF1FB; color: #E8552E; }
   @media (min-width: 1241px) and (max-width: 1360px) { header nav[data-nav] { gap: 24px !important; } }
+  /* Footer (blue) */
+  .zf { background: #1B3AA0; color: #FBF9F2; padding: 64px clamp(22px, 8vw, 112px) 28px; margin-top: 40px; }
+  .zf-in { max-width: 1400px; margin: 0 auto; }
+  .zf-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 0.8fr)) minmax(0, 1.7fr); gap: clamp(24px, 3vw, 48px); align-items: start; }
+  .zf-brand img { height: 30px; width: auto; display: block; }
+  .zf-brand p { margin: 14px 0 18px; font-size: 15px; line-height: 1.5; color: rgba(251,249,242,.75); max-width: 240px; }
+  .zf-li { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(251,249,242,.35); display: inline-flex; align-items: center; justify-content: center; color: #FBF9F2 !important; transition: background .2s; }
+  .zf-li:hover { background: rgba(251,249,242,.12); }
+  .zf-h { font-size: 13px; font-weight: 600; letter-spacing: .02em; margin-bottom: 14px; color: #FBF9F2; }
+  .zf-col a { display: block; font-size: 15px; line-height: 1.4; color: rgba(251,249,242,.75) !important; margin: 0 0 10px; }
+  .zf-col a:hover, .zf-legal a:hover { color: #FFD500 !important; }
+  .zf-nl-h { font-family: 'Newsreader', serif; font-weight: 300; font-size: 26px; line-height: 1.15; margin: 0 0 6px; }
+  .zf-nl-h em { font-style: italic; color: #FFD500; }
+  .zf-nl .zrnl-mini { max-width: 520px; } .zf-nl > p { margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: rgba(251,249,242,.75); }
+  .zf-bar { margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(251,249,242,.18); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: rgba(251,249,242,.75); }
+  .zf-legal a { margin-left: 18px; color: rgba(251,249,242,.75) !important; }
+  @media (max-width: 1100px) { .zf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .zf-brand, .zf-nl { grid-column: 1 / -1; } }
+  @media (max-width: 560px) { .zf { padding-top: 48px; } .zf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; } .zf-legal a { margin: 0 18px 0 0; } .zf-bar { flex-direction: column-reverse; } }
+  /* Section headings a touch bigger on phones */
+  @media (max-width: 760px) { h2:not(.zr-tools-title) { font-size: 32px !important; line-height: 1.1 !important; } }
   @media (max-width: 1240px) {
     [data-burger] { display: flex !important; }
-    header nav[data-nav][data-open="true"] [data-dd] { display: block; text-align: center; border-bottom: 1px solid rgba(27,58,160,0.16); }
-    header nav[data-nav][data-open="true"] [data-dd-top] { display: block; padding: 16px 0 4px; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #E8552E; pointer-events: none; }
+    header nav[data-nav][data-open="true"] [data-dd] { display: block; text-align: left; }
+    header nav[data-nav][data-open="true"] [data-dd-top] { display: block; padding: 13px 24px 4px; font-size: 17px; font-weight: 600; color: #1B3AA0; pointer-events: none; }
     header nav[data-nav][data-open="true"] [data-dd-top]::after { display: none; }
-    header nav[data-nav][data-open="true"] [data-dd-menu] { position: static; opacity: 1; visibility: visible; transform: none; padding: 0 0 8px; }
+    header nav[data-nav][data-open="true"] [data-dd-menu] { position: static; opacity: 1; visibility: visible; transform: none; padding: 0 0 4px; }
     header nav[data-nav][data-open="true"] [data-dd-panel] { min-width: 0; padding: 0; background: none; box-shadow: none; }
-    header nav[data-nav][data-open="true"] [data-dd-panel] a { padding: 11px 0; font-size: 16px; border-radius: 0; }
+    header nav[data-nav][data-open="true"] [data-dd-panel] a { padding: 10px 24px 10px 44px; font-size: 16px; font-weight: 400; border-radius: 0; }
     header nav[data-nav] { display: none !important; }
     header nav[data-nav][data-open="true"] { display: flex !important; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0 !important; padding: 8px 4px 20px; background: rgba(252,250,246,0.97); backdrop-filter: blur(26px) saturate(1.6); -webkit-backdrop-filter: blur(26px) saturate(1.6); border-bottom: 1px solid rgba(255,255,255,0.7); box-shadow: 0 18px 40px rgba(20,32,92,0.10); }
     header nav[data-nav][data-open="true"] > a { padding: 15px 0; font-size: 16px; border-bottom: 1px solid rgba(27,58,160,0.16); }
     header nav[data-nav][data-open="true"] > a:last-child { margin-top: 14px; border-bottom: 0; text-align: center; padding: 16px 20px; font-size: 14px; }
+    header nav[data-nav][data-open="true"] { align-items: stretch !important; background: #FBF9F2 !important; z-index: 50; padding: 12px 0 24px !important; }
+    header nav[data-nav][data-open="true"] > a { text-align: left !important; padding: 13px 24px !important; font-size: 17px !important; font-weight: 600; border-bottom: 0 !important; }
+    header nav[data-nav][data-open="true"] > a:last-child { align-self: flex-start; margin: 16px 0 0 24px; padding: 14px 24px !important; font-size: 15px !important; font-weight: 500; }
   }
   @media (max-width: 680px) {
     [style*="min-height: 560px"] { min-height: 400px !important; }
@@ -162,12 +185,12 @@
 
   <section style="background: #1B3AA0; color: #FBF9F2; padding: 96px clamp(56px, 8vw, 112px);">
     <div style="max-width: 1400px; margin: 0 auto;">
-      <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FFD500;">The gap we close</div>
-      <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(31px, 3.4vw, 47px); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 0; text-wrap: balance; color: #FBF9F2; max-width: 880px;">Women are being left behind in AI. Learning alone is <em style="font-style: italic; color: #FFD500;">slow and lonely</em>.</h2>
+      <h2 ref="{{ revealRef }}" style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(31px, 3.4vw, 47px); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 0; text-wrap: balance; color: #FBF9F2; max-width: 880px; opacity: 0; transform: translateY(24px);">Women are being <em style="font-style: italic; color: #FFD500;">left behind</em></h2>
+      <p style="font-size: 17px; line-height: 1.6; color: rgba(251,249,242,0.86); margin: 18px 0 0; max-width: 720px;">AI could close the gender gap in tech, but because women are still a small minority of AI builders, the gap is widening. So we’re building our own way in.</p>
       <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 56px;">
         <div style="padding-top: 20px; border-top: 1px solid rgba(251,249,242,0.22);"><div style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(56px, 6vw, 84px); line-height: 1; letter-spacing: -0.03em; color: #FFD500;" data-count="22" data-suffix="%">22%</div><p style="font-size: 17px; line-height: 1.5; color: rgba(251,249,242,0.86); margin: 14px 0 0; max-width: 28ch; text-wrap: pretty;">of AI roles are held by women.</p></div>
         <div style="padding-top: 20px; border-top: 1px solid rgba(251,249,242,0.22);"><div style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(56px, 6vw, 84px); line-height: 1; letter-spacing: -0.03em; color: #FFD500;" data-count="13" data-suffix="%">13%</div><p style="font-size: 17px; line-height: 1.5; color: rgba(251,249,242,0.86); margin: 14px 0 0; max-width: 28ch; text-wrap: pretty;">of executive AI roles are held by women.</p></div>
-        <div style="padding-top: 20px; border-top: 1px solid rgba(251,249,242,0.22);"><div style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(56px, 6vw, 84px); line-height: 1; letter-spacing: -0.03em; color: #FFD500;" data-count="3" data-suffix="x">3x</div><p style="font-size: 17px; line-height: 1.5; color: rgba(251,249,242,0.86); margin: 14px 0 0; max-width: 28ch; text-wrap: pretty;">more likely to have their jobs automated by AI.</p></div>
+        <div style="padding-top: 20px; border-top: 1px solid rgba(251,249,242,0.22);"><div style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(56px, 6vw, 84px); line-height: 1; letter-spacing: -0.03em; color: #FFD500;"><span data-count="1.3" data-decimals="1" data-suffix="%">1.3%</span></div><p style="font-size: 17px; line-height: 1.5; color: rgba(251,249,242,0.86); margin: 14px 0 0; max-width: 28ch; text-wrap: pretty;">of European VC went to all-women founding teams in 2025.</p></div>
       </div>
     </div>
   </section>
@@ -175,7 +198,7 @@
 
   <section style="padding: 58px clamp(56px, 8vw, 112px); max-width: 1400px; margin: 0 auto; border-bottom: 1px solid rgba(27,58,160,0.16);">
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(28px, 5vw, 64px); align-items: start;">
-      <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; max-width: 18ch;">Where Europe stands</h2>
+      <h2 ref="{{ revealRef }}" style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; max-width: 18ch; opacity: 0; transform: translateY(24px);">Where Europe stands</h2>
       <div style="color: #1B3AA0; font-size: 17px; line-height: 1.7;">
         <p style="margin: 0; text-wrap: pretty;">Europe has set itself a bold ambition. It intends to become a <b>leading AI continent</b>, to move from writing the world's most comprehensive rules to putting the technology to work across its industries, and to grow its digital workforce<b> from 9 million to 20 million professionals</b> by the end of this decade.</p>
         
@@ -201,7 +224,7 @@
 
   <section style="padding: 58px clamp(56px, 8vw, 112px); max-width: 1400px; margin: 0 auto; border-bottom: 1px solid rgba(27,58,160,0.16);">
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(28px, 5vw, 64px); align-items: start;">
-      <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; max-width: 18ch;">What we are</h2>
+      <h2 ref="{{ revealRef }}" style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; max-width: 18ch; opacity: 0; transform: translateY(24px);">What we are</h2>
       <div style="color: #1B3AA0; font-size: 17px; line-height: 1.7;">
         <p style="margin: 0; text-wrap: pretty;"><strong style="color: #1B3AA0; font-weight: 500;">Zorya AI is the place for women shaping Europe's AI.</strong> For founders, for women in leadership, for researchers, and for those deciding how AI is put to work.</p>
         <p style="margin: 16px 0 0; text-wrap: pretty;">Our rooms stay open across that whole range: across countries large and small, across sectors and generations, and across the many different paths that lead a woman to the point where she decides about technology.</p>
@@ -213,7 +236,7 @@
   </section>
 
   <section style="padding: 58px clamp(56px, 8vw, 112px); max-width: 1400px; margin: 0 auto; border-bottom: 1px solid rgba(27,58,160,0.16);">
-    <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; max-width: 20ch;">How we work</h2>
+    <h2 ref="{{ revealRef }}" style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; max-width: 20ch; opacity: 0; transform: translateY(24px);">How we work</h2>
     <p style="font-size: 17px; line-height: 1.7; color: #1B3AA0; max-width: 62ch; margin: 20px 0 0;">We start with the women who are already in motion, and we do so deliberately.</p>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; margin-top: 40px;">
       <div style="background: #FFFFFF; border: 1px solid rgba(27,58,160,0.16); border-radius: 26px; padding: 28px 26px 30px; box-shadow: 0 8px 30px rgba(20,32,92,0.05);">
@@ -260,7 +283,7 @@
 
   <section style="padding: 64px clamp(56px, 8vw, 112px); background: #14205C; color: #FBF9F2;">
     <div style="max-width: 1400px; margin: 0 auto;">
-      <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0;">From Ljubljana outward</h2>
+      <h2 ref="{{ revealRef }}" style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; opacity: 0; transform: translateY(24px);">From Ljubljana outward</h2>
       <p style="font-size: 17px; line-height: 1.7; color: rgba(251,249,242,0.82); max-width: 68ch; margin: 18px 0 0; text-wrap: pretty;">We begin in Slovenia. The next two countries are Germany and Spain. In every country we build our own team with a home base, led by women from that setting, and alongside it a partner initiative that already works there. By the end of 2030 we intend to have a Zorya AI team in every European country, and the order of the steps after Germany and Spain takes shape together with our partners on the ground.</p>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: clamp(24px, 4vw, 56px); align-items: center; margin-top: 44px;">
         <svg viewBox="0 0 1000 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map of Europe showing expansion from Slovenia" style="width: 100%; height: auto; display: block;">
@@ -385,7 +408,7 @@
 
   <section style="padding: 58px clamp(56px, 8vw, 112px); max-width: 1400px; margin: 0 auto; border-bottom: 1px solid rgba(27,58,160,0.16);">
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(28px, 5vw, 64px); align-items: start;">
-      <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; max-width: 18ch;">What we build toward</h2>
+      <h2 ref="{{ revealRef }}" style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; max-width: 18ch; opacity: 0; transform: translateY(24px);">What we build toward</h2>
       <div style="color: #1B3AA0; font-size: 17px; line-height: 1.7;">
         <p style="margin: 0; text-wrap: pretty;">That AI capability reaches the women who are still outside it today, whatever their background, education or means. And that it comes to sit inside Europe's education and training systems.</p>
         <p style="margin: 16px 0 0; text-wrap: pretty;"><strong style="color: #1B3AA0; font-weight: 500;">European law now expects the people who deploy AI to understand what they deploy.</strong> That turns capability into an obligation, and it makes this the moment when serious training reaches women.</p>
@@ -397,7 +420,7 @@
 
   <section style="padding: 58px clamp(56px, 8vw, 112px); max-width: 1400px; margin: 0 auto; border-bottom: 1px solid rgba(27,58,160,0.16);">
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(28px, 5vw, 64px); align-items: start;">
-      <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; max-width: 18ch;">How we stand on our own</h2>
+      <h2 ref="{{ revealRef }}" style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; max-width: 18ch; opacity: 0; transform: translateY(24px);">How we stand on our own</h2>
       <div style="color: #1B3AA0; font-size: 17px; line-height: 1.7;">
         <p style="margin: 0; text-wrap: pretty;">We carry ourselves through what we deliver. Membership and programmes fund this place. That is the precondition for our position, because a house that stands on its own stays free to speak.</p>
         <p style="margin: 16px 0 0; text-wrap: pretty;">We are open about the sequence this creates: those who invest in programmes make possible the open resources, partnerships and access that reach everyone else. We prefer to state that plainly.</p>
@@ -407,7 +430,7 @@
 
   <section style="padding: 58px clamp(56px, 8vw, 112px); max-width: 1400px; margin: 0 auto; border-bottom: 1px solid rgba(27,58,160,0.16);">
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(28px, 5vw, 64px); align-items: start;">
-      <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; max-width: 18ch;">An independent voice</h2>
+      <h2 ref="{{ revealRef }}" style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; max-width: 18ch; opacity: 0; transform: translateY(24px);">An independent voice</h2>
       <div style="color: #1B3AA0; font-size: 17px; line-height: 1.7;">
         <p style="margin: 0; text-wrap: pretty;">Europe has strong initiatives for women in technology. What comes next is a shared, independent institution that speaks for the women who decide about AI.</p>
         <p style="margin: 16px 0 0; text-wrap: pretty;"><strong style="color: #1B3AA0; font-weight: 500;">We are forming an independent advisory board and a strategic council.</strong> Both will be appointed against published criteria, for a fixed term, and answerable to their own mandate alone. They bring together women from different countries, sectors and generations: founders, researchers, lawyers, policy makers and leaders from industry. Their task is to advise national and European policy, to publish what they find, and to make the case with evidence.</p>
@@ -418,7 +441,7 @@
   </section>
 
   <section style="padding: 58px clamp(56px, 8vw, 112px); max-width: 1400px; margin: 0 auto; border-bottom: 1px solid rgba(27,58,160,0.16);">
-    <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0;">Who we connect with</h2>
+    <h2 ref="{{ revealRef }}" style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; opacity: 0; transform: translateY(24px);">Who we connect with</h2>
     <p style="font-size: 17px; line-height: 1.7; color: #1B3AA0; max-width: 68ch; margin: 18px 0 0; text-wrap: pretty;">Europe already runs processes that address the same question. We enter them as a counterpart, and we bring what we see among the women who decide in practice.</p>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1px; background: rgba(27,58,160,0.16); border: 1px solid rgba(27,58,160,0.16); border-radius: 22px; overflow: hidden; margin-top: 40px;">
       <div style="background: #FBF9F2; padding: 22px 22px 24px;">
@@ -466,7 +489,7 @@
 
   <section style="padding: 58px clamp(56px, 8vw, 112px); background: #14205C; color: #FBF9F2;">
     <div style="max-width: 1400px; margin: 0 auto;">
-      <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0;">By the end of 2030</h2>
+      <h2 ref="{{ revealRef }}" style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; opacity: 0; transform: translateY(24px);">By the end of 2030</h2>
       <ul style="list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 26px 34px;">
         <li style="border-top: 1px solid rgba(251,249,242,0.24); padding-top: 16px;"><span style="display: block; font-family: 'Newsreader', serif; font-size: clamp(24px, 2.5vw, 33px); line-height: 1.1; color: #FFD500; letter-spacing: -0.015em;">1,000,000</span><span style="display: block; margin-top: 9px; font-size: 15px; color: rgba(251,249,242,0.78); line-height: 1.5;">women reached across Europe.</span></li>
         <li style="border-top: 1px solid rgba(251,249,242,0.24); padding-top: 16px;"><span style="display: block; font-family: 'Newsreader', serif; font-size: clamp(24px, 2.5vw, 33px); line-height: 1.1; color: #FFD500; letter-spacing: -0.015em;">50,000</span><span style="display: block; margin-top: 9px; font-size: 15px; color: rgba(251,249,242,0.78); line-height: 1.5;">women in the community.</span></li>
@@ -479,7 +502,7 @@
   </section>
 
   <section style="padding: 58px clamp(56px, 8vw, 112px); max-width: 1400px; margin: 0 auto; border-bottom: 1px solid rgba(27,58,160,0.16);">
-    <h2 style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0;">The rules we hold ourselves to</h2>
+    <h2 ref="{{ revealRef }}" style="font-family: 'Newsreader', serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0; opacity: 0; transform: translateY(24px);">The rules we hold ourselves to</h2>
     <p style="font-size: 17px; line-height: 1.7; color: #1B3AA0; max-width: 62ch; margin: 20px 0 0;">What separates us from a consultancy is the set of rules we live by.</p>
     <ul style="list-style: none; margin: 32px 0 0; padding: 0; max-width: 800px;">
       <li style="padding: 19px 0; border-top: 1px solid rgba(27,58,160,0.16); border-bottom: 1px solid rgba(27,58,160,0.16); font-size: 17px; color: #1B3AA0;">The advisory board and the strategic council govern themselves.</li>
@@ -498,21 +521,24 @@
     <p style="margin-top: 46px; font-size: 15px; color: #1B3AA0; font-family: 'DM Mono', monospace; letter-spacing: 0.04em;">Zorya AI · Mission Europe</p>
   </section>
 
-  <footer style="padding: 6px clamp(56px, 8vw, 112px) 38px; max-width: 1400px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap; border-top: 1px solid rgba(27,58,160,0.14); padding-top: 40px;">
-    <div>
-      <img src="web/logo.webp" alt="Zorya AI" style="height: 56px; width: auto; display: block;">
-      <div style="font-size: 13px; color: #1B3AA0; margin-top: 6px;">Global community, local events</div>
-      <div style="display: flex; align-items: center; gap: 18px; margin-top: 14px; font-size: 13px;">
-        <a onClick="{{ closeMenu }}" href="/slovenija" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Slovenija</a>
-        <a onClick="{{ closeMenu }}" href="/free-masterclass" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Free Masterclass</a>
-        <a onClick="{{ closeMenu }}" href="/organizations" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Organizations</a>
-        <a href="/privacy" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Privacy</a>
-        <a href="/terms" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Terms</a>
-        <a href="/contact" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Contact</a>
-        <a href="/imprint" style="color: #1B3AA0; border-bottom: 1px solid rgba(27,58,160,0.35); padding-bottom: 2px;" style-hover="border-color: #1B3AA0;">Imprint</a>
+  <footer class="zf">
+    <div class="zf-in">
+      <div class="zf-grid">
+        <div class="zf-brand">
+          <a href="/" aria-label="ZORYA AI home"><img loading="lazy" decoding="async" src="/web/logo-white.webp" alt="ZORYA AI" width="180" height="36"></a>
+          <p>Built in Europe, for women leading AI everywhere</p>
+          <a class="zf-li" href="https://www.linkedin.com/company/zorya-ai/" target="_blank" rel="noopener" aria-label="ZORYA AI on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.5H3V9.75Zm6.5 0h3.83v1.57h.05c.53-1 1.84-2.07 3.79-2.07 4.05 0 4.8 2.67 4.8 6.13v5.87h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75v5.29h-4V9.75Z"></path></svg></a>
+        </div>
+        <nav class="zf-col" aria-label="Programs"><div class="zf-h">Programs</div><a href="/inner-circle">Inner Circle</a><a href="/accelerator">AI Accelerator</a><a href="/organizations">Organizations</a></nav>
+        <nav class="zf-col" aria-label="Community"><div class="zf-h">Community</div><a href="/events">Events</a><a href="/free-masterclass">Free Masterclass</a><a href="/slovenija">Slovenija</a></nav>
+        <nav class="zf-col" aria-label="About"><div class="zf-h">About</div><a href="/about">Our story</a><a href="/mission-europe">Mission Europe</a><a href="/contact">Contact</a></nav>
+        <div class="zf-nl" data-zrnl-foot="1">
+          <div class="zf-nl-h">Join women <em>building with AI</em></div>
+          <p>Tips, events and stories in your inbox. No spam.</p>
+        </div>
       </div>
+      <div class="zf-bar"><span>© 2026 ZORYA AI</span><span class="zf-legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/imprint">Imprint</a></span></div>
     </div>
-    <div style="display: flex; align-items: center; gap: 20px;"><a href="https://www.linkedin.com/company/zorya-ai/" target="_blank" rel="noopener" aria-label="Zorya AI on LinkedIn" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; color: #1B3AA0; box-shadow: inset 0 0 0 1.5px rgba(27,58,160,0.32); transition: background 120ms, color 120ms, transform 200ms;" style-hover="background: #1B3AA0; color: #FBF9F2; transform: translateY(-1px);"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.5H3V9.75Zm6.5 0h3.83v1.57h.05c.53-1 1.84-2.07 3.79-2.07 4.05 0 4.8 2.67 4.8 6.13v5.87h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75v5.29h-4V9.75Z"></path></svg></a><div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #E8552E;">© 2026 ZORYA AI</div></div>
   </footer>
 </div>
 </sc-if>
@@ -612,8 +638,8 @@ class Component extends DCLogic {
     if (!els.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return; io.unobserve(e.target);
-      const n = +e.target.getAttribute('data-count'), s = e.target.getAttribute('data-suffix') || '', t0 = performance.now();
-      const tick = (t) => { const p = Math.min(1, (t - t0) / 1400); e.target.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))) + (p === 1 ? s : ''); if (p < 1) requestAnimationFrame(tick); };
+      const n = +e.target.getAttribute('data-count'), s = e.target.getAttribute('data-suffix') || '', d = +(e.target.getAttribute('data-decimals') || 0), t0 = performance.now();
+      const tick = (t) => { const p = Math.min(1, (t - t0) / 1400), v = n * (1 - Math.pow(1 - p, 3)); e.target.textContent = (d ? v.toFixed(d) : Math.round(v)) + (p === 1 ? s : ''); if (p < 1) requestAnimationFrame(tick); };
       e.target.textContent = '0'; requestAnimationFrame(tick);
     }), { threshold: 0.6 });
     els.forEach((el) => io.observe(el));
