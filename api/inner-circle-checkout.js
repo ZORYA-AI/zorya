@@ -43,6 +43,12 @@ async function ensureFields(key) {
 }
 
 async function saveContact(key, list, person) {
+  // Someone who already paid or was gifted keeps that status when she opens the checkout again.
+  let keepStatus = false;
+  try {
+    const r = await brevo(key, '/contacts/' + encodeURIComponent(person.email), 'GET');
+    if (r.ok) { const d = await r.json(); keepStatus = ['paid', 'gifted'].includes(((d && d.attributes) || {}).IC_STATUS); }
+  } catch (e) {}
   const { first, last } = splitName(person.name);
   const base = { FIRSTNAME: first, LASTNAME: last };
   const extra = {
@@ -55,6 +61,7 @@ async function saveContact(key, list, person) {
     IC_STATUS: 'checkout_started',
     REFERRED_BY: person.referredBy || ''
   };
+  if (keepStatus) { delete extra.IC_STATUS; delete extra.IC_PLAN; delete extra.IC_OFFER; delete extra.IC_ROLE; delete extra.REFERRED_BY; }
   const attempts = [
     { ...base, ...extra, ...(validPhone(person.phone) ? { SMS: person.phone } : {}) },
     { ...base, ...extra },          // SMS can clash if the number is already on another contact

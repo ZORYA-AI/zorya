@@ -289,7 +289,11 @@ module.exports = async (req, res) => {
       const stillGifted = before.IC_STATUS === 'gifted' && /^\d{4}-\d{2}-\d{2}$/.test(giftEnd) && giftEnd > madridDay(event.created || Date.now() / 1000);
       const nl = await newsletterList(key).catch(() => 0);
       if (nl) attributes.NL_SOURCE = 'Inner Circle member';
-      await brevo(key, '/contacts', 'POST', { email, attributes, listIds: nl ? [list, nl] : [list], updateEnabled: true });
+      const saved = await brevo(key, '/contacts', 'POST', { email, attributes, listIds: nl ? [list, nl] : [list], updateEnabled: true });
+      // If Brevo refuses the combined save, still mark her as paid with a plain update.
+      if (!saved.ok && saved.status !== 204) {
+        await brevo(key, '/contacts/' + encodeURIComponent(email), 'PUT', { attributes, listIds: [list] }).catch(() => null);
+      }
 
       // Move the next charge to after launch (needs STRIPE_SECRET_KEY).
       try {
