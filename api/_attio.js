@@ -1,14 +1,14 @@
 // Attio: keeps the Inner Circle people up to date in the CRM.
 // Paying member: Lifecycle stage "Member 🎉", tag "member", relationship "Customer", in the list "Inner Circle".
 // Gifted friend:  Lifecycle stage "Member 🎉", tag "gifted", in the list "Inner Circle".
-// Left (cancelled or gift ended): Lifecycle stage "Parked".
+// Left (cancelled or gift ended): Lifecycle stage "Cancelled".
 // Needs the env var ATTIO_API_KEY (Records read-write, List entries read-write, Object and List configuration read).
 // Does nothing when the key is missing. Never throws.
 
 const LIFECYCLE = 'biggest_painpoint'; // api slug of the people attribute "Lifecycle stage"
 const IC_LIST = process.env.ATTIO_IC_LIST || 'interview_ladys'; // list "Inner Circle"
 const MEMBER_STAGE = 'Member 🎉';
-const LEFT_STAGE = 'Parked';
+const LEFT_STAGE = 'Cancelled';
 
 async function attio(path, method, body) {
   const key = process.env.ATTIO_API_KEY;
