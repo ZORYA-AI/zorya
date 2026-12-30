@@ -188,6 +188,17 @@ async function stripeCustomerEmail(customerId) {
   return (c.email || '').toLowerCase();
 }
 
+// The person's own name from Stripe. When she pays as a company, Stripe's name is the company name,
+// so we use the individual name if Stripe has one, and otherwise no name (Brevo keeps the one from our checkout).
+function personName(session) {
+  const ci = session.collected_information || {};
+  const cd = session.customer_details || {};
+  if (ci.individual_name) return ci.individual_name;
+  const n = cd.name || '';
+  const biz = ci.business_name || cd.business_name || '';
+  return biz && n.trim().toLowerCase() === biz.trim().toLowerCase() ? '' : n;
+}
+
 // Gift only: the gift links ask for "buyername", "friendname" and "friendemail" on the Stripe page.
 function customField(session, k) {
   const f = (session.custom_fields || []).find(x => x.key === k);
@@ -198,7 +209,7 @@ function splitName(full) {
   return { first: first || '', last: rest.join(' ') };
 }
 async function handleGiftOnly(key, list, s, buyerEmail, paidUnix) {
-  const buyer = splitName(customField(s, 'buyername') || (s.customer_details && s.customer_details.name) || '');
+  const buyer = splitName(customField(s, 'buyername') || personName(s));
   const friendEmail = customField(s, 'friendemail').toLowerCase().replace(/\s+/g, '');
   const friendName = splitName(customField(s, 'friendname'));
   const giftPlan = giftPlanFrom(s, 'monthly', '');
@@ -277,7 +288,7 @@ module.exports = async (req, res) => {
         await handleGiftOnly(key, list, s, email, event.created || Math.floor(Date.now() / 1000));
         return res.status(200).send('ok gift');
       }
-      const name = (s.customer_details && s.customer_details.name) || '';
+      const name = personName(s);
       const [first, ...rest] = name.split(/\s+/).filter(Boolean);
       const attributes = {
         IC_STATUS: 'paid',
