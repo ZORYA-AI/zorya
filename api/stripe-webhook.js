@@ -180,6 +180,58 @@ async function stripeCustomerEmail(customerId) {
   return (c.email || '').toLowerCase();
 }
 
+// Gift only: the gift links ask for "buyername", "friendname" and "friendemail" on the Stripe page.
+function customField(session, k) {
+  const f = (session.custom_fields || []).find(x => x.key === k);
+  return f ? String((f.text && f.text.value) || (f.dropdown && f.dropdown.value) || '').trim() : '';
+}
+function splitName(full) {
+  const [first, ...rest] = String(full || '').split(/\s+/).filter(Boolean);
+  return { first: first || '', last: rest.join(' ') };
+}
+async function handleGiftOnly(key, list, s, buyerEmail, paidUnix) {
+  const buyer = splitName(customField(s, 'buyername') || (s.customer_details && s.customer_details.name) || '');
+  const friendEmail = customField(s, 'friendemail').toLowerCase().replace(/\s+/g, '');
+  const friendName = splitName(customField(s, 'friendname'));
+  const giftPlan = giftPlanFrom(s, 'monthly', '');
+  const g = giftDates(paidUnix, giftPlan);
+
+  // The member who gave the gift: keep her status and plan, only note who she gifted.
+  const existing = await brevo(key, '/contacts/' + encodeURIComponent(buyerEmail), 'GET');
+  const buyerBefore = existing.ok ? (((await existing.json().catch(() => ({}))) || {}).attributes || {}) : {};
+  const buyerAttrs = { IC_GIFTED_TO: friendEmail || '' };
+  if (!existing.ok && buyer.first) Object.assign(buyerAttrs, { FIRSTNAME: buyer.first, LASTNAME: buyer.last });
+  await brevo(key, '/contacts', 'POST', { email: buyerEmail, attributes: buyerAttrs, updateEnabled: true });
+  const memberFirst = buyerBefore.FIRSTNAME || buyer.first || '';
+
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(friendEmail)) return; // no usable email for the friend: the team adds her by hand
+
+  // The friend: gifted for one month or one year, in the Inner Circle list and the newsletter.
+  const fr = await brevo(key, '/contacts/' + encodeURIComponent(friendEmail), 'GET');
+  const friendBefore = fr.ok ? (((await fr.json().catch(() => ({}))) || {}).attributes || {}) : {};
+  const friendAttrs = {
+    IC_STATUS: 'gifted', IC_PLAN: giftPlan, IC_GIFTED_BY: memberFirst, REFERRED_BY: buyerEmail,
+    IC_GIFT_START: g.start, IC_GIFT_HALFWAY: g.halfway, IC_GIFT_END: g.end,
+    IC_GIFT_UNTIL: g.end, IC_GIFT_UNTIL_TEXT: g.endText
+  };
+  // A friend who already pays keeps her paid status; she only gets the gift note.
+  if (friendBefore.IC_STATUS === 'paid') { delete friendAttrs.IC_STATUS; delete friendAttrs.IC_PLAN; }
+  if (!friendBefore.FIRSTNAME && friendName.first) Object.assign(friendAttrs, { FIRSTNAME: friendName.first, LASTNAME: friendName.last });
+  const fnl = await newsletterList(key).catch(() => 0);
+  if (fnl && !friendBefore.NL_SOURCE) friendAttrs.NL_SOURCE = 'Gifted friend';
+  await brevo(key, '/contacts', 'POST', { email: friendEmail, attributes: friendAttrs, listIds: fnl ? [list, fnl] : [list], updateEnabled: true });
+
+  const ftpl = Number(process.env.BREVO_FRIEND_TEMPLATE_ID || 0);
+  if (ftpl) {
+    const firstName = friendBefore.FIRSTNAME || friendName.first || '';
+    await brevo(key, '/smtp/email', 'POST', {
+      templateId: ftpl,
+      to: [{ email: friendEmail, name: firstName || undefined }],
+      params: { FIRSTNAME: firstName, MEMBER_FIRSTNAME: memberFirst, PLAN: giftPlan, GIFT_UNTIL: g.end, GIFT_UNTIL_TEXT: g.endText, STARTED: paidUnix * 1000 >= LAUNCH ? 'yes' : '' }
+    });
+  }
+}
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).send('method');
   const raw = await readRaw(req);
@@ -200,6 +252,12 @@ module.exports = async (req, res) => {
       if (s.payment_status && s.payment_status !== 'paid' && s.payment_status !== 'no_payment_required') return res.status(200).send('not paid');
       const email = ((s.customer_details && s.customer_details.email) || s.customer_email || '').toLowerCase();
       if (!email) return res.status(200).send('no email');
+      // Gift only: a member buys a month or a year for a friend (payment links with offer = gift-only).
+      // The member's own membership stays as it is; only the friend is marked as gifted.
+      if ((s.metadata || {}).offer === 'gift-only') {
+        await handleGiftOnly(key, list, s, email, event.created || Math.floor(Date.now() / 1000));
+        return res.status(200).send('ok gift');
+      }
       const name = (s.customer_details && s.customer_details.name) || '';
       const [first, ...rest] = name.split(/\s+/).filter(Boolean);
       const attributes = {
