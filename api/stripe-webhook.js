@@ -92,11 +92,18 @@ function verify(raw, header, secret) {
 }
 
 async function brevo(key, path, method, body) {
-  return fetch('https://api.brevo.com/v3' + path, {
+  const send = () => fetch('https://api.brevo.com/v3' + path, {
     method,
     headers: { 'api-key': key, 'content-type': 'application/json', accept: 'application/json' },
     body: body ? JSON.stringify(body) : undefined
   });
+  // Brevo answers 429 when too many requests arrive at once: wait a moment and try again (up to 3 times).
+  let r = await send();
+  for (let i = 0; i < 3 && r.status === 429; i++) {
+    await new Promise(ok => setTimeout(ok, 1200 * (i + 1)));
+    r = await send();
+  }
+  return r;
 }
 
 async function ensureFields(key) {
