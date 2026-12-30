@@ -8,6 +8,7 @@
 //   BREVO_WELCOME_TEMPLATE_ID    optional, Brevo template id of the welcome email (no email is sent until this is set)
 //   BREVO_FRIEND_TEMPLATE_ID     optional, Brevo template id of the email to the friend in a 1+1 booking
 //   BREVO_WELCOME_FRIEND_TEMPLATE_ID optional, welcome email for a member who booked 1+1 (falls back to BREVO_WELCOME_TEMPLATE_ID)
+//   BREVO_GIFT_GIVER_TEMPLATE_ID optional, thank-you to a member who bought a gift-only link (default 28)
 //   STRIPE_SECRET_KEY            needed to move the next charge to after launch (a restricted key with
 //                                "Subscriptions: write" and "Customers: read" is enough)
 // Stripe events to send: checkout.session.completed, customer.subscription.deleted
@@ -221,13 +222,24 @@ async function handleGiftOnly(key, list, s, buyerEmail, paidUnix) {
   if (fnl && !friendBefore.NL_SOURCE) friendAttrs.NL_SOURCE = 'Gifted friend';
   await brevo(key, '/contacts', 'POST', { email: friendEmail, attributes: friendAttrs, listIds: fnl ? [list, fnl] : [list], updateEnabled: true });
 
+  const started = paidUnix * 1000 >= LAUNCH ? 'yes' : '';
+  const friendFirst = friendBefore.FIRSTNAME || friendName.first || '';
   const ftpl = Number(process.env.BREVO_FRIEND_TEMPLATE_ID || 0);
   if (ftpl) {
-    const firstName = friendBefore.FIRSTNAME || friendName.first || '';
     await brevo(key, '/smtp/email', 'POST', {
       templateId: ftpl,
-      to: [{ email: friendEmail, name: firstName || undefined }],
-      params: { FIRSTNAME: firstName, MEMBER_FIRSTNAME: memberFirst, PLAN: giftPlan, GIFT_UNTIL: g.end, GIFT_UNTIL_TEXT: g.endText, STARTED: paidUnix * 1000 >= LAUNCH ? 'yes' : '' }
+      to: [{ email: friendEmail, name: friendFirst || undefined }],
+      params: { FIRSTNAME: friendFirst, MEMBER_FIRSTNAME: memberFirst, PLAN: giftPlan, GIFT_UNTIL: g.end, GIFT_UNTIL_TEXT: g.endText, STARTED: started }
+    });
+  }
+
+  // Thank-you to the member who gave the gift: Brevo template 28 "IC 8 · Gift sent · Confirmation to giver".
+  const gtpl = Number(process.env.BREVO_GIFT_GIVER_TEMPLATE_ID || 28);
+  if (gtpl) {
+    await brevo(key, '/smtp/email', 'POST', {
+      templateId: gtpl,
+      to: [{ email: buyerEmail, name: memberFirst || undefined }],
+      params: { FIRSTNAME: memberFirst, FRIEND_FIRSTNAME: friendFirst, PLAN: giftPlan, GIFT_UNTIL: g.end, GIFT_UNTIL_TEXT: g.endText, STARTED: started }
     });
   }
 }
