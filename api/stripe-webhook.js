@@ -15,6 +15,7 @@
 
 const crypto = require('crypto');
 const { addMember, removeMember } = require('./_members');
+const { attioMember, attioLeft } = require('./_attio');
 
 const FIELDS = ['IC_STATUS', 'IC_PLAN', 'IC_PAID_AT', 'STRIPE_CUSTOMER', 'IC_GIFT_UNTIL', 'IC_GIFT_UNTIL_TEXT', 'IC_GIFTED_BY', 'IC_GIFTED_TO', 'NL_SOURCE'];
 
@@ -241,6 +242,7 @@ async function handleGiftOnly(key, list, s, buyerEmail, paidUnix) {
   if (fnl && !friendBefore.NL_SOURCE) friendAttrs.NL_SOURCE = 'Gifted friend';
   await brevo(key, '/contacts', 'POST', { email: friendEmail, attributes: friendAttrs, listIds: fnl ? [list, fnl] : [list], updateEnabled: true });
   await addMember(key, friendEmail).catch(() => null);
+  if (friendBefore.IC_STATUS !== 'paid') await attioMember(friendEmail, 'gifted', friendBefore.FIRSTNAME || friendName.first, friendBefore.LASTNAME || friendName.last);
 
   const started = paidUnix * 1000 >= LAUNCH ? 'yes' : '';
   const friendFirst = friendBefore.FIRSTNAME || friendName.first || '';
@@ -315,6 +317,7 @@ module.exports = async (req, res) => {
         await brevo(key, '/contacts/' + encodeURIComponent(email), 'PUT', { attributes, listIds: [list] }).catch(() => null);
       }
       await addMember(key, email).catch(() => null);
+      await attioMember(email, 'paid', before.FIRSTNAME || first || '', before.LASTNAME || rest.join(' '));
 
       // Move the next charge to after launch (needs STRIPE_SECRET_KEY).
       try {
@@ -348,6 +351,7 @@ module.exports = async (req, res) => {
             if (fnl && !(friend.attributes || {}).NL_SOURCE) friendAttrs.NL_SOURCE = 'Gifted friend';
             await brevo(key, '/contacts/' + encodeURIComponent(friend.email), 'PUT', fnl ? { attributes: friendAttrs, listIds: [fnl] } : { attributes: friendAttrs });
             await addMember(key, friend.email).catch(() => null);
+            await attioMember(friend.email, 'gifted', (friend.attributes || {}).FIRSTNAME || '', (friend.attributes || {}).LASTNAME || '');
             // Note on the member who she gifted, so both records show how they are connected (the friend already has REFERRED_BY).
             await brevo(key, '/contacts/' + encodeURIComponent(email), 'PUT', { attributes: { IC_GIFTED_TO: friend.email } });
             const ftpl = Number(process.env.BREVO_FRIEND_TEMPLATE_ID || 0);
@@ -382,6 +386,7 @@ module.exports = async (req, res) => {
       if (email) {
         await brevo(key, '/contacts', 'POST', { email, attributes: { IC_STATUS: 'cancelled' }, updateEnabled: true });
         await removeMember(key, email).catch(() => null);
+        await attioLeft(email);
       }
       else if (sub.customer) {
         // Find the contact by the Stripe customer id we stored at payment.
@@ -392,6 +397,7 @@ module.exports = async (req, res) => {
           if (c) {
             await brevo(key, '/contacts/' + encodeURIComponent(c.email), 'PUT', { attributes: { IC_STATUS: 'cancelled' } });
             await removeMember(key, c.email).catch(() => null);
+            await attioLeft(c.email);
           }
         }
       }
