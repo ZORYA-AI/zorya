@@ -92,11 +92,18 @@ function verify(raw, header, secret) {
 }
 
 async function brevo(key, path, method, body) {
-  return fetch('https://api.brevo.com/v3' + path, {
+  const send = () => fetch('https://api.brevo.com/v3' + path, {
     method,
     headers: { 'api-key': key, 'content-type': 'application/json', accept: 'application/json' },
     body: body ? JSON.stringify(body) : undefined
   });
+  // Brevo answers 429 when too many requests arrive at once: wait a moment and try again (up to 3 times).
+  let r = await send();
+  for (let i = 0; i < 3 && r.status === 429; i++) {
+    await new Promise(ok => setTimeout(ok, 1200 * (i + 1)));
+    r = await send();
+  }
+  return r;
 }
 
 async function ensureFields(key) {
@@ -181,6 +188,17 @@ async function stripeCustomerEmail(customerId) {
   return (c.email || '').toLowerCase();
 }
 
+// The person's own name from Stripe. When she pays as a company, Stripe's name is the company name,
+// so we use the individual name if Stripe has one, and otherwise no name (Brevo keeps the one from our checkout).
+function personName(session) {
+  const ci = session.collected_information || {};
+  const cd = session.customer_details || {};
+  if (ci.individual_name) return ci.individual_name;
+  const n = cd.name || '';
+  const biz = ci.business_name || cd.business_name || '';
+  return biz && n.trim().toLowerCase() === biz.trim().toLowerCase() ? '' : n;
+}
+
 // Gift only: the gift links ask for "buyername", "friendname" and "friendemail" on the Stripe page.
 function customField(session, k) {
   const f = (session.custom_fields || []).find(x => x.key === k);
@@ -191,7 +209,7 @@ function splitName(full) {
   return { first: first || '', last: rest.join(' ') };
 }
 async function handleGiftOnly(key, list, s, buyerEmail, paidUnix) {
-  const buyer = splitName(customField(s, 'buyername') || (s.customer_details && s.customer_details.name) || '');
+  const buyer = splitName(customField(s, 'buyername') || personName(s));
   const friendEmail = customField(s, 'friendemail').toLowerCase().replace(/\s+/g, '');
   const friendName = splitName(customField(s, 'friendname'));
   const giftPlan = giftPlanFrom(s, 'monthly', '');
@@ -270,7 +288,7 @@ module.exports = async (req, res) => {
         await handleGiftOnly(key, list, s, email, event.created || Math.floor(Date.now() / 1000));
         return res.status(200).send('ok gift');
       }
-      const name = (s.customer_details && s.customer_details.name) || '';
+      const name = personName(s);
       const [first, ...rest] = name.split(/\s+/).filter(Boolean);
       const attributes = {
         IC_STATUS: 'paid',
@@ -289,7 +307,11 @@ module.exports = async (req, res) => {
       const stillGifted = before.IC_STATUS === 'gifted' && /^\d{4}-\d{2}-\d{2}$/.test(giftEnd) && giftEnd > madridDay(event.created || Date.now() / 1000);
       const nl = await newsletterList(key).catch(() => 0);
       if (nl) attributes.NL_SOURCE = 'Inner Circle member';
-      await brevo(key, '/contacts', 'POST', { email, attributes, listIds: nl ? [list, nl] : [list], updateEnabled: true });
+      const saved = await brevo(key, '/contacts', 'POST', { email, attributes, listIds: nl ? [list, nl] : [list], updateEnabled: true });
+      // If Brevo refuses the combined save, still mark her as paid with a plain update.
+      if (!saved.ok && saved.status !== 204) {
+        await brevo(key, '/contacts/' + encodeURIComponent(email), 'PUT', { attributes, listIds: [list] }).catch(() => null);
+      }
 
       // Move the next charge to after launch (needs STRIPE_SECRET_KEY).
       try {
