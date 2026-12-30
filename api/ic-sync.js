@@ -9,6 +9,7 @@
 
 const crypto = require('crypto');
 const { membersList, addMember, removeMember, call } = require('./_members');
+const { attioMember, attioLeft } = require('./_attio');
 
 const RUNNING = ['active', 'trialing', 'past_due'];
 
@@ -78,7 +79,8 @@ module.exports = async (req, res) => {
   if (!key || !process.env.STRIPE_SECRET_KEY) return res.status(500).json({ error: 'config' });
   const dry = String((req.query && req.query.dry) || '') === '1';
   const ignore = new Set(String(process.env.IC_SYNC_IGNORE || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean));
-  const report = { dry, setPaid: [], added: [], removed: [], members: [] };
+  const report = { dry, setPaid: [], added: [], removed: [], members: [], attio: process.env.ATTIO_API_KEY ? [] : 'no ATTIO_API_KEY' };
+  const kinds = new Map(); // email -> { kind, first, last }
 
   try {
     const listId = await membersList(key);
@@ -93,6 +95,7 @@ module.exports = async (req, res) => {
       keep.add(email);
       const r = await call(key, '/contacts/' + encodeURIComponent(email), 'GET');
       const attrs = r.ok ? (((await r.json().catch(() => ({}))) || {}).attributes || {}) : {};
+      kinds.set(email, { kind: 'paid', first: attrs.FIRSTNAME || '', last: attrs.LASTNAME || '' });
       if (attrs.IC_STATUS !== 'paid') {
         report.setPaid.push(email);
         if (!dry) await call(key, '/contacts', 'POST', { email, attributes: { IC_STATUS: 'paid', ...(info.customer ? { STRIPE_CUSTOMER: info.customer } : {}) }, updateEnabled: true });
@@ -106,6 +109,7 @@ module.exports = async (req, res) => {
       const end = String(((c.attributes || {}).IC_GIFT_END) || '').slice(0, 10);
       if (!email || ignore.has(email) || (end && end < day)) continue;
       keep.add(email);
+      if (!kinds.has(email)) kinds.set(email, { kind: 'gifted', first: (c.attributes || {}).FIRSTNAME || '', last: (c.attributes || {}).LASTNAME || '' });
     }
 
     // 3. Bring the list in line.
@@ -118,7 +122,15 @@ module.exports = async (req, res) => {
     for (const email of inList) {
       if (keep.has(email)) continue;
       report.removed.push(email);
-      if (!dry) await removeMember(key, email);
+      if (!dry) { await removeMember(key, email); await attioLeft(email); }
+    }
+
+    // 4. Attio: every current member as "Member 🎉" in the list "Inner Circle".
+    if (Array.isArray(report.attio)) {
+      for (const [email, k] of kinds) {
+        const ok = dry ? 'dry' : await attioMember(email, k.kind, k.first, k.last);
+        report.attio.push(email + ': ' + k.kind + (ok === true ? ' ok' : ok === 'dry' ? '' : ' failed'));
+      }
     }
     report.members = [...keep].sort();
     return res.status(200).json(report);
