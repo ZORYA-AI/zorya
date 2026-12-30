@@ -14,6 +14,7 @@
 // Stripe events to send: checkout.session.completed, customer.subscription.deleted
 
 const crypto = require('crypto');
+const { addMember, removeMember } = require('./_members');
 
 const FIELDS = ['IC_STATUS', 'IC_PLAN', 'IC_PAID_AT', 'STRIPE_CUSTOMER', 'IC_GIFT_UNTIL', 'IC_GIFT_UNTIL_TEXT', 'IC_GIFTED_BY', 'IC_GIFTED_TO', 'NL_SOURCE'];
 
@@ -239,6 +240,7 @@ async function handleGiftOnly(key, list, s, buyerEmail, paidUnix) {
   const fnl = await newsletterList(key).catch(() => 0);
   if (fnl && !friendBefore.NL_SOURCE) friendAttrs.NL_SOURCE = 'Gifted friend';
   await brevo(key, '/contacts', 'POST', { email: friendEmail, attributes: friendAttrs, listIds: fnl ? [list, fnl] : [list], updateEnabled: true });
+  await addMember(key, friendEmail).catch(() => null);
 
   const started = paidUnix * 1000 >= LAUNCH ? 'yes' : '';
   const friendFirst = friendBefore.FIRSTNAME || friendName.first || '';
@@ -312,6 +314,7 @@ module.exports = async (req, res) => {
       if (!saved.ok && saved.status !== 204) {
         await brevo(key, '/contacts/' + encodeURIComponent(email), 'PUT', { attributes, listIds: [list] }).catch(() => null);
       }
+      await addMember(key, email).catch(() => null);
 
       // Move the next charge to after launch (needs STRIPE_SECRET_KEY).
       try {
@@ -344,6 +347,7 @@ module.exports = async (req, res) => {
             const fnl = await newsletterList(key).catch(() => 0);
             if (fnl && !(friend.attributes || {}).NL_SOURCE) friendAttrs.NL_SOURCE = 'Gifted friend';
             await brevo(key, '/contacts/' + encodeURIComponent(friend.email), 'PUT', fnl ? { attributes: friendAttrs, listIds: [fnl] } : { attributes: friendAttrs });
+            await addMember(key, friend.email).catch(() => null);
             // Note on the member who she gifted, so both records show how they are connected (the friend already has REFERRED_BY).
             await brevo(key, '/contacts/' + encodeURIComponent(email), 'PUT', { attributes: { IC_GIFTED_TO: friend.email } });
             const ftpl = Number(process.env.BREVO_FRIEND_TEMPLATE_ID || 0);
@@ -375,14 +379,20 @@ module.exports = async (req, res) => {
     if (event.type === 'customer.subscription.deleted') {
       const sub = event.data.object;
       const email = await stripeCustomerEmail(sub.customer);
-      if (email) await brevo(key, '/contacts', 'POST', { email, attributes: { IC_STATUS: 'cancelled' }, updateEnabled: true });
+      if (email) {
+        await brevo(key, '/contacts', 'POST', { email, attributes: { IC_STATUS: 'cancelled' }, updateEnabled: true });
+        await removeMember(key, email).catch(() => null);
+      }
       else if (sub.customer) {
         // Find the contact by the Stripe customer id we stored at payment.
         const r = await brevo(key, '/contacts?limit=1&filter=' + encodeURIComponent('equals(STRIPE_CUSTOMER,"' + sub.customer + '")'), 'GET');
         if (r.ok) {
           const d = await r.json();
           const c = d.contacts && d.contacts[0];
-          if (c) await brevo(key, '/contacts/' + encodeURIComponent(c.email), 'PUT', { attributes: { IC_STATUS: 'cancelled' } });
+          if (c) {
+            await brevo(key, '/contacts/' + encodeURIComponent(c.email), 'PUT', { attributes: { IC_STATUS: 'cancelled' } });
+            await removeMember(key, c.email).catch(() => null);
+          }
         }
       }
       return res.status(200).send('ok');
